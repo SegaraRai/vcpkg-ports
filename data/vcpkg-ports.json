@@ -1,5 +1,5 @@
 {
-  "version": "5c8b3700af43c3ea5f3f8ddc864ad5dd5b9f372e",
+  "version": "43c519694f33ddb6c1cf0908e7d104d78ca35977",
   "ports": [
     {
       "name": "3fd",
@@ -845,7 +845,7 @@
             "supports": "windows"
           }
         },
-        "version": "0.2.0"
+        "version": "0.2.1"
       },
       "files": [
         "portfile.cmake",
@@ -1288,6 +1288,7 @@
       "name": "angelscript",
       "manifest": {
         "name": "angelscript",
+        "port-version": 1,
         "description": "The AngelCode Scripting Library, or AngelScript as it is also known, is an extremely flexible cross-platform scripting library designed to allow applications to extend their functionality through external scripts. It has been designed from the beginning to be an easy to use component, both for the application programmer and the script writer.",
         "homepage": "https://angelcode.com/angelscript",
         "license": "Zlib",
@@ -1321,7 +1322,7 @@
       "name": "angle",
       "manifest": {
         "name": "angle",
-        "port-version": 2,
+        "port-version": 3,
         "description": [
           "A conformant OpenGL ES implementation for Windows, Mac and Linux.",
           "The goal of ANGLE is to allow users of multiple operating systems to seamlessly run WebGL and other OpenGL ES content by translating OpenGL ES API calls to one of the hardware-supported APIs available for that platform. ANGLE currently provides translation from OpenGL ES 2.0 and 3.0 to desktop OpenGL, OpenGL ES, Direct3D 9, and Direct3D 11. Support for translation from OpenGL ES to Vulkan is underway, and future plans include compute shader support (ES 3.1) and MacOS support."
@@ -1358,6 +1359,7 @@
         "001-fix-uwp.patch",
         "002-fix-builder-error.patch",
         "003-fix-mingw.patch",
+        "004-packed-attribute-layout.patch",
         "ANGLEShaderProgramVersion.h.in",
         "angle_commit.h.in",
         "cmake-buildsystem/CMakeLists.txt",
@@ -1855,7 +1857,7 @@
         "name": "aravis",
         "description": " A vision library for genicam based cameras.",
         "homepage": "https://github.com/AravisProject/aravis",
-        "license": "LGPL-2.0-or-later",
+        "license": "LGPL-2.1-or-later",
         "dependencies": [
           "glib",
           {
@@ -1884,7 +1886,8 @@
             "supports": "!static"
           },
           "packet-socket": {
-            "description": "Enable packet socket support"
+            "description": "Enable packet socket support",
+            "supports": "linux"
           },
           "usb": {
             "description": "Enable USB support",
@@ -1893,7 +1896,7 @@
             ]
           }
         },
-        "version": "0.8.36"
+        "version": "0.8.37"
       },
       "files": [
         "portfile.cmake",
@@ -2666,7 +2669,7 @@
       "name": "arrow-adbc",
       "manifest": {
         "name": "arrow-adbc",
-        "port-version": 1,
+        "port-version": 2,
         "description": "Apache Arrow ADBC: Database Connectivity API for Arrow-based data systems",
         "homepage": "https://arrow.apache.org/adbc/",
         "license": "Apache-2.0",
@@ -4309,7 +4312,7 @@
             "host": true
           }
         ],
-        "version": "1.1.4"
+        "version": "1.1.5"
       },
       "files": [
         "portfile.cmake",
@@ -4511,6 +4514,9 @@
           "s3"
         ],
         "features": {
+          "abuse-signal": {
+            "description": "C++ SDK for the AWS abuse-signal service"
+          },
           "access-management": {
             "description": "C++ SDK for the AWS access-management service",
             "dependencies": [
@@ -4533,11 +4539,17 @@
           "account-access": {
             "description": "C++ SDK for the AWS account-access service"
           },
+          "account-access-runtime": {
+            "description": "C++ SDK for the AWS account-access-runtime service"
+          },
           "acm": {
             "description": "C++ SDK for the AWS acm service"
           },
           "acm-pca": {
             "description": "C++ SDK for the AWS acm-pca service"
+          },
+          "agent-discovery": {
+            "description": "C++ SDK for the AWS agent-discovery service"
           },
           "agent-registry": {
             "description": "C++ SDK for the AWS agent-registry service"
@@ -4569,8 +4581,14 @@
           "apigatewayv2": {
             "description": "C++ SDK for the AWS apigatewayv2 service"
           },
+          "apiportal": {
+            "description": "C++ SDK for the AWS apiportal service"
+          },
           "appconfig": {
             "description": "C++ SDK for the AWS appconfig service"
+          },
+          "appconfigcloudextension": {
+            "description": "C++ SDK for the AWS appconfigcloudextension service"
           },
           "appconfigdata": {
             "description": "C++ SDK for the AWS appconfigdata service"
@@ -4598,6 +4616,9 @@
           },
           "appmesh": {
             "description": "C++ SDK for the AWS appmesh service"
+          },
+          "appmonetization": {
+            "description": "C++ SDK for the AWS appmonetization service"
           },
           "apprunner": {
             "description": "C++ SDK for the AWS apprunner service"
@@ -4640,6 +4661,9 @@
           },
           "backup": {
             "description": "C++ SDK for the AWS backup service"
+          },
+          "backup-external": {
+            "description": "C++ SDK for the AWS backup-external service"
           },
           "backup-gateway": {
             "description": "C++ SDK for the AWS backup-gateway service"
@@ -4736,6 +4760,9 @@
           },
           "clouddirectory": {
             "description": "C++ SDK for the AWS clouddirectory service"
+          },
+          "cloudextensions": {
+            "description": "C++ SDK for the AWS cloudextensions service"
           },
           "cloudformation": {
             "description": "C++ SDK for the AWS cloudformation service"
@@ -4848,6 +4875,9 @@
           "connectparticipant": {
             "description": "C++ SDK for the AWS connectparticipant service"
           },
+          "connectscheduling": {
+            "description": "C++ SDK for the AWS connectscheduling service"
+          },
           "continuum": {
             "description": "C++ SDK for the AWS continuum service"
           },
@@ -4859,6 +4889,12 @@
           },
           "cost-optimization-hub": {
             "description": "C++ SDK for the AWS cost-optimization-hub service"
+          },
+          "credentialbroker": {
+            "description": "C++ SDK for the AWS credentialbroker service"
+          },
+          "credentialbroker-control": {
+            "description": "C++ SDK for the AWS credentialbroker-control service"
           },
           "cur": {
             "description": "C++ SDK for the AWS cur service"
@@ -4976,6 +5012,9 @@
           },
           "elasticmapreduce": {
             "description": "C++ SDK for the AWS elasticmapreduce service"
+          },
+          "elb-proxy": {
+            "description": "C++ SDK for the AWS elb-proxy service"
           },
           "elementalinference": {
             "description": "C++ SDK for the AWS elementalinference service"
@@ -5419,6 +5458,9 @@
           "opensearch": {
             "description": "C++ SDK for the AWS opensearch service"
           },
+          "opensearchmemory": {
+            "description": "C++ SDK for the AWS opensearchmemory service"
+          },
           "opensearchserverless": {
             "description": "C++ SDK for the AWS opensearchserverless service"
           },
@@ -5440,6 +5482,9 @@
           "partnercentral-channel": {
             "description": "C++ SDK for the AWS partnercentral-channel service"
           },
+          "partnercentral-marketing": {
+            "description": "C++ SDK for the AWS partnercentral-marketing service"
+          },
           "partnercentral-revenue-measurement": {
             "description": "C++ SDK for the AWS partnercentral-revenue-measurement service"
           },
@@ -5451,6 +5496,9 @@
           },
           "payment-cryptography-data": {
             "description": "C++ SDK for the AWS payment-cryptography-data service"
+          },
+          "payments": {
+            "description": "C++ SDK for the AWS payments service"
           },
           "pca-connector-ad": {
             "description": "C++ SDK for the AWS pca-connector-ad service"
@@ -5654,8 +5702,14 @@
           "sagemaker-featurestore-runtime": {
             "description": "C++ SDK for the AWS sagemaker-featurestore-runtime service"
           },
+          "sagemaker-gateway-runtime": {
+            "description": "C++ SDK for the AWS sagemaker-gateway-runtime service"
+          },
           "sagemaker-geospatial": {
             "description": "C++ SDK for the AWS sagemaker-geospatial service"
+          },
+          "sagemaker-inference-router-runtime": {
+            "description": "C++ SDK for the AWS sagemaker-inference-router-runtime service"
           },
           "sagemaker-metrics": {
             "description": "C++ SDK for the AWS sagemaker-metrics service"
@@ -5913,7 +5967,7 @@
             "description": "C++ SDK for the AWS xray service"
           }
         },
-        "version": "1.11.920"
+        "version": "1.11.940"
       },
       "files": [
         "configure-binary-dir.patch",
@@ -8116,7 +8170,7 @@
         "name": "blosc",
         "description": "A blocking, shuffling and loss-less compression library that can be faster than `memcpy()`",
         "homepage": "https://github.com/Blosc/c-blosc",
-        "license": "BSD-3-Clause",
+        "license": "BSD-3-Clause AND MIT AND Zlib",
         "dependencies": [
           "lz4",
           "snappy",
@@ -8131,7 +8185,7 @@
           "zlib",
           "zstd"
         ],
-        "version": "1.21.6"
+        "version": "1.21.7"
       },
       "files": [
         "0001-fix-CMake-config.patch",
@@ -8176,7 +8230,7 @@
             ]
           }
         },
-        "version": "3.7.0"
+        "version": "3.9.0"
       },
       "files": [
         "pkgconfig-dependencies.patch",
@@ -20335,7 +20389,7 @@
             "host": true
           }
         ],
-        "version": "2.11.0"
+        "version": "2.11.1"
       },
       "files": [
         "fix-bin-install-path.patch",
@@ -24471,59 +24525,6 @@
       ]
     },
     {
-      "name": "crashrpt",
-      "manifest": {
-        "name": "crashrpt",
-        "port-version": 4,
-        "description": "A crash reporting system for Windows applications",
-        "homepage": "https://crashrpt.sourceforge.net",
-        "license": "BSD-3-Clause",
-        "supports": "!osx & !linux & !uwp & (x86 | x64)",
-        "dependencies": [
-          "dbghelp",
-          "libjpeg-turbo",
-          "libogg",
-          "libpng",
-          "libtheora",
-          "tinyxml",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          "wtl",
-          "zlib"
-        ],
-        "features": {
-          "demos": {
-            "description": "Demo applications for CrashRptProbe"
-          },
-          "probe": {
-            "description": "The CrashRptProbe library"
-          },
-          "tests": {
-            "description": "Test application for crashrpt",
-            "dependencies": [
-              {
-                "name": "crashrpt",
-                "default-features": false,
-                "features": [
-                  "probe"
-                ]
-              }
-            ]
-          }
-        },
-        "version": "1.4.3"
-      },
-      "files": [
-        "001-add-install-target-and-find-deps.patch",
-        "002-fix-wtl-includepath.patch",
-        "003-add-definition-UNICODE.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
       "name": "crc32c",
       "manifest": {
         "name": "crc32c",
@@ -25640,11 +25641,10 @@
             "host": true
           }
         ],
-        "version": "32.219.1"
+        "version": "33.397.1"
       },
       "files": [
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
@@ -29704,6 +29704,7 @@
       "name": "elements",
       "manifest": {
         "name": "elements",
+        "port-version": 1,
         "description": "Elements is a lightweight, fine-grained, resolution independent, modular GUI library.",
         "homepage": "https://cycfi.github.io/elements",
         "license": "MIT",
@@ -33096,7 +33097,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.12.4"
+        "version-semver": "1.13.0"
       },
       "files": [
         "portfile.cmake",
@@ -44534,7 +44535,7 @@
             "supports": "windows & !uwp"
           }
         },
-        "version": "1.93.0"
+        "version": "1.93.1"
       },
       "files": [
         "CMakeLists.txt",
@@ -45023,7 +45024,7 @@
         "homepage": "https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html",
         "license": null,
         "supports": "(windows | linux) & x64",
-        "version": "2026.2.0"
+        "version": "2026.2.1"
       },
       "files": [
         "copy-from-dmg.cmake",
@@ -46722,7 +46723,7 @@
             "host": true
           }
         ],
-        "version": "0.9.11"
+        "version": "0.10.0"
       },
       "files": [
         "portfile.cmake",
@@ -53433,7 +53434,7 @@
             "host": true
           }
         ],
-        "version": "2.5.9"
+        "version": "2.5.10"
       },
       "files": [
         "explicit-bool-predicates.patch",
@@ -58445,7 +58446,7 @@
         "description": "A lightweight PDF, XPS, and E-book library",
         "homepage": "https://mupdf.com/core",
         "documentation": "https://mupdf.readthedocs.io/",
-        "license": "AGPL-3.0-or-later",
+        "license": "AGPL-3.0-or-later AND Apache-2.0 AND OFL-1.1 AND BSD-3-Clause AND ISC AND Unicode-3.0 AND LicenseRef-Kalle-Kaukonen AND LicenseRef-Public-Domain",
         "dependencies": [
           "freetype",
           "gumbo",
@@ -58476,7 +58477,7 @@
             ]
           }
         },
-        "version": "1.28.6"
+        "version": "1.28.7"
       },
       "files": [
         "CMakeLists.txt",
@@ -59297,9 +59298,10 @@
             "host": true
           }
         ],
-        "version": "3.2.7"
+        "version": "3.2.11"
       },
       "files": [
+        "fix-cpp-header-include.patch",
         "fix-export-macros.patch",
         "portfile.cmake",
         "usage",
@@ -62844,7 +62846,7 @@
             "description": "Enable integrated webserver"
           }
         },
-        "version": "22.2.5"
+        "version": "22.2.7"
       },
       "files": [
         "fix-pthreads4w-targets.patch",
@@ -63335,7 +63337,7 @@
             ]
           }
         },
-        "version": "8.18.7"
+        "version": "8.18.8"
       },
       "files": [
         "portfile.cmake",
@@ -65543,7 +65545,7 @@
             "host": true
           }
         ],
-        "version-date": "2026-09-23"
+        "version-date": "2026-11-27"
       },
       "files": [
         "CMakeLists.txt",
@@ -71750,7 +71752,7 @@
         "name": "mongo-c-driver",
         "description": "Client library written in C for MongoDB.",
         "homepage": "https://github.com/mongodb/mongo-c-driver",
-        "license": "Apache-2.0",
+        "license": "Apache-2.0 AND BSD-1-Clause AND ISC AND Zlib AND curl",
         "supports": "!uwp",
         "dependencies": [
           "libbson",
@@ -71792,7 +71794,7 @@
             ]
           }
         },
-        "version": "2.5.9"
+        "version": "2.5.10"
       },
       "files": [
         "disable-dynamic-when-static.patch",
@@ -73836,7 +73838,7 @@
             ]
           }
         },
-        "version": "0.4.9.2"
+        "version": "0.4.9.3"
       },
       "files": [
         "fix-cmakelist.patch",
@@ -79844,7 +79846,7 @@
       "name": "openimageio",
       "manifest": {
         "name": "openimageio",
-        "port-version": 1,
+        "port-version": 2,
         "description": "A library for reading and writing images, and a bunch of related classes, utilities, and application.",
         "homepage": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
         "license": "Apache-2.0",
@@ -79982,6 +79984,7 @@
       "files": [
         "fix-dependencies.patch",
         "fix-openimageio_include_dir.patch",
+        "fix-remove-prefixes-list-separator.patch",
         "fix-static-ffmpeg.patch",
         "imath-version-guard.patch",
         "portfile.cmake",
@@ -80661,11 +80664,10 @@
       "name": "opensubdiv",
       "manifest": {
         "name": "opensubdiv",
-        "port-version": 3,
         "description": "An Open-Source subdivision surface library.",
         "homepage": "https://github.com/PixarAnimationStudios/OpenSubdiv",
-        "license": "Apache-2.0",
-        "supports": "!(arm & android) & !uwp",
+        "license": null,
+        "supports": "!uwp",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -80681,7 +80683,8 @@
             "description": "Enable CUDA backend",
             "dependencies": [
               "cuda"
-            ]
+            ],
+            "supports": "!x86"
           },
           "dx": {
             "description": "Enable DirectX support",
@@ -80692,22 +80695,25 @@
                   "xp"
                 ]
               }
-            ]
-          },
-          "examples": {
-            "description": "Build examples"
+            ],
+            "supports": "windows"
           },
           "glew": {
             "description": "Enable GLEW wrapper library",
             "dependencies": [
-              "glew"
+              "glew",
+              {
+                "name": "opensubdiv",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
             ]
           },
-          "glfw": {
-            "description": "Build components depending on GLFW",
-            "dependencies": [
-              "glfw3"
-            ]
+          "metal": {
+            "description": "Enable Metal backend",
+            "supports": "osx | ios"
           },
           "omp": {
             "description": "Enable OpenMP backend"
@@ -80722,13 +80728,11 @@
             "description": "Enable OpenGL backend",
             "dependencies": [
               "opengl"
-            ]
+            ],
+            "supports": "!(android | ios)"
           },
-          "ptex": {
-            "description": "Enable Ptex support",
-            "dependencies": [
-              "ptex"
-            ]
+          "patch-shader-source": {
+            "description": "Enable patch shader source support"
           },
           "tbb": {
             "description": "Enable TBB backend",
@@ -80738,19 +80742,16 @@
           },
           "true-deriv-eval": {
             "description": "Enable true derivative evaluation for Gregory basis patches"
-          },
-          "tutorials": {
-            "description": "Enable tutorials build"
           }
         },
-        "version-semver": "3.5.0"
+        "version-semver": "3.8.0"
       },
       "files": [
+        "fix-android-install.patch",
         "fix-build-type.patch",
         "fix-dependencies.patch",
-        "fix-feature-cuda.patch",
-        "fix-notfind-header.patch",
-        "fix-version-search.patch",
+        "fix-find-dependencies.patch",
+        "fix-openmp-library.patch",
         "fix_compile-option.patch",
         "portfile.cmake",
         "vcpkg.json"
@@ -83988,7 +83989,7 @@
         "name": "pipewire",
         "description": "Low-latency audio/video router and processor. This port only builds the client library, not the server.",
         "homepage": "https://pipewire.org",
-        "license": "MIT",
+        "license": "MIT AND LicenseRef-FFTPACK-2004",
         "supports": "linux",
         "dependencies": [
           "glib",
@@ -83997,7 +83998,7 @@
             "host": true
           }
         ],
-        "version": "1.6.7"
+        "version": "1.6.12"
       },
       "files": [
         "portfile.cmake",
@@ -93001,7 +93002,7 @@
             "host": true
           }
         ],
-        "version": "13.1.0"
+        "version": "14.0.0"
       },
       "files": [
         "portfile.cmake",
@@ -93384,7 +93385,7 @@
             "host": true
           }
         ],
-        "version": "3.3.3"
+        "version": "3.3.5"
       },
       "files": [
         "portfile.cmake",
@@ -97932,7 +97933,6 @@
       "name": "sdl3",
       "manifest": {
         "name": "sdl3",
-        "port-version": 1,
         "description": "Simple DirectMedia Layer is a cross-platform development library designed to provide low level access to audio, keyboard, mouse, joystick, and graphics hardware via OpenGL and Direct3D.",
         "homepage": "https://www.libsdl.org",
         "license": "Zlib AND MIT AND Apache-2.0 AND BSD-3-Clause",
@@ -98141,7 +98141,7 @@
             "supports": "linux | bsd"
           }
         },
-        "version": "3.4.20"
+        "version": "3.4.22"
       },
       "files": [
         "fix-freebsd.patch",
@@ -98251,7 +98251,7 @@
             ]
           }
         },
-        "version": "3.4.8"
+        "version": "3.4.10"
       },
       "files": [
         "dependencies.diff",
@@ -98332,7 +98332,7 @@
             ]
           }
         },
-        "version": "3.2.4"
+        "version": "3.2.6"
       },
       "files": [
         "fluidsynth.diff",
@@ -99313,7 +99313,7 @@
             "host": true
           }
         ],
-        "version": "2026.22.1"
+        "version": "2026.23"
       },
       "files": [
         "portfile.cmake",
@@ -99933,7 +99933,7 @@
             "license": "LGPL-2.1-or-later"
           }
         },
-        "version-semver": "9.5.0"
+        "version-semver": "9.5.1"
       },
       "files": [
         "bindir.patch",
@@ -100769,7 +100769,7 @@
             "host": true
           }
         ],
-        "version": "0.4.0"
+        "version": "0.5.0"
       },
       "files": [
         "portfile.cmake",
@@ -102587,6 +102587,7 @@
       "name": "spookyhash",
       "manifest": {
         "name": "spookyhash",
+        "port-version": 1,
         "description": "Bob Jenkins' SpookyHash V2 non-cryptographic hash function.",
         "homepage": "https://burtleburtle.net/bob/hash/spooky.html",
         "license": "Unlicense",
@@ -109300,7 +109301,7 @@
       "name": "usd",
       "manifest": {
         "name": "usd",
-        "port-version": 2,
+        "port-version": 3,
         "description": "Universal Scene Description (USD) is an efficient, scalable system for authoring, reading, and streaming time-sampled scene description for interchange between graphics applications.",
         "homepage": "https://github.com/PixarAnimationStudios/OpenUSD",
         "license": null,
@@ -109326,10 +109327,7 @@
                 "name": "opensubdiv",
                 "default-features": false,
                 "features": [
-                  {
-                    "name": "opengl",
-                    "platform": "!osx & !ios"
-                  }
+                  "patch-shader-source"
                 ]
               }
             ]
@@ -109360,7 +109358,7 @@
                 "name": "opensubdiv",
                 "default-features": false,
                 "features": [
-                  "opengl"
+                  "patch-shader-source"
                 ]
               },
               "shaderc",
@@ -116740,10 +116738,11 @@
         ],
         "features": {
           "util": {
-            "description": "Build the command-line interface"
+            "description": "Build the command-line interface",
+            "supports": "!emscripten"
           }
         },
-        "version": "1.0.2"
+        "version": "1.0.3"
       },
       "files": [
         "portfile.cmake",
