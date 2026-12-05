@@ -1,5 +1,5 @@
 {
-  "version": "693ddcaf46f18fa9db0ace1ff4a1b764630fc626",
+  "version": "82a12286b87933ba253617ab98a0494671317cc3",
   "ports": [
     {
       "name": "3fd",
@@ -4279,7 +4279,7 @@
             "host": true
           }
         ],
-        "version": "1.1.3"
+        "version": "1.1.4"
       },
       "files": [
         "portfile.cmake",
@@ -6186,7 +6186,7 @@
             "supports": "windows & !uwp"
           }
         },
-        "version-semver": "1.16.4"
+        "version-semver": "1.16.5"
       },
       "files": [
         "portfile.cmake",
@@ -21145,7 +21145,7 @@
             "host": true
           }
         ],
-        "version": "4.0.8"
+        "version": "4.1.0"
       },
       "files": [
         "CMakeLists.txt",
@@ -26281,12 +26281,15 @@
             "supports": "!uwp & !android"
           }
         },
-        "version": "3.0.5"
+        "version": "3.0.6"
       },
       "files": [
+        "pkgconfig-msvc.patch",
         "portfile.cmake",
+        "system-tzdb.patch",
         "usage",
-        "vcpkg.json"
+        "vcpkg.json",
+        "windows-remote-api.patch"
       ]
     },
     {
@@ -27227,7 +27230,7 @@
             "platform": "linux & !static"
           }
         ],
-        "version-date": "2026-09-29"
+        "version-date": "2026-11-26"
       },
       "files": [
         "directx-dxc-config.cmake.in",
@@ -27255,7 +27258,7 @@
             "host": true
           }
         ],
-        "version": "1.620.2"
+        "version": "1.621.0"
       },
       "files": [
         "portfile.cmake",
@@ -27283,7 +27286,7 @@
             "host": true
           }
         ],
-        "version": "1.620.2"
+        "version": "1.621.0"
       },
       "files": [
         "directx12-config.cmake.in",
@@ -27343,6 +27346,7 @@
       "name": "directxmesh",
       "manifest": {
         "name": "directxmesh",
+        "port-version": 1,
         "description": "DirectXMesh geometry processing library",
         "homepage": "https://github.com/Microsoft/DirectXMesh",
         "documentation": "https://github.com/microsoft/DirectXMesh/wiki",
@@ -27388,6 +27392,7 @@
         "version-date": "2026-05-07"
       },
       "files": [
+        "VS2026Fix.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -27424,6 +27429,7 @@
       "name": "directxtex",
       "manifest": {
         "name": "directxtex",
+        "port-version": 1,
         "description": "DirectXTex texture processing library",
         "homepage": "https://github.com/Microsoft/DirectXTex",
         "documentation": "https://github.com/microsoft/DirectXTex/wiki",
@@ -27506,6 +27512,7 @@
         "version-date": "2026-05-07"
       },
       "files": [
+        "VS2026Fix.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json",
@@ -27516,7 +27523,7 @@
       "name": "directxtk",
       "manifest": {
         "name": "directxtk",
-        "port-version": 1,
+        "port-version": 2,
         "description": "A collection of helper classes for writing DirectX 11.x code in C++.",
         "homepage": "https://github.com/Microsoft/DirectXTK",
         "documentation": "https://github.com/microsoft/DirectXTK/wiki",
@@ -27568,6 +27575,7 @@
         "version-date": "2026-05-07"
       },
       "files": [
+        "VS2026Fix.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -27577,7 +27585,7 @@
       "name": "directxtk12",
       "manifest": {
         "name": "directxtk12",
-        "port-version": 1,
+        "port-version": 2,
         "description": "A collection of helper classes for writing DirectX 12 code in C++.",
         "homepage": "https://github.com/Microsoft/DirectXTK12",
         "documentation": "https://github.com/microsoft/DirectXTK12/wiki",
@@ -27642,6 +27650,7 @@
         "version-date": "2026-05-07"
       },
       "files": [
+        "VS2026Fix.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -28490,7 +28499,7 @@
         "documentation": "https://github.com/microsoft/DirectStorage",
         "license": null,
         "supports": "windows & !arm32 & !uwp & !xbox",
-        "version": "1.3.0"
+        "version": "1.4.0"
       },
       "files": [
         "dstorage-config.cmake.in",
@@ -30641,7 +30650,7 @@
       "manifest": {
         "name": "faad2",
         "description": "Freeware Advanced Audio (AAC) Decoder",
-        "homepage": "https://sourceforge.net/projects/faac/",
+        "homepage": "https://freewareadvancedaudio.github.io",
         "license": "GPL-2.0-or-later",
         "dependencies": [
           {
@@ -30649,9 +30658,11 @@
             "host": true
           }
         ],
-        "version": "2.11.2"
+        "version": "2.11.4"
       },
       "files": [
+        "fix-arm-thumb-inline-asm.patch",
+        "fix-math-library-linkage.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -31036,7 +31047,7 @@
       "name": "fastgltf",
       "manifest": {
         "name": "fastgltf",
-        "description": "A modern C++17 glTF 2.0 library focused on speed, correctness, and usability",
+        "description": "A modern C++20 glTF 2.0 library focused on speed, correctness, and usability",
         "homepage": "https://github.com/spnda/fastgltf",
         "license": "MIT",
         "dependencies": [
@@ -31051,7 +31062,7 @@
             "host": true
           }
         ],
-        "version": "1.0.1"
+        "version": "1.0.2"
       },
       "files": [
         "portfile.cmake",
@@ -31402,7 +31413,7 @@
       "name": "ffmpeg",
       "manifest": {
         "name": "ffmpeg",
-        "port-version": 2,
+        "port-version": 3,
         "description": [
           "A library to decode, encode, transcode, mux, demux, stream, filter and play pretty much anything that humans and machines have created.",
           "FFmpeg is the leading multimedia framework, able to decode, encode, transcode, mux, demux, stream, filter and play pretty much anything that humans and machines have created. It supports the most obscure ancient formats up to the cutting edge. No matter if they were designed by some standards committee, the community or a corporation. It is also highly portable: FFmpeg compiles, runs, and passes our testing infrastructure FATE across Linux, Mac OS X, Microsoft Windows, the BSDs, Solaris, etc. under a wide variety of build environments, machine architectures, and configurations."
@@ -31762,6 +31773,7 @@
                 "name": "ffmpeg",
                 "default-features": false,
                 "features": [
+                  "avformat",
                   "gpl"
                 ]
               },
@@ -42742,13 +42754,14 @@
             ]
           }
         },
-        "version": "1.92.901"
+        "version": "1.93.100"
       },
       "files": [
-        "cmake-config.diff",
         "disable-sdl-android.patch",
+        "fix-config-dependencies.diff",
         "fix-vulkan-binding.patch",
         "imgui-test-engine.diff",
+        "install-ios-android.diff",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -46412,6 +46425,7 @@
       "name": "juce",
       "manifest": {
         "name": "juce",
+        "port-version": 1,
         "description": "Open-source cross-platform C++ application framework for desktop and mobile applications, including VST, VST3, AU, AUv3, AAX and LV2 audio plug-ins and plug-in hosts",
         "homepage": "https://juce.com",
         "license": null,
@@ -46559,7 +46573,7 @@
             "description": "Enable WebBrowser support",
             "dependencies": [
               {
-                "name": "webview2",
+                "name": "webview2-sdk",
                 "platform": "windows"
               }
             ]
@@ -54639,6 +54653,7 @@
       "name": "libdvdcss",
       "manifest": {
         "name": "libdvdcss",
+        "port-version": 1,
         "description": "Accessing DVDs like a block device library",
         "homepage": "https://www.videolan.org/developers/libdvdcss.html",
         "license": "GPL-2.0-or-later",
@@ -54653,6 +54668,7 @@
       },
       "files": [
         "portfile.cmake",
+        "shell32.diff",
         "vcpkg.json"
       ]
     },
@@ -54660,7 +54676,6 @@
       "name": "libdvdnav",
       "manifest": {
         "name": "libdvdnav",
-        "port-version": 2,
         "description": "Library to navigate DVD disks",
         "homepage": "https://www.videolan.org/developers/libdvdnav.html",
         "license": "GPL-2.0-or-later",
@@ -54668,15 +54683,14 @@
         "dependencies": [
           "libdvdread",
           {
-            "name": "vcpkg-make",
+            "name": "vcpkg-tool-meson",
             "host": true
           }
         ],
-        "version-semver": "6.1.1"
+        "version-semver": "7.0.0"
       },
       "files": [
         "msvc.diff",
-        "no-undefined.diff",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -54685,23 +54699,21 @@
       "name": "libdvdread",
       "manifest": {
         "name": "libdvdread",
-        "port-version": 1,
         "description": "Library to read DVD disks",
         "homepage": "https://www.videolan.org/developers/libdvdnav.html",
         "license": "GPL-2.0-or-later",
         "supports": "!uwp & !xbox",
         "dependencies": [
+          "libdvdcss",
           {
-            "name": "dirent",
-            "platform": "windows"
-          },
-          "libdvdcss"
+            "name": "vcpkg-tool-meson",
+            "host": true
+          }
         ],
-        "version-semver": "6.1.3"
+        "version-semver": "7.1.1"
       },
       "files": [
-        "msvc.diff",
-        "no-undefined.diff",
+        "file-win32-no-unistd.diff",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -56100,7 +56112,7 @@
         "name": "libgpg-error",
         "description": "A runtime library for GnuPG and other software which likes to use it.",
         "homepage": "https://gnupg.org/software/libgpg-error/",
-        "license": "LGPL-2.1-or-later",
+        "license": "LGPL-2.1-or-later AND GPL-2.0-or-later AND FSFULLR",
         "supports": "!windows | mingw",
         "dependencies": [
           {
@@ -56127,7 +56139,7 @@
             ]
           }
         },
-        "version": "1.61"
+        "version": "1.62"
       },
       "files": [
         "android.diff",
@@ -61139,7 +61151,7 @@
         "name": "libslirp",
         "description": "libslirp is a user-mode networking library used by virtual machines, containers or various tools.",
         "homepage": "https://gitlab.freedesktop.org/slirp/libslirp",
-        "license": "BSD-3-Clause",
+        "license": "BSD-3-Clause AND MIT",
         "dependencies": [
           "glib",
           {
@@ -61147,9 +61159,10 @@
             "host": true
           }
         ],
-        "version-semver": "4.9.7"
+        "version-semver": "4.9.8"
       },
       "files": [
+        "force-disable-valgrind.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -62099,10 +62112,9 @@
             ]
           }
         },
-        "version-semver": "2.3.3"
+        "version-semver": "2.3.4"
       },
       "files": [
-        "missing_include.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -63412,6 +63424,9 @@
               "tiff"
             ]
           },
+          "tools": {
+            "description": "Build tools."
+          },
           "webp": {
             "description": "Build with WebP support.",
             "dependencies": [
@@ -63425,7 +63440,7 @@
             ]
           }
         },
-        "version": "8.18.8"
+        "version": "8.19.0"
       },
       "files": [
         "portfile.cmake",
@@ -65069,7 +65084,6 @@
         "homepage": "https://chromium.googlesource.com/libyuv/libyuv",
         "license": null,
         "dependencies": [
-          "libjpeg-turbo",
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -65084,16 +65098,23 @@
           }
         ],
         "features": {
+          "jpeg": {
+            "description": "Enable MJPEG decoding and conversion support",
+            "dependencies": [
+              "libjpeg-turbo"
+            ]
+          },
           "tools": {
             "description": "build command line tool",
             "supports": "!android & !ios & !xbox & !wasm32"
           }
         },
-        "version": "1916"
+        "version": "1989"
       },
       "files": [
-        "cmake.diff",
-        "libyuv-config.cmake",
+        "cmake.patch",
+        "fix-android-sme.patch",
+        "libyuv-config.cmake.in",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -65903,7 +65924,7 @@
             "host": true
           }
         ],
-        "version": "9.4.3"
+        "version": "9.4.4"
       },
       "files": [
         "portfile.cmake",
@@ -75729,7 +75750,7 @@
             "host": true
           }
         ],
-        "version": "3.2.0"
+        "version": "3.2.1"
       },
       "files": [
         "portfile.cmake",
@@ -82076,34 +82097,6 @@
       ]
     },
     {
-      "name": "osg-qt",
-      "manifest": {
-        "name": "osg-qt",
-        "port-version": 3,
-        "description": "osgQt - Qt project for making use of OpenSceneGraph(OSG)",
-        "dependencies": [
-          "osg",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          }
-        ],
-        "version-string": "Qt5"
-      },
-      "files": [
-        "CMakeLists.patch",
-        "OsgMacroUtils.patch",
-        "fix-static-install.patch",
-        "portfile.cmake",
-        "use-lib.patch",
-        "vcpkg.json"
-      ]
-    },
-    {
       "name": "osgearth",
       "manifest": {
         "name": "osgearth",
@@ -82172,10 +82165,11 @@
       "name": "osgqopengl",
       "manifest": {
         "name": "osgqopengl",
+        "port-version": 1,
         "description": "OpenSceneGraph Qt library for using Qt with OpenSceneGraph.",
         "homepage": "https://github.com/emminizer/osgQOpenGL",
         "license": null,
-        "supports": "!(arm | x86 | wasm32 | android | xbox)",
+        "supports": "!((arm & !arm64) | x86 | wasm32 | android | xbox)",
         "dependencies": [
           "opengl",
           {
@@ -84797,11 +84791,13 @@
       "name": "poco",
       "manifest": {
         "name": "poco",
+        "port-version": 1,
         "description": "Modern, powerful open source C++ class libraries for building network and internet-based applications that run on desktop, server, mobile and embedded systems.",
         "homepage": "https://github.com/pocoproject/poco",
         "license": "BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT AND Zlib",
         "supports": "!uwp",
         "dependencies": [
+          "double-conversion",
           "pcre2",
           "utf8proc",
           {
@@ -85063,17 +85059,7 @@
             ]
           },
           "util": {
-            "description": "Utility support library for POCO",
-            "dependencies": [
-              {
-                "name": "poco",
-                "default-features": false,
-                "features": [
-                  "json",
-                  "xml"
-                ]
-              }
-            ]
+            "description": "Utility support library for POCO"
           },
           "xml": {
             "description": "XML support for POCO",
@@ -85091,6 +85077,7 @@
         "0002-arm64-pcre.patch",
         "0003-fix-dependency.patch",
         "0008-fix-mingw-compilation.patch",
+        "devendor-double-conversion.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -97066,7 +97053,7 @@
       "name": "saucer",
       "manifest": {
         "name": "saucer",
-        "port-version": 8,
+        "port-version": 9,
         "description": "Next-gen desktop apps with web-frontend in C++",
         "homepage": "https://saucer.github.io/",
         "license": "MIT",
@@ -97091,7 +97078,7 @@
             "host": true
           },
           {
-            "name": "webview2",
+            "name": "webview2-sdk",
             "platform": "windows"
           }
         ],
@@ -99456,7 +99443,7 @@
             "host": true
           }
         ],
-        "version": "2026.23"
+        "version": "2026.23.1"
       },
       "files": [
         "portfile.cmake",
@@ -101005,9 +100992,12 @@
         "dependencies": [
           {
             "name": "slick-queue",
-            "version>=": "2.3.0"
+            "version>=": "2.5.0"
           },
-          "slick-shm",
+          {
+            "name": "slick-shm",
+            "version>=": "0.1.7"
+          },
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -101017,7 +101007,7 @@
             "host": true
           }
         ],
-        "version": "0.5.0"
+        "version": "0.5.2"
       },
       "files": [
         "portfile.cmake",
@@ -101044,7 +101034,7 @@
             "host": true
           }
         ],
-        "version": "2.4.0"
+        "version": "2.5.0"
       },
       "files": [
         "portfile.cmake",
@@ -101118,7 +101108,7 @@
         "dependencies": [
           {
             "name": "slick-shm",
-            "version>=": "0.1.6"
+            "version>=": "0.1.7"
           },
           {
             "name": "vcpkg-cmake",
@@ -101129,7 +101119,7 @@
             "host": true
           }
         ],
-        "version": "2.1.0"
+        "version": "2.1.1"
       },
       "files": [
         "portfile.cmake",
@@ -101147,11 +101137,11 @@
         "dependencies": [
           {
             "name": "slick-queue",
-            "version>=": "2.3.0"
+            "version>=": "2.5.0"
           },
           {
             "name": "slick-stream-buffer",
-            "version>=": "2.1.0"
+            "version>=": "2.1.1"
           },
           {
             "name": "vcpkg-cmake",
@@ -101162,7 +101152,7 @@
             "host": true
           }
         ],
-        "version": "2.2.0"
+        "version": "2.2.1"
       },
       "files": [
         "portfile.cmake",
@@ -106346,10 +106336,12 @@
             ]
           }
         },
-        "version": "5.5.4"
+        "version": "5.5.5"
       },
       "files": [
+        "fix-arm64-windows.patch",
         "fix-link-include-path.patch",
+        "fix-pkgconfig-deps.patch",
         "fix_static_link_icu.patch",
         "portfile.cmake",
         "target-curl.diff",
@@ -107335,7 +107327,7 @@
             "host": true
           }
         ],
-        "version": "3.21.3"
+        "version": "3.22.2"
       },
       "files": [
         "CMakeLists.txt",
@@ -109471,7 +109463,7 @@
         "name": "urdfdom-headers",
         "description": "The URDF (U-Robot Description Format) headers provides core data structure headers for URDF.",
         "homepage": "https://github.com/ros/urdfdom_headers",
-        "license": "BSD-2-Clause",
+        "license": "BSD-3-Clause",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -109482,7 +109474,7 @@
             "host": true
           }
         ],
-        "version": "1.1.1"
+        "version": "1.1.3"
       },
       "files": [
         "fix-include-path.patch",
@@ -109553,7 +109545,6 @@
       "name": "usd",
       "manifest": {
         "name": "usd",
-        "port-version": 3,
         "description": "Universal Scene Description (USD) is an efficient, scalable system for authoring, reading, and streaming time-sampled scene description for interchange between graphics applications.",
         "homepage": "https://github.com/PixarAnimationStudios/OpenUSD",
         "license": null,
@@ -109605,23 +109596,33 @@
           "vulkan": {
             "description": "Enable Vulkan based components",
             "dependencies": [
-              "opengl",
               {
-                "name": "opensubdiv",
-                "default-features": false,
-                "features": [
-                  "patch-shader-source"
-                ]
+                "name": "libx11",
+                "platform": "linux"
               },
               "shaderc",
+              {
+                "name": "usd",
+                "default-features": false,
+                "features": [
+                  "imaging"
+                ]
+              },
               "vulkan",
+              {
+                "name": "vulkan-loader",
+                "features": [
+                  "xlib"
+                ],
+                "platform": "linux"
+              },
               "vulkan-memory-allocator",
               "vulkan-utility-libraries"
             ],
             "supports": "!ios"
           }
         },
-        "version": "26.8"
+        "version": "26.11.1"
       },
       "files": [
         "003-fix-dep.patch",
@@ -113215,9 +113216,9 @@
       ]
     },
     {
-      "name": "webview2",
+      "name": "webview2-sdk",
       "manifest": {
-        "name": "webview2",
+        "name": "webview2-sdk",
         "description": "The WebView2 control allows you to embed web technologies (HTML, CSS, and JavaScript) using Microsoft Edge",
         "homepage": "https://docs.microsoft.com/en-us/microsoft-edge/webview2",
         "documentation": "https://docs.microsoft.com/en-us/microsoft-edge/webview2",
@@ -113593,7 +113594,7 @@
         "homepage": "https://github.com/GiovanniDicanio/WinReg",
         "license": "MIT",
         "supports": "windows & !uwp",
-        "version": "14.1.1"
+        "version": "15.0.0"
       },
       "files": [
         "portfile.cmake",
@@ -114236,7 +114237,7 @@
       "name": "wxwidgets",
       "manifest": {
         "name": "wxwidgets",
-        "port-version": 1,
+        "port-version": 2,
         "description": [
           "Widget toolkit and tools library for creating graphical user interfaces (GUIs) for cross-platform applications. ",
           "Set WXWIDGETS_USE_STL in a custom triplet to build with the wxUSE_STL build option.",
@@ -114349,7 +114350,7 @@
             "description": "The Edge backend uses Microsoft's Edge WebView2",
             "dependencies": [
               {
-                "name": "webview2",
+                "name": "webview2-sdk",
                 "platform": "windows"
               }
             ]
