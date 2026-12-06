@@ -1,5 +1,5 @@
 {
-  "version": "82a12286b87933ba253617ab98a0494671317cc3",
+  "version": "0e54c56a29db185d784a3afeb864b8ca822c1866",
   "ports": [
     {
       "name": "3fd",
@@ -165,7 +165,7 @@
       "name": "abseil",
       "manifest": {
         "name": "abseil",
-        "port-version": 3,
+        "port-version": 4,
         "description": [
           "Abseil is an open-source collection of C++ library code designed to augment the C++ standard library. The Abseil library code is collected from Google's own C++ code base, has been extensively tested and used in production, and is the same code we depend on in our daily coding lives.",
           "In some cases, Abseil provides pieces missing from the C++ standard; in others, Abseil provides alternatives to the standard for special needs we've found through usage in the Google code base. We denote those cases clearly within the library code we provide you.",
@@ -190,6 +190,7 @@
         "fix-gcc13-constexpr-function-pointer.patch",
         "fix-heterogeneous_lookup_testing-target.patch",
         "fix-mingw-dll.patch",
+        "fix-nvcc-lookup.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -20452,7 +20453,7 @@
       "name": "ceres",
       "manifest": {
         "name": "ceres",
-        "port-version": 6,
+        "port-version": 7,
         "description": "non-linear optimization package",
         "homepage": "https://github.com/ceres-solver/ceres-solver",
         "license": "Apache-2.0",
@@ -20524,6 +20525,7 @@
         "0006_fix_cuda_architectures.patch",
         "0007_support_cuda_13.patch",
         "0008_support_eigen3_5.patch",
+        "0009_cuda_kernels_cxx17.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -22467,12 +22469,14 @@
         "name": "colmap",
         "description": "COLMAP is a general-purpose Structure-from-Motion (SfM) and Multi-View Stereo (MVS) pipeline with a graphical and command-line interface.",
         "homepage": "https://colmap.github.io/",
-        "license": "BSD-3-Clause",
+        "license": "BSD-3-Clause AND AGPL-3.0-or-later AND BSD-2-Clause AND MIT",
         "supports": "(linux | windows | osx) & (x86 | x64 | arm64)",
         "dependencies": [
           "boost-algorithm",
           "boost-graph",
           "boost-heap",
+          "boost-predef",
+          "boost-preprocessor",
           "boost-program-options",
           "boost-property-map",
           "boost-property-tree",
@@ -22487,12 +22491,7 @@
           "eigen3",
           "faiss",
           "gflags",
-          "glew",
           "glog",
-          {
-            "name": "jasper",
-            "default-features": false
-          },
           "metis",
           "openimageio",
           "poselib",
@@ -22506,27 +22505,61 @@
             "host": true
           }
         ],
+        "default-features": [
+          "cgal",
+          "download"
+        ],
         "features": {
+          "caspar": {
+            "description": "Build the experimental Caspar GPU bundle adjustment backend (requires SM75 or newer).",
+            "dependencies": [
+              {
+                "name": "colmap",
+                "default-features": false,
+                "features": [
+                  "cuda"
+                ]
+              }
+            ],
+            "license": null
+          },
           "cgal": {
             "description": "Build with CGAL support.",
             "dependencies": [
+              "boost-container-hash",
               "cgal"
             ]
           },
           "cuda": {
             "description": "Build with CUDA support for the native architecture.",
             "dependencies": [
-              "cuda"
-            ]
+              {
+                "name": "ceres",
+                "features": [
+                  "cuda"
+                ]
+              },
+              "cuda",
+              "glew"
+            ],
+            "license": null
           },
           "cuda-redist": {
             "description": "Build with redistributable CUDA support for common supported compute architectures.",
             "dependencies": [
-              "cuda"
-            ]
+              {
+                "name": "ceres",
+                "features": [
+                  "cuda"
+                ]
+              },
+              "cuda",
+              "glew"
+            ],
+            "license": null
           },
           "download": {
-            "description": "Build with automatic resource download support.",
+            "description": "Build with download support (automatic download of ONNX models and vocabulary trees).",
             "dependencies": [
               {
                 "name": "cryptopp",
@@ -22534,10 +22567,17 @@
               },
               {
                 "name": "curl",
-                "default-features": false,
                 "features": [
-                  "ssl"
-                ]
+                  "sspi"
+                ],
+                "platform": "windows"
+              },
+              {
+                "name": "curl",
+                "features": [
+                  "openssl"
+                ],
+                "platform": "!windows"
               },
               {
                 "name": "openssl",
@@ -22548,13 +22588,30 @@
           "gui": {
             "description": "Build with GUI support.",
             "dependencies": [
+              "glew",
               "qtbase",
               "qtsvg"
-            ]
+            ],
+            "license": null
           },
           "onnx": {
-            "description": "Build with ONNX support.",
+            "description": "Build with ONNX Runtime support (ALIKED, LightGlue, ...).",
             "dependencies": [
+              "onnxruntime"
+            ],
+            "supports": "!osx"
+          },
+          "onnx-cuda": {
+            "description": "Build with ONNX Runtime support and its CUDA execution provider.",
+            "dependencies": [
+              {
+                "name": "colmap",
+                "default-features": false,
+                "features": [
+                  "cuda",
+                  "onnx"
+                ]
+              },
               {
                 "name": "onnxruntime",
                 "features": [
@@ -22562,15 +22619,19 @@
                 ]
               }
             ],
-            "supports": "windows"
+            "license": null
           }
         },
-        "version": "4.1.1"
+        "version": "4.2.1"
       },
       "files": [
-        "fix-dependencies.patch",
+        "caspar-msvc-force-include.diff",
+        "caspar-public-headers.diff",
+        "cryptopp-config.diff",
         "no-glu.diff",
+        "optional-opengl.diff",
         "portfile.cmake",
+        "qt6-only.diff",
         "usage",
         "vcpkg.json"
       ]
@@ -26408,7 +26469,7 @@
         "name": "dawn",
         "description": "Dawn is an open-source and cross-platform implementation of the WebGPU standard.",
         "homepage": "https://dawn.googlesource.com/dawn",
-        "license": "BSD-3-Clause",
+        "license": "BSD-3-Clause AND Apache-2.0 AND (MIT OR NCSA)",
         "dependencies": [
           {
             "name": "abseil",
@@ -26513,7 +26574,7 @@
             "supports": "linux | freebsd | openbsd"
           }
         },
-        "version": "20261111.144539"
+        "version": "20261203.214319"
       },
       "files": [
         "000-fix-emdawnwebgpu.patch",
@@ -34834,7 +34895,7 @@
       "name": "gdal",
       "manifest": {
         "name": "gdal",
-        "port-version": 3,
+        "port-version": 4,
         "description": "The Geographic Data Abstraction Library for reading and writing geospatial raster and vector data",
         "homepage": "https://gdal.org",
         "license": null,
@@ -57762,11 +57823,11 @@
         ],
         "features": {
           "tools": {
-            "description": "Build tools",
+            "description": "Build the xz, xzdec, lzmadec, and lzmainfo executables",
             "license": "LGPL-2.1-or-later"
           }
         },
-        "version": "5.8.4"
+        "version": "5.8.5"
       },
       "files": [
         "build-tools.patch",
@@ -61774,6 +61835,7 @@
       "name": "libssh",
       "manifest": {
         "name": "libssh",
+        "port-version": 1,
         "description": "libssh is a multiplatform C library implementing the SSHv2 protocol on client and server side",
         "homepage": "https://www.libssh.org",
         "license": "LGPL-2.1-only",
@@ -61822,6 +61884,7 @@
         "0001-export-pkgconfig-file.patch",
         "0003-no-source-write.patch",
         "0004-file-permissions-constants.patch",
+        "0005-private-strndup.patch",
         "android-glob-tilde.diff",
         "portfile.cmake",
         "vcpkg.json"
@@ -77333,6 +77396,7 @@
       "name": "onnxruntime",
       "manifest": {
         "name": "onnxruntime",
+        "port-version": 1,
         "description": "ONNX Runtime: cross-platform, high performance ML inferencing and training accelerator",
         "homepage": "https://github.com/microsoft/onnxruntime",
         "license": "MIT",
@@ -77461,6 +77525,7 @@
       "files": [
         "fix-cmake-cuda.patch",
         "fix-cmake-mlas.patch",
+        "fix-cmake-static-include.patch",
         "fix-cmake.patch",
         "fix-debug-schema-count.patch",
         "portfile.cmake",
@@ -85787,10 +85852,10 @@
             "host": true
           }
         ],
-        "version": "2.0.5"
+        "version-date": "2026-10-07"
       },
       "files": [
-        "fatal-errors.patch",
+        "find-eigen3.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -100875,7 +100940,7 @@
         "dependencies": [
           {
             "name": "slick-queue",
-            "version>=": "2.3.0"
+            "version>=": "2.5.0"
           },
           {
             "name": "vcpkg-cmake",
@@ -100886,7 +100951,7 @@
             "host": true
           }
         ],
-        "version": "2.4.0"
+        "version": "2.4.1"
       },
       "files": [
         "portfile.cmake",
@@ -105792,7 +105857,7 @@
             "host": true
           }
         ],
-        "version-semver": "0.8.3"
+        "version-semver": "0.8.4"
       },
       "files": [
         "portfile.cmake",
