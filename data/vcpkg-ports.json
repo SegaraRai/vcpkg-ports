@@ -1,5 +1,5 @@
 {
-  "version": "0e54c56a29db185d784a3afeb864b8ca822c1866",
+  "version": "2b79905aad2ce7189465c685f90636347f3ba767",
   "ports": [
     {
       "name": "3fd",
@@ -56798,7 +56798,6 @@
       "name": "libiconv",
       "manifest": {
         "name": "libiconv",
-        "port-version": 1,
         "description": [
           "iconv() text conversion.",
           "This port installs GNU libiconv if the system C runtime doesn't provide a suitable iconv() implementation."
@@ -56816,12 +56815,11 @@
             "host": true
           }
         ],
-        "version": "1.19"
+        "version": "1.19.1"
       },
       "files": [
         "0002-Config-for-MSVC.patch",
         "0003-Add-export.patch",
-        "0004-ModuleFileName.patch",
         "portfile.cmake",
         "usage",
         "vcpkg-cmake-wrapper.cmake",
@@ -86879,7 +86877,7 @@
       "name": "pulseaudio",
       "manifest": {
         "name": "pulseaudio",
-        "port-version": 3,
+        "port-version": 4,
         "description": "PulseAudio is a sound server, originally created to overcome the limitations of the Enlightened Sound Daemon (EsounD)",
         "homepage": "https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Community/",
         "license": null,
@@ -86923,24 +86921,11 @@
             "host": true
           }
         ],
-        "features": {
-          "gstreamer": {
-            "description": [
-              "Use GStreamer media-related functionality.",
-              "This feauture may cause dependency cycles with other libs used by gstreamer."
-            ],
-            "dependencies": [
-              {
-                "name": "gstreamer",
-                "default-features": false
-              }
-            ]
-          }
-        },
         "version": "17.0"
       },
       "files": [
         "portfile.cmake",
+        "undefined-version.patch",
         "vcpkg.json"
       ]
     },
