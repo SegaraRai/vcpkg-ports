@@ -1,5 +1,5 @@
 {
-  "version": "b108317a9117d36182ce050ddd3ffba94dd2b7c6",
+  "version": "94925a40b8eefc2a337321d7816d13fc35f2a6e6",
   "ports": [
     {
       "name": "3fd",
@@ -39680,7 +39680,6 @@
       "name": "grpc",
       "manifest": {
         "name": "grpc",
-        "port-version": 1,
         "description": "gRPC is a modern, open source, high-performance remote procedure call (RPC) framework that can run anywhere. gRPC enables client and server applications to communicate transparently, and simplifies the building of connected systems.",
         "homepage": "https://github.com/grpc/grpc",
         "license": "Apache-2.0",
@@ -39735,7 +39734,7 @@
             ]
           }
         },
-        "version-semver": "1.84.0"
+        "version-semver": "1.86.0"
       },
       "files": [
         "00001-fix-uwp.patch",
@@ -54796,7 +54795,7 @@
           "zlib",
           "zstd"
         ],
-        "version": "2.3.3"
+        "version": "2.3.4"
       },
       "files": [
         "dependencies.diff",
@@ -60569,14 +60568,18 @@
       "name": "libremidi",
       "manifest": {
         "name": "libremidi",
-        "port-version": 1,
+        "port-version": 2,
         "description": "A modern C++ MIDI real-time & file I/O library",
         "homepage": "https://github.com/jcelerier/libremidi",
-        "license": "BSD-2-Clause",
+        "license": "BSD-2-Clause AND MIT",
         "dependencies": [
           {
             "name": "alsa",
             "platform": "linux"
+          },
+          {
+            "name": "cppwinrt",
+            "platform": "windows & !mingw"
           },
           {
             "name": "vcpkg-cmake",
@@ -64442,7 +64445,7 @@
       "manifest": {
         "name": "libxkbcommon",
         "description": "keymap handling library for toolkits and window systems",
-        "homepage": "https://xkbcommon.org/",
+        "homepage": "https://xkbcommon.org",
         "license": null,
         "dependencies": [
           "getopt",
@@ -64458,7 +64461,7 @@
           },
           "xcb-render-util"
         ],
-        "version": "1.13.2"
+        "version": "1.13.3"
       },
       "files": [
         "build.patch",
@@ -81025,7 +81028,7 @@
         "homepage": "https://github.com/ValveSoftware/openvr",
         "license": "BSD-3-Clause",
         "supports": "(windows & !uwp & (x64 | x86)) | (linux & (x64 | x86 | arm64))",
-        "version": "2.15.6"
+        "version": "2.18.4"
       },
       "files": [
         "portfile.cmake",
@@ -83924,7 +83927,7 @@
         "dependencies": [
           "plf-tools"
         ],
-        "version": "7.7.15"
+        "version": "7.8.1"
       },
       "files": [
         "portfile.cmake",
@@ -83938,7 +83941,7 @@
         "description": "plf::hive is a fork of plf::colony to match the current C++ standards proposal.",
         "homepage": "https://plflib.org/colony.htm",
         "license": "Zlib",
-        "version": "1.55.0"
+        "version": "1.55.51"
       },
       "files": [
         "portfile.cmake",
@@ -83955,7 +83958,7 @@
         "dependencies": [
           "plf-tools"
         ],
-        "version": "1.4.10"
+        "version": "1.4.16"
       },
       "files": [
         "portfile.cmake",
@@ -83972,7 +83975,7 @@
         "dependencies": [
           "plf-tools"
         ],
-        "version": "7.6.36"
+        "version": "7.6.54"
       },
       "files": [
         "portfile.cmake",
@@ -84003,7 +84006,7 @@
         "dependencies": [
           "plf-tools"
         ],
-        "version": "2.0.36"
+        "version": "2.0.51"
       },
       "files": [
         "portfile.cmake",
@@ -84020,7 +84023,7 @@
         "dependencies": [
           "plf-tools"
         ],
-        "version": "2.0.37"
+        "version": "2.0.54"
       },
       "files": [
         "portfile.cmake",
@@ -84034,7 +84037,7 @@
         "description": "Toolsets shared across plf:: libraries",
         "homepage": "https://www.plflib.org",
         "license": "Zlib",
-        "version": "1.0.8"
+        "version": "1.0.18"
       },
       "files": [
         "portfile.cmake",
@@ -94273,7 +94276,7 @@
             "host": true
           }
         ],
-        "version": "0.36.3"
+        "version": "0.45.0"
       },
       "files": [
         "portfile.cmake",
@@ -94667,12 +94670,16 @@
       "name": "rioki-glow",
       "manifest": {
         "name": "rioki-glow",
-        "port-version": 1,
         "description": "OpenGL Object Wrapper",
         "homepage": "https://github.com/rioki/glow",
         "license": "MIT",
         "dependencies": [
-          "glew",
+          {
+            "name": "glad",
+            "features": [
+              "gl-api-46"
+            ]
+          },
           "glm",
           {
             "name": "vcpkg-cmake",
@@ -94683,10 +94690,10 @@
             "host": true
           }
         ],
-        "version-semver": "0.2.1"
+        "version-semver": "0.3.2"
       },
       "files": [
-        "add-iostream.diff",
+        "fix-cmake.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -99197,7 +99204,7 @@
         "name": "sheenbidi",
         "description": "SheenBidi is a lightweight, fast and stable implementation of the Unicode Bidirectional Algorithm.",
         "homepage": "https://github.com/Tehreer/SheenBidi",
-        "license": "Apache-2.0",
+        "license": "Apache-2.0 AND Unicode-3.0",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -99213,7 +99220,7 @@
             "description": "Enable the experimental text editing and analysis API"
           }
         },
-        "version": "3.0.0"
+        "version": "3.1.0"
       },
       "files": [
         "portfile.cmake",
@@ -99318,6 +99325,21 @@
         "version-semver": "1.7.3"
       },
       "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "signalsmith-linear",
+      "manifest": {
+        "name": "signalsmith-linear",
+        "description": "Signalsmith Audio's C++ linear algebra and FFT support library",
+        "homepage": "https://github.com/Signalsmith-Audio/linear",
+        "license": "MIT",
+        "version-semver": "0.6.6"
+      },
+      "files": [
+        "fix-standalone-approx-header.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -100548,7 +100570,7 @@
             "host": true
           }
         ],
-        "version": "4.2.0"
+        "version": "4.3.1"
       },
       "files": [
         "portfile.cmake",
@@ -102881,7 +102903,7 @@
             ]
           }
         },
-        "version": "3.54.1"
+        "version": "3.55.0"
       },
       "files": [
         "CMakeLists.txt",
@@ -109942,7 +109964,7 @@
             "host": true
           }
         ],
-        "version-date": "2025-05-29"
+        "version-date": "2026-12-07"
       },
       "files": [
         "cmake-get-vars.cmake.in",
@@ -114649,6 +114671,7 @@
       "name": "xmlsec",
       "manifest": {
         "name": "xmlsec",
+        "port-version": 1,
         "description": "XML Security Library is a C library based on LibXML2. The library supports major XML security standards.",
         "homepage": "https://www.aleksey.com/xmlsec/",
         "license": "X11 AND MPL-1.1",
