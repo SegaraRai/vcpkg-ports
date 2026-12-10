@@ -1,5 +1,5 @@
 {
-  "version": "94925a40b8eefc2a337321d7816d13fc35f2a6e6",
+  "version": "0dd40d9109fe8ba51ef830f351234549de3b6adc",
   "ports": [
     {
       "name": "3fd",
@@ -112,6 +112,24 @@
           }
         ],
         "features": {
+          "audiohut": {
+            "description": "Build LinkAudioHut command line tool",
+            "dependencies": [
+              {
+                "name": "alsa",
+                "platform": "linux"
+              },
+              {
+                "name": "asiosdk",
+                "platform": "windows"
+              },
+              {
+                "name": "portaudio",
+                "platform": "linux | freebsd"
+              }
+            ],
+            "supports": "!android & !openbsd"
+          },
           "coretest": {
             "description": "Build LinkCoreTest suite",
             "dependencies": [
@@ -131,7 +149,7 @@
             "dependencies": [
               {
                 "name": "alsa",
-                "platform": "linux | android | freebsd | openbsd"
+                "platform": "linux"
               },
               {
                 "name": "asiosdk",
@@ -139,25 +157,26 @@
               },
               {
                 "name": "portaudio",
-                "platform": "linux | android | freebsd | openbsd"
+                "platform": "linux | freebsd"
               }
             ],
-            "supports": "!android"
+            "supports": "!android & !openbsd"
           },
           "hutsilent": {
             "description": "Build LinkHutSilent command line tool",
             "supports": "!uwp"
           }
         },
-        "version": "3.1.5"
+        "version": "4.1.1"
       },
       "files": [
-        "fix_android_build.patch",
+        "fix_cmake_config.patch",
         "no-werror.patch",
         "portfile.cmake",
         "replace_asiosdk_download_by_vcpkg_asiosdk.patch",
         "replace_local_asiostandalone_by_vcpkg_asio.patch",
         "replace_local_catch_by_vcpkg_catch2.patch",
+        "usage",
         "vcpkg.json"
       ]
     },
@@ -1508,7 +1527,7 @@
       "name": "anyxx",
       "manifest": {
         "name": "anyxx",
-        "description": "any++ / Any++ : How to trait any virtual, static or variant?",
+        "description": "Any++: C++ external polymorphism",
         "homepage": "https://github.com/bitfactory-software/anyxx",
         "license": "MIT",
         "dependencies": [
@@ -1521,11 +1540,10 @@
             "host": true
           }
         ],
-        "version": "0.7.0"
+        "version": "0.8.4"
       },
       "files": [
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
@@ -8230,7 +8248,7 @@
             ]
           }
         },
-        "version": "3.9.0"
+        "version": "3.9.1"
       },
       "files": [
         "pkgconfig-dependencies.patch",
@@ -21944,7 +21962,7 @@
             "host": true
           }
         ],
-        "version": "2.0.4"
+        "version": "2.0.5"
       },
       "files": [
         "portfile.cmake",
@@ -23316,7 +23334,7 @@
         "description": "Support types and functions for C++20 coroutines",
         "homepage": "https://github.com/microsoft/cpp-async",
         "license": "MIT",
-        "version": "1.2.0"
+        "version": "1.2.1"
       },
       "files": [
         "portfile.cmake",
@@ -26791,7 +26809,7 @@
             "supports": "!windows"
           }
         },
-        "version": "1.16.4"
+        "version": "1.16.6"
       },
       "files": [
         "cmake.dep.patch",
@@ -33188,7 +33206,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.13.0"
+        "version-semver": "1.13.2"
       },
       "files": [
         "portfile.cmake",
@@ -35988,14 +36006,14 @@
               },
               "spirv-headers",
               "vulkan"
-            ]
+            ],
+            "supports": "!(x86 | arm32 | wasm32)"
           }
         },
-        "version": "1.0.0"
+        "version": "1.2.0"
       },
       "files": [
         "cmake-config.diff",
-        "fix-vulkan-32bit.diff",
         "pkgconfig.diff",
         "portfile.cmake",
         "relax-link-options.diff",
@@ -44872,11 +44890,10 @@
             "host": true
           }
         ],
-        "version": "0.3.0"
+        "version": "1.0.0"
       },
       "files": [
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
@@ -46367,7 +46384,7 @@
             "host": true
           }
         ],
-        "version": "1.9.6"
+        "version": "1.9.8"
       },
       "files": [
         "portfile.cmake",
@@ -52522,7 +52539,7 @@
             "host": true
           }
         ],
-        "version": "3.54.1"
+        "version": "3.55.0"
       },
       "files": [
         "CMakeLists.txt",
@@ -53586,7 +53603,7 @@
             "host": true
           }
         ],
-        "version": "2.6.0"
+        "version": "2.6.1"
       },
       "files": [
         "explicit-bool-predicates.patch",
@@ -58380,6 +58397,7 @@
       "manifest": {
         "name": "libmorton",
         "description": "Header-only library for encoding/decoding Morton codes in/from 2D/3D coordinates",
+        "license": "MIT",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -58390,9 +58408,10 @@
             "host": true
           }
         ],
-        "version": "0.2.12"
+        "version": "0.2.13"
       },
       "files": [
+        "fix-project-version.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -65755,7 +65774,7 @@
           },
           {
             "name": "ggml",
-            "version>=": "1.0.0"
+            "version>=": "1.2.0"
           },
           "nlohmann-json",
           {
@@ -65800,11 +65819,10 @@
             "license": "BSD-2-Clause AND MIT AND LicenseRef-Public-Domain"
           }
         },
-        "version-semver": "1.0.0"
+        "version-semver": "1.1.1"
       },
       "files": [
         "cmake-config.diff",
-        "fix-msvc-x86-ctz64.diff",
         "pkgconfig.diff",
         "portfile.cmake",
         "unvendor.diff",
@@ -70493,24 +70511,23 @@
       "name": "mesa",
       "manifest": {
         "name": "mesa",
+        "port-version": 1,
         "description": "Mesa - The 3D Graphics Library",
         "homepage": "https://www.mesa3d.org",
         "license": "MIT AND BSL-1.0 AND SGI-B-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause",
-        "supports": "!(windows & arm) & !staticcrt & !uwp",
+        "supports": "(windows | linux | osx) & !(windows & arm) & !staticcrt & !uwp",
         "dependencies": [
           {
             "name": "directx-headers",
             "platform": "windows"
           },
           {
-            "name": "llvm",
-            "default-features": false,
-            "features": [
-              "enable-rtti",
-              "target-x86",
-              "tools"
-            ],
-            "platform": "windows"
+            "name": "elfutils",
+            "platform": "linux"
+          },
+          {
+            "name": "expat",
+            "platform": "linux"
           },
           {
             "name": "vcpkg-get-python-packages",
@@ -70524,34 +70541,46 @@
           "zstd"
         ],
         "default-features": [
-          "gles1",
-          "gles2",
           {
-            "name": "llvm",
-            "platform": "(x64 | x86) & !android"
+            "name": "d3d12",
+            "platform": "windows"
+          },
+          {
+            "name": "gles1",
+            "platform": "windows"
+          },
+          {
+            "name": "gles2",
+            "platform": "windows"
+          },
+          {
+            "name": "kosmickrisp",
+            "platform": "osx"
+          },
+          {
+            "name": "lavapipe",
+            "platform": "windows | linux | osx"
+          },
+          {
+            "name": "llvmpipe",
+            "platform": "windows | linux"
+          },
+          {
+            "name": "opengl",
+            "platform": "windows | linux"
+          },
+          {
+            "name": "wayland",
+            "platform": "linux"
+          },
+          {
+            "name": "x11",
+            "platform": "linux"
           }
         ],
         "features": {
-          "egl": {
-            "description": "Build support for EGL platform",
-            "dependencies": [
-              "egl-registry"
-            ]
-          },
-          "gles1": {
-            "description": "Build support for OpenGL ES 1.x",
-            "dependencies": [
-              "opengl"
-            ]
-          },
-          "gles2": {
-            "description": "Build support for OpenGL ES 2.x and 3.x",
-            "dependencies": [
-              "opengl"
-            ]
-          },
-          "lavapipe": {
-            "description": "Build the lavapipe software Vulkan driver",
+          "anv": {
+            "description": "Build the anv Vulkan driver",
             "dependencies": [
               {
                 "name": "glslang",
@@ -70560,29 +70589,206 @@
                   "tools"
                 ]
               },
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc"
+                ]
+              }
+            ],
+            "supports": "linux & (x64 | arm64)"
+          },
+          "asahi": {
+            "description": "Build the asahi driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc",
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux & arm64"
+          },
+          "clc": {
+            "description": "Build the OpenCL C compiler for precompiling shaders",
+            "dependencies": [
               {
                 "name": "llvm",
                 "default-features": false,
                 "features": [
-                  "enable-rtti",
-                  "target-x86",
-                  "tools"
+                  "clang"
+                ]
+              },
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "llvm"
+                ]
+              },
+              "spirv-llvm-translator",
+              "spirv-tools"
+            ]
+          },
+          "d3d12": {
+            "description": "Build the d3d12 gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
                 ]
               }
             ],
-            "supports": "windows & !uwp & (x64 | x86)"
+            "supports": "windows"
           },
-          "llvm": {
-            "description": "Build with llvmpipe",
+          "dozen": {
+            "description": "Build the dozen Vulkan driver",
+            "supports": "windows"
+          },
+          "egl": {
+            "description": "Build support for EGL platform",
+            "dependencies": [
+              "egl-registry"
+            ],
+            "supports": "windows | linux"
+          },
+          "freedreno": {
+            "description": "Build the freedreno gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux & arm64"
+          },
+          "gbm": {
+            "description": "Build support for the GBM platform",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "egl"
+                ]
+              }
+            ],
+            "supports": "linux"
+          },
+          "gles1": {
+            "description": "Build support for OpenGL ES 1",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              },
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "softpipe"
+                ],
+                "platform": "windows"
+              },
+              "opengl"
+            ]
+          },
+          "gles2": {
+            "description": "Build support for OpenGL ES 2 and 3",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              },
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "softpipe"
+                ],
+                "platform": "windows"
+              },
+              "opengl"
+            ]
+          },
+          "honeykrisp": {
+            "description": "Build the honeykrisp Vulkan driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc"
+                ]
+              }
+            ],
+            "supports": "linux & arm64"
+          },
+          "iris": {
+            "description": "Build the iris gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc",
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux & (x64 | arm64)"
+          },
+          "kosmickrisp": {
+            "description": "Build the kosmickrisp Vulkan driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc"
+                ]
+              }
+            ],
+            "supports": "osx"
+          },
+          "lavapipe": {
+            "description": "Build the lavapipe Vulkan driver",
             "dependencies": [
               {
                 "name": "glslang",
                 "host": true,
                 "features": [
                   "tools"
-                ],
-                "platform": "linux | android"
+                ]
               },
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "llvm"
+                ]
+              }
+            ],
+            "supports": "windows | linux | osx"
+          },
+          "llvm": {
+            "description": "Build with LLVM",
+            "dependencies": [
               {
                 "name": "llvm",
                 "default-features": false,
@@ -70611,19 +70817,213 @@
                 "name": "llvm",
                 "default-features": false,
                 "features": [
-                  "libclc"
+                  "target-x86"
                 ],
-                "platform": "!windows"
+                "platform": "x64 | x86"
               },
               {
                 "name": "llvm",
                 "default-features": false,
                 "features": [
-                  "target-x86"
+                  "target-loongarch",
+                  "target-mips",
+                  "target-powerpc",
+                  "target-riscv",
+                  "target-systemz"
                 ],
-                "platform": "x64 | x86"
+                "platform": "!(x86 | x64 | arm)"
               }
             ]
+          },
+          "llvmpipe": {
+            "description": "Build the llvmpipe gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "llvm",
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "windows | linux | osx"
+          },
+          "nouveau": {
+            "description": "Build the nouveau gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux"
+          },
+          "opengl": {
+            "description": "Build support for OpenGL",
+            "dependencies": [
+              "opengl"
+            ],
+            "supports": "windows | linux | osx"
+          },
+          "panfrost": {
+            "description": "Build the panfrost gallium driver ",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc",
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux & arm"
+          },
+          "panvk": {
+            "description": "Build the panvk Vulkan driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "clc"
+                ]
+              }
+            ],
+            "supports": "linux & arm"
+          },
+          "radeonsi": {
+            "description": "Build the radeonsi gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux"
+          },
+          "radv": {
+            "description": "Build the radv Vulkan driver",
+            "dependencies": [
+              {
+                "name": "glslang",
+                "host": true,
+                "features": [
+                  "tools"
+                ]
+              }
+            ],
+            "supports": "linux"
+          },
+          "softpipe": {
+            "description": "Build the softpipe gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "windows | linux | osx"
+          },
+          "svga": {
+            "description": "Build the svga gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux"
+          },
+          "turnip": {
+            "description": "Build the turnip Vulkan driver",
+            "dependencies": [
+              {
+                "name": "glslang",
+                "host": true,
+                "features": [
+                  "tools"
+                ]
+              }
+            ],
+            "supports": "linux & arm64"
+          },
+          "v3d": {
+            "description": "Build the v3d gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux & arm"
+          },
+          "v3dv": {
+            "description": "Build the v3dv Vulkan driver",
+            "supports": "linux & arm"
+          },
+          "virgl": {
+            "description": "Build the virgl gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "linux"
+          },
+          "wayland": {
+            "description": "Build support for the Wayland platform",
+            "dependencies": [
+              "wayland",
+              "wayland-protocols"
+            ],
+            "supports": "linux"
+          },
+          "x11": {
+            "description": "Build support for the X11 platform",
+            "dependencies": [
+              "libx11",
+              "libxcb",
+              "libxext",
+              "libxrandr",
+              "libxxf86vm",
+              "xcb-keysyms",
+              "xproto"
+            ],
+            "supports": "linux | osx"
+          },
+          "zink": {
+            "description": "Build the zink gallium driver",
+            "dependencies": [
+              {
+                "name": "mesa",
+                "default-features": false,
+                "features": [
+                  "opengl"
+                ]
+              }
+            ],
+            "supports": "windows | linux"
           }
         },
         "version": "26.3.1"
@@ -70631,6 +71031,9 @@
       "files": [
         "001-warnings-not-errors.patch",
         "001-windows-gles-dispatch.patch",
+        "002-clang-resource-dir.patch",
+        "003-spirv-llvm-translator-cmake.patch",
+        "kosmickrisp-usage",
         "lavapipe-usage",
         "portfile.cmake",
         "vcpkg.json"
@@ -71963,7 +72366,7 @@
             ]
           }
         },
-        "version": "2.6.0"
+        "version": "2.6.1"
       },
       "files": [
         "disable-dynamic-when-static.patch",
@@ -80864,7 +81267,8 @@
               "opencl",
               "rapidjson"
             ],
-            "supports": "x64 & !(osx | uwp)"
+            "supports": "x64 & !(osx | uwp)",
+            "license": "BSD-3-Clause"
           },
           "hetero": {
             "description": "Enables Hetero plugin for inference"
@@ -80970,7 +81374,7 @@
           }
         },
         "summary": "This is a port for Open Visual Inference And Optimization toolkit for AI inference",
-        "version": "2026.4.1"
+        "version": "2026.5.0"
       },
       "files": [
         "android-ignore-onetbb-warning.patch",
@@ -93461,7 +93865,7 @@
       "manifest": {
         "name": "reactiveplusplus",
         "description": "ReactivePlusPlus is reactive programming library for C++ language",
-        "homepage": "https://github.com/victimsnino/ReactivePlusPlus",
+        "homepage": "https://github.com/AlexInLog/ReactivePlusPlus",
         "license": "BSL-1.0",
         "dependencies": [
           {
@@ -93473,7 +93877,7 @@
             "host": true
           }
         ],
-        "version": "2.2.3"
+        "version": "2.2.4"
       },
       "files": [
         "portfile.cmake",
@@ -98241,7 +98645,7 @@
             ]
           }
         },
-        "version": "0.11.5"
+        "version": "0.12.0"
       },
       "files": [
         "portfile.cmake",
@@ -100795,7 +101199,7 @@
           "openssl",
           {
             "name": "slick-net",
-            "version>=": "4.1.1"
+            "version>=": "4.3.1"
           },
           {
             "name": "vcpkg-cmake",
@@ -100814,7 +101218,7 @@
             ]
           }
         },
-        "version": "0.2.0"
+        "version": "0.3.1"
       },
       "files": [
         "portfile.cmake",
@@ -110058,7 +110462,7 @@
             "host": true
           }
         ],
-        "version-date": "2026-11-27"
+        "version-date": "2026-12-07"
       },
       "files": [
         "configure.ac",
@@ -111043,7 +111447,6 @@
       "name": "vsg",
       "manifest": {
         "name": "vsg",
-        "port-version": 1,
         "description": "A modern, cross platform, high performance scene graph library built upon Vulkan.",
         "homepage": "http://www.vulkanscenegraph.org/",
         "license": "MIT",
@@ -111092,7 +111495,7 @@
             ]
           }
         },
-        "version": "1.1.15"
+        "version": "1.1.18"
       },
       "files": [
         "portfile.cmake",
@@ -113740,7 +114143,7 @@
             ]
           }
         },
-        "version": "4.13.4"
+        "version": "4.15.1"
       },
       "files": [
         "0005-XML_file_path.patch",
@@ -116333,7 +116736,7 @@
         "description": "A lightweight C++20 serialization and RPC library",
         "homepage": "https://github.com/eyalz800/zpp_bits",
         "license": "MIT",
-        "version": "4.7.6"
+        "version": "4.7.7"
       },
       "files": [
         "portfile.cmake",
