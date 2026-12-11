@@ -1,5 +1,5 @@
 {
-  "version": "0dd40d9109fe8ba51ef830f351234549de3b6adc",
+  "version": "ef452ad5f59c10e9b3873bc2dd9654c3dccad365",
   "ports": [
     {
       "name": "3fd",
@@ -633,7 +633,7 @@
             "supports": "!((x86 | arm64) & windows) & !android & !uwp & !xbox"
           }
         },
-        "version": "1.54.3"
+        "version": "1.54.4"
       },
       "files": [
         "patches/add-libuuid-vcpkg-support.patch",
@@ -19309,7 +19309,7 @@
             "host": true
           }
         ],
-        "version": "2.4.39"
+        "version": "2.4.43"
       },
       "files": [
         "cmake-use-vcpkg-deps-and-install-layout.patch",
@@ -22377,7 +22377,7 @@
           },
           {
             "name": "slick-net",
-            "version>=": "4.1.1"
+            "version>=": "4.3.1"
           },
           {
             "name": "vcpkg-cmake",
@@ -22388,7 +22388,7 @@
             "host": true
           }
         ],
-        "version": "2.1.1"
+        "version": "2.2.0"
       },
       "files": [
         "disable-config-fetchcontent-fallback.patch",
@@ -23334,7 +23334,7 @@
         "description": "Support types and functions for C++20 coroutines",
         "homepage": "https://github.com/microsoft/cpp-async",
         "license": "MIT",
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       "files": [
         "portfile.cmake",
@@ -23667,6 +23667,47 @@
         "fix-sleep_for.patch",
         "portfile.cmake",
         "tacopie/CMakeLists.txt",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "cpp-rotor",
+      "manifest": {
+        "name": "cpp-rotor",
+        "description": "Event loop friendly C++ actor micro-framework, supervisable",
+        "homepage": "https://github.com/basiliscos/cpp-rotor",
+        "license": "MIT",
+        "dependencies": [
+          "boost-core",
+          "boost-date-time",
+          "boost-lockfree",
+          "boost-regex",
+          "boost-smart-ptr",
+          "boost-system",
+          "boost-unordered",
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "asio": {
+            "description": "Build the Boost.Asio event loop backend",
+            "dependencies": [
+              "boost-asio"
+            ]
+          }
+        },
+        "version": "0.41"
+      },
+      "files": [
+        "fix-asio.patch",
+        "fix-cmake-config.patch",
+        "portfile.cmake",
         "vcpkg.json"
       ]
     },
@@ -24176,7 +24217,7 @@
       "name": "cpptrace",
       "manifest": {
         "name": "cpptrace",
-        "port-version": 2,
+        "port-version": 3,
         "description": "Simple, portable, and self-contained stacktrace library for C++11 and newer",
         "homepage": "https://github.com/jeremy-rifkin/cpptrace",
         "license": "MIT",
@@ -24211,6 +24252,7 @@
       },
       "files": [
         "emscripten-platform.diff",
+        "libdwarf.diff",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -25149,7 +25191,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.34.0"
+        "version-semver": "1.35.0"
       },
       "files": [
         "fix-dependencies.patch",
@@ -25401,7 +25443,7 @@
             ]
           }
         },
-        "version": "8.23.0"
+        "version": "8.24.0"
       },
       "files": [
         "cmake-project-include.cmake",
@@ -26031,7 +26073,7 @@
             "host": true
           }
         ],
-        "version": "3.3.0"
+        "version": "3.3.1"
       },
       "files": [
         "0001-build-options.patch",
@@ -27870,7 +27912,7 @@
             "host": true
           }
         ],
-        "version": "1.6.2"
+        "version": "1.7.0"
       },
       "files": [
         "portfile.cmake",
@@ -29486,7 +29528,7 @@
             ]
           }
         },
-        "version": "2.50.1"
+        "version": "2.50.2"
       },
       "files": [
         "fix-netcdf-linkage.patch",
@@ -29709,7 +29751,7 @@
             "host": true
           }
         ],
-        "version": "1.7.3"
+        "version": "1.7.5"
       },
       "files": [
         "portfile.cmake",
@@ -42563,6 +42605,7 @@
       "name": "hdf5",
       "manifest": {
         "name": "hdf5",
+        "port-version": 1,
         "description": "HDF5 is a data model, library, and file format for storing and managing data",
         "homepage": "https://www.hdfgroup.org/downloads/hdf5/",
         "license": "BSD-3-Clause",
@@ -54320,7 +54363,7 @@
             ]
           }
         },
-        "version": "0.73.0"
+        "version": "0.73.3"
       },
       "files": [
         "portfile.cmake",
@@ -54797,6 +54840,7 @@
       "name": "libdwarf",
       "manifest": {
         "name": "libdwarf",
+        "port-version": 1,
         "description": "A library for reading DWARF2 and later DWARF.",
         "homepage": "https://github.com/davea42/libdwarf-code",
         "license": null,
@@ -54818,8 +54862,10 @@
         "dependencies.diff",
         "dwarfdump-conf.diff",
         "include-dir.diff",
+        "library-linkage.diff",
         "msvc-runtime.diff",
         "portfile.cmake",
+        "usage",
         "vcpkg.json"
       ]
     },
@@ -56005,10 +56051,10 @@
       "name": "libgme",
       "manifest": {
         "name": "libgme",
-        "port-version": 1,
+        "port-version": 2,
         "description": "Video game music file emulation/playback library",
-        "homepage": "https://bitbucket.org/mpyne/game-music-emu/wiki/Home",
-        "license": "LGPL-2.1-or-later OR GPL-2.0-or-later",
+        "homepage": "https://github.com/libgme/game-music-emu",
+        "license": "LGPL-2.1-or-later",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -56509,9 +56555,10 @@
       "name": "libheif",
       "manifest": {
         "name": "libheif",
+        "port-version": 1,
         "description": "libheif is an HEIF and AVIF file format decoder and encoder.",
         "homepage": "http://www.libheif.org/",
-        "license": "LGPL-3.0-only AND MIT",
+        "license": "LGPL-3.0-or-later AND MIT",
         "supports": "!xbox",
         "dependencies": [
           {
@@ -56542,6 +56589,9 @@
             ],
             "license": "BSD-2-Clause AND ISC"
           },
+          "enable-plugin-loading": {
+            "description": "Enable loading external plugins."
+          },
           "gdk-pixbuf": {
             "description": "Plugin for gdk-pixbuf",
             "dependencies": [
@@ -56562,7 +56612,7 @@
               "brotli",
               "zlib"
             ],
-            "license": "LGPL-3.0-only"
+            "license": "LGPL-3.0-or-later"
           },
           "hevc": {
             "description": "HEVC encoding via x265",
@@ -56577,7 +56627,7 @@
               "brotli",
               "zlib"
             ],
-            "license": "LGPL-3.0-only"
+            "license": "LGPL-3.0-or-later"
           },
           "jpeg": {
             "description": "JPEG decoding and encoding via libjpeg-turbo",
@@ -57971,7 +58021,7 @@
         "name": "libmariadb",
         "description": "MariaDB Connector/C is used to connect C/C++ applications to MariaDB and MySQL databases",
         "homepage": "https://github.com/mariadb-corporation/mariadb-connector-c",
-        "license": "LGPL-2.1-or-later",
+        "license": "LGPL-2.1-or-later AND dtoa AND PHP-3.0 AND PHP-3.01",
         "supports": "!uwp & !xbox",
         "dependencies": [
           {
@@ -58021,7 +58071,7 @@
             ]
           }
         },
-        "version-semver": "3.4.11"
+        "version-semver": "3.4.12"
       },
       "files": [
         "cmake-export.diff",
@@ -63027,7 +63077,7 @@
             "description": "Enable integrated webserver"
           }
         },
-        "version": "22.3.0"
+        "version": "22.4.0"
       },
       "files": [
         "fix-pthreads4w-targets.patch",
@@ -63614,10 +63664,10 @@
       "name": "libvpx",
       "manifest": {
         "name": "libvpx",
-        "port-version": 3,
         "description": "The reference software implementation for the video coding formats VP8 and VP9.",
         "homepage": "https://github.com/webmproject/libvpx",
         "license": "BSD-3-Clause AND ISC",
+        "supports": "!arm64ec & !(ios & !arm)",
         "dependencies": [
           {
             "name": "vcpkg-cmake-get-vars",
@@ -63632,12 +63682,9 @@
         "features": {
           "highbitdepth": {
             "description": "use VP9 high bit depth (10/12) profiles"
-          },
-          "realtime": {
-            "description": "enable this option while building for real-time encoding"
           }
         },
-        "version": "1.16.0"
+        "version": "1.17.0"
       },
       "files": [
         "0003-add-uwp-v142-and-v143-support.patch",
@@ -63978,9 +64025,8 @@
       "name": "libx11",
       "manifest": {
         "name": "libx11",
-        "port-version": 6,
         "description": "The X Window System is a network-transparent window system that was designed at MIT.",
-        "homepage": "https://www.x.org/wiki/",
+        "homepage": "https://www.x.org",
         "license": "MIT",
         "dependencies": [
           "bzip2",
@@ -64000,7 +64046,7 @@
           "xproto",
           "xtrans"
         ],
-        "version": "1.8.1"
+        "version": "1.8.14"
       },
       "files": [
         "add_dl_pc.patch",
@@ -64009,6 +64055,7 @@
         "io_include.patch",
         "optimize-configure.patch",
         "portfile.cmake",
+        "string.patch",
         "vcpkg-cmake-wrapper.cmake",
         "vcpkg.json",
         "vcxserver.patch"
@@ -68991,7 +69038,6 @@
         "homepage": "https://github.com/elalish/manifold",
         "license": "Apache-2.0",
         "dependencies": [
-          "clipper2",
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -69001,11 +69047,9 @@
             "host": true
           }
         ],
-        "version": "3.5.5"
+        "version": "4.0.0"
       },
       "files": [
-        "fix-pkgconfig-cflags.patch",
-        "fix-pkgconfig-requires-private.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -69406,6 +69450,7 @@
       "name": "mariadb-connector-cpp",
       "manifest": {
         "name": "mariadb-connector-cpp",
+        "port-version": 1,
         "description": "Connector/c++ for MariaDB.",
         "homepage": "https://mariadb.com/docs/appdev/connector-cpp/",
         "license": "LGPL-2.1-or-later",
@@ -69431,6 +69476,7 @@
         "libmariadb.diff",
         "mingw.diff",
         "portfile.cmake",
+        "respect-msvc-crt.patch",
         "unofficial-mariadb-connector-cpp-config.cmake",
         "vcpkg.json"
       ]
@@ -70511,7 +70557,6 @@
       "name": "mesa",
       "manifest": {
         "name": "mesa",
-        "port-version": 1,
         "description": "Mesa - The 3D Graphics Library",
         "homepage": "https://www.mesa3d.org",
         "license": "MIT AND BSL-1.0 AND SGI-B-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause",
@@ -71026,7 +71071,7 @@
             "supports": "windows | linux"
           }
         },
-        "version": "26.3.1"
+        "version": "26.3.2"
       },
       "files": [
         "001-warnings-not-errors.patch",
@@ -86362,8 +86407,10 @@
       "name": "protobuf-c",
       "manifest": {
         "name": "protobuf-c",
+        "port-version": 1,
         "description": "This is protobuf-c, a C implementation of the Google Protocol Buffers data serialization format.",
         "homepage": "https://github.com/protobuf-c/protobuf-c",
+        "license": "BSD-2-Clause",
         "dependencies": [
           "protobuf",
           {
@@ -86389,7 +86436,16 @@
           },
           "tools": {
             "description": "Build tools (protoc-gen-c).",
-            "supports": "!uwp"
+            "dependencies": [
+              {
+                "name": "protobuf",
+                "features": [
+                  "libprotoc"
+                ]
+              }
+            ],
+            "supports": "!uwp",
+            "license": "BSD-2-Clause AND BSD-3-Clause"
           }
         },
         "version-semver": "1.5.2"
@@ -86397,6 +86453,7 @@
       "files": [
         "fix-crt-linkage.patch",
         "fix-dependency-protobuf.patch",
+        "fix-protobuf-34.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -87023,7 +87080,7 @@
         "name": "python3",
         "description": "The Python programming language",
         "homepage": "https://github.com/python/cpython",
-        "license": "Python-2.0 AND MIT",
+        "license": "Python-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0",
         "supports": "!uwp & !mingw",
         "dependencies": [
           {
@@ -87123,7 +87180,7 @@
             "supports": "!windows"
           }
         },
-        "version": "3.14.10"
+        "version": "3.14.11"
       },
       "files": [
         "0001-only-build-required-projects.patch",
@@ -93125,7 +93182,7 @@
       "name": "quill",
       "manifest": {
         "name": "quill",
-        "description": "Asynchronous Low Latency C++ Logging Library",
+        "description": "Easy-to-use, low-latency asynchronous C++17 logging and metrics library",
         "homepage": "https://github.com/odygrd/quill/",
         "documentation": "https://quillcpp.readthedocs.io/en/latest/",
         "license": "MIT",
@@ -93139,10 +93196,11 @@
             "host": true
           }
         ],
-        "version": "14.0.0"
+        "version": "14.1.0"
       },
       "files": [
         "portfile.cmake",
+        "usage",
         "vcpkg.json"
       ]
     },
@@ -93522,7 +93580,7 @@
             "host": true
           }
         ],
-        "version": "3.3.5"
+        "version": "3.4.0"
       },
       "files": [
         "portfile.cmake",
@@ -93651,6 +93709,31 @@
         "include_functional.patch",
         "portfile.cmake",
         "rappture.patch",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "raw-pdb",
+      "manifest": {
+        "name": "raw-pdb",
+        "description": "A C++11 library for reading Microsoft Program DataBase (PDB) files.",
+        "homepage": "https://github.com/MolecularMatters/raw_pdb",
+        "license": "BSD-2-Clause",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version-date": "2026-06-24"
+      },
+      "files": [
+        "install-and-export.patch",
+        "portfile.cmake",
         "vcpkg.json"
       ]
     },
@@ -97208,15 +97291,16 @@
       "name": "scinumtools3",
       "manifest": {
         "name": "scinumtools3",
-        "port-version": 1,
         "description": "SciNumTools3: C++ toolkit for unit-aware scientific computation with runtime expressions and validated parameters.",
         "homepage": "https://github.com/scinumtools/snt3",
-        "license": "MIT",
+        "license": null,
         "dependencies": [
+          "curl",
           {
             "name": "hdf5",
             "default-features": false
           },
+          "nlohmann-json",
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -97227,6 +97311,15 @@
           }
         ],
         "features": {
+          "mcp": {
+            "description": "Enable the snt mcp Model Context Protocol server",
+            "dependencies": [
+              {
+                "name": "cpp-httplib",
+                "default-features": false
+              }
+            ]
+          },
           "report": {
             "description": "Enable DIP report generation and the snt report command"
           },
@@ -97255,11 +97348,13 @@
             "supports": "!android"
           }
         },
-        "version": "0.9.1"
+        "version": "0.12.0"
       },
       "files": [
+        "fix-cross-completions.patch",
         "portfile.cmake",
         "use-vcpkg-imgui-glfw.patch",
+        "use-vcpkg-nlohmann-json.patch",
         "vcpkg.json"
       ]
     },
@@ -101218,7 +101313,7 @@
             ]
           }
         },
-        "version": "0.3.1"
+        "version": "0.3.2"
       },
       "files": [
         "portfile.cmake",
@@ -101680,7 +101775,7 @@
             "host": true
           }
         ],
-        "version": "5.8.7"
+        "version": "5.8.7.1"
       },
       "files": [
         "portfile.cmake",
@@ -111506,7 +111601,6 @@
       "name": "vsgimgui",
       "manifest": {
         "name": "vsgimgui",
-        "port-version": 1,
         "description": "Library that integrates VulkanSceneGraph with Dear ImGui & ImPlot.",
         "homepage": "https://github.com/vsg-dev/vsgImGui",
         "license": "MIT",
@@ -111515,9 +111609,13 @@
             "name": "imgui",
             "features": [
               "vulkan-binding"
-            ]
+            ],
+            "version>=": "1.93.1"
           },
-          "implot",
+          {
+            "name": "implot",
+            "version>=": "1.1"
+          },
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -111526,15 +111624,16 @@
             "name": "vcpkg-cmake-config",
             "host": true
           },
-          "vsg"
+          {
+            "name": "vsg",
+            "version>=": "1.1.13"
+          }
         ],
-        "version": "0.7.0"
+        "version": "0.10.0"
       },
       "files": [
         "devendor.patch",
-        "fix-imgui-1.92.5.patch",
         "portfile.cmake",
-        "remove-manual-font-creation.patch",
         "vcpkg.json"
       ]
     },
@@ -111605,6 +111704,7 @@
         "homepage": "https://github.com/vsg-dev/vsgXchange",
         "license": "MIT",
         "dependencies": [
+          "stb",
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -111613,7 +111713,10 @@
             "name": "vcpkg-cmake-config",
             "host": true
           },
-          "vsg"
+          {
+            "name": "vsg",
+            "version>=": "1.1.18"
+          }
         ],
         "features": {
           "assimp": {
@@ -111660,6 +111763,15 @@
               }
             ]
           },
+          "meshoptimizer": {
+            "description": "Enable mesh optimization with meshoptimizer",
+            "dependencies": [
+              {
+                "name": "meshoptimizer",
+                "version>=": "1.2"
+              }
+            ]
+          },
           "openexr": {
             "description": "Enable support for reading EXR files as vsg::Data",
             "dependencies": [
@@ -111667,10 +111779,12 @@
             ]
           }
         },
-        "version": "1.1.13"
+        "version": "1.1.15"
       },
       "files": [
+        "find-meshoptimizer.patch",
         "portfile.cmake",
+        "unbundle-stb-and-isolate-symbols.patch",
         "vcpkg.json"
       ]
     },
@@ -115009,7 +115123,6 @@
       "name": "xlnt",
       "manifest": {
         "name": "xlnt",
-        "port-version": 1,
         "description": "Cross-platform user-friendly xlsx (Microsoft Excel®) library for C++11 (and above)",
         "homepage": "https://github.com/xlnt-community/xlnt",
         "documentation": "https://xlnt-community.gitbook.io/xlnt",
@@ -115028,13 +115141,11 @@
             "host": true
           }
         ],
-        "version": "1.6.1"
+        "version": "1.7.0"
       },
       "files": [
         "fix-configure-dependencies.patch",
-        "fix-not-found-include.patch",
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
