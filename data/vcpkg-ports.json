@@ -1,5 +1,5 @@
 {
-  "version": "ef452ad5f59c10e9b3873bc2dd9654c3dccad365",
+  "version": "f91a68f9e16a7bb0f1fe2afad6c06c534392cc58",
   "ports": [
     {
       "name": "3fd",
@@ -4129,7 +4129,7 @@
             "host": true
           }
         ],
-        "version": "1.1.0"
+        "version": "1.2.0"
       },
       "files": [
         "portfile.cmake",
@@ -19030,9 +19030,10 @@
       "name": "brpc",
       "manifest": {
         "name": "brpc",
+        "port-version": 1,
         "description": "Industrial-grade RPC framework used throughout Baidu, with 1,000,000+ instances and thousands kinds of services, called \"baidu-rpc\" inside Baidu.",
         "homepage": "https://github.com/apache/brpc",
-        "license": "Apache-2.0",
+        "license": "Apache-2.0 AND BSD-3-Clause AND BSD-4-Clause AND HPND AND ICU AND MIT",
         "supports": "!android & !windows",
         "dependencies": [
           "gflags",
@@ -19066,6 +19067,7 @@
         "fix-build.patch",
         "fix-warnings.patch",
         "portfile.cmake",
+        "support-protobuf-37.patch",
         "vcpkg.json"
       ]
     },
@@ -21361,7 +21363,7 @@
       "manifest": {
         "name": "clap-cleveraudio",
         "description": "CLAP is an audio plugin ABI which defines a standard for Digital Audio Workstations and audio plugins to work together",
-        "homepage": "https://cleveraudio.org/",
+        "homepage": "https://cleveraudio.org",
         "license": "MIT",
         "dependencies": [
           {
@@ -21373,7 +21375,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.2.10"
+        "version-semver": "1.2.11"
       },
       "files": [
         "portfile.cmake",
@@ -33248,7 +33250,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.13.2"
+        "version-semver": "1.13.3"
       },
       "files": [
         "portfile.cmake",
@@ -34019,10 +34021,11 @@
             "supports": "!android & !ios & !windows & !osx"
           }
         },
-        "version": "3.32.2"
+        "version": "3.33.0"
       },
       "files": [
         "android-cpu-features.patch",
+        "android-find-root-path.patch",
         "cmake-project-include.cmake",
         "dependencies.patch",
         "ffmpeg.diff",
@@ -34232,7 +34235,7 @@
         "name": "frei0r",
         "description": "A large collection of free and portable video plugins",
         "homepage": "https://frei0r.dyne.org/",
-        "license": "GPL-2.0-or-later",
+        "license": "GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND Zlib",
         "supports": "!(static & windows)",
         "dependencies": [
           {
@@ -34256,15 +34259,26 @@
             "dependencies": [
               "opencv"
             ]
+          },
+          "opengl": {
+            "description": "Enable plugins dependent upon OpenGL",
+            "dependencies": [
+              "egl",
+              "stb"
+            ],
+            "supports": "linux",
+            "license": "GPL-2.0-only"
           }
         },
-        "version": "3.5.0"
+        "version": "3.6.0"
       },
       "files": [
         "001-fix-defs.patch",
         "002-install-dlls-to-bin.patch",
         "m_pi.patch",
+        "optional-opengl.patch",
         "portfile.cmake",
+        "use-system-stb.patch",
         "vcpkg.json"
       ]
     },
@@ -51059,6 +51073,91 @@
       ]
     },
     {
+      "name": "knewstuff",
+      "manifest": {
+        "name": "knewstuff",
+        "description": "Framework for downloading and sharing additional application data",
+        "homepage": "https://invent.kde.org/frameworks/knewstuff",
+        "documentation": "https://api.kde.org/knewstuff-index.html",
+        "license": "LGPL-2.0-or-later AND LGPL-2.1-or-later AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL) AND (GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL) AND BSD-2-Clause AND CC0-1.0",
+        "dependencies": [
+          "attica",
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "karchive",
+          "kcmutils",
+          "kconfig",
+          {
+            "name": "kcoreaddons",
+            "features": [
+              "qml"
+            ]
+          },
+          {
+            "name": "ki18n",
+            "features": [
+              "qml"
+            ]
+          },
+          "kirigami",
+          "kpackage",
+          "kwidgetsaddons",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "network",
+              "widgets"
+            ]
+          },
+          {
+            "name": "qtdeclarative",
+            "default-features": false
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "designerplugin": {
+            "description": "Build Qt Designer plugin",
+            "dependencies": [
+              {
+                "name": "qttools",
+                "default-features": false,
+                "features": [
+                  "designer"
+                ]
+              }
+            ],
+            "supports": "!static"
+          },
+          "translations": {
+            "description": "Build and install translation files"
+          }
+        },
+        "version": "6.32.0"
+      },
+      "files": [
+        "export-qml-modules.patch",
+        "fix-static-dependencies.patch",
+        "install-static-jobs-library.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "knncolle",
       "manifest": {
         "name": "knncolle",
@@ -51316,6 +51415,59 @@
       "files": [
         "portfile.cmake",
         "remove-stale-static-install.patch",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "kparts",
+      "manifest": {
+        "name": "kparts",
+        "description": "Plugin framework for user interface components",
+        "homepage": "https://invent.kde.org/frameworks/kparts",
+        "documentation": "https://api.kde.org/kparts-index.html",
+        "license": "LGPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-or-later",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "kconfig",
+          "kcoreaddons",
+          "ki18n",
+          "kio",
+          "kjobwidgets",
+          "kservice",
+          "kwidgetsaddons",
+          "kxmlgui",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "widgets"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Build translations"
+          }
+        },
+        "version": "6.32.0"
+      },
+      "files": [
+        "portfile.cmake",
         "vcpkg.json"
       ]
     },
@@ -53755,13 +53907,14 @@
       "name": "libcanberra",
       "manifest": {
         "name": "libcanberra",
-        "port-version": 4,
+        "port-version": 5,
         "description": "An implementation of the XDG Sound Theme and Name Specifications, for generating event sounds on free desktops",
         "homepage": "http://0pointer.de/lennart/projects/libcanberra/",
         "license": "LGPL-2.1-or-later",
-        "supports": "!windows | mingw",
+        "supports": "(!windows | mingw) & !android",
         "dependencies": [
           "gettext",
+          "libltdl",
           "libvorbis"
         ],
         "default-features": [
@@ -53815,10 +53968,14 @@
             "description": "Enable optional null output"
           },
           "oss": {
-            "description": "Enable optional OSS support"
+            "description": "Enable optional OSS support",
+            "supports": "linux | bsd"
           },
           "pulse": {
-            "description": "Enable optional PulseAudio support"
+            "description": "Enable optional PulseAudio support",
+            "dependencies": [
+              "pulseaudio"
+            ]
           }
         },
         "version": "0.30"
@@ -54920,7 +55077,7 @@
             "default-features": false
           }
         ],
-        "version": "3.4.1"
+        "version": "3.5.0"
       },
       "files": [
         "portfile.cmake",
@@ -69450,7 +69607,6 @@
       "name": "mariadb-connector-cpp",
       "manifest": {
         "name": "mariadb-connector-cpp",
-        "port-version": 1,
         "description": "Connector/c++ for MariaDB.",
         "homepage": "https://mariadb.com/docs/appdev/connector-cpp/",
         "license": "LGPL-2.1-or-later",
@@ -69468,10 +69624,9 @@
             "host": true
           }
         ],
-        "version": "1.1.5"
+        "version": "1.1.9"
       },
       "files": [
-        "fix-carray.diff",
         "install.diff",
         "libmariadb.diff",
         "mingw.diff",
@@ -70163,6 +70318,31 @@
         "version": "1.7.2"
       },
       "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "mavlink",
+      "manifest": {
+        "name": "mavlink",
+        "description": "MAVLink (Micro Air Vehicle Link) protocol: the message definitions of every dialect and the C headers generated from them.",
+        "homepage": "https://mavlink.io/",
+        "license": "MIT AND LGPL-3.0-only AND BSD-3-Clause",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version-date": "2026-09-28"
+      },
+      "files": [
+        "no-pip.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -75479,6 +75659,50 @@
       ]
     },
     {
+      "name": "networkmanager-qt",
+      "manifest": {
+        "name": "networkmanager-qt",
+        "description": "Qt wrapper for NetworkManager DBus API",
+        "homepage": "https://invent.kde.org/frameworks/networkmanager-qt",
+        "documentation": "https://api.kde.org/networkmanager-qt-index.html",
+        "license": "LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL",
+        "supports": "linux",
+        "dependencies": [
+          "ecm",
+          "networkmanager-headers",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "dbus",
+              "network"
+            ]
+          },
+          {
+            "name": "qtdeclarative",
+            "default-features": false
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "6.32.0"
+      },
+      "files": [
+        "compile-only-libnm.patch",
+        "exclude-test-only-target.patch",
+        "export-qml-modules.patch",
+        "fix-static-library.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "ng-log",
       "manifest": {
         "name": "ng-log",
@@ -76257,7 +76481,7 @@
             "host": true
           }
         ],
-        "version": "3.2.1"
+        "version": "3.2.2"
       },
       "files": [
         "portfile.cmake",
@@ -81419,12 +81643,11 @@
           }
         },
         "summary": "This is a port for Open Visual Inference And Optimization toolkit for AI inference",
-        "version": "2026.5.0"
+        "version": "2026.5.1"
       },
       "files": [
         "android-ignore-onetbb-warning.patch",
         "fix-onednn-include-order.patch",
-        "levelzero-prepareheaders.patch",
         "msvc-debug-info-only-in-pdb.patch",
         "portfile.cmake",
         "relax-protobuf-version.patch",
@@ -99069,7 +99292,7 @@
       "manifest": {
         "name": "sentry-native",
         "description": "Sentry SDK for C, C++ and native applications.",
-        "homepage": "https://sentry.io/",
+        "homepage": "https://sentry.io",
         "license": "MIT AND Apache-2.0 AND BSD-3-Clause AND ICU",
         "supports": "!uwp",
         "dependencies": [
@@ -99154,7 +99377,7 @@
             "supports": "windows & !static"
           }
         },
-        "version": "0.17.7"
+        "version": "0.17.8"
       },
       "files": [
         "fix-cmake4.patch",
@@ -100253,7 +100476,7 @@
             "description": "Enable UTF-8 validation"
           }
         },
-        "version": "5.4.0"
+        "version": "5.4.1"
       },
       "files": [
         "portfile.cmake",
@@ -105458,6 +105681,30 @@
         "documentation": "https://github.com/sushant-wayal/stringhash#readme",
         "license": "MIT",
         "version": "1.1.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "svector",
+      "manifest": {
+        "name": "svector",
+        "description": "Compact SVO optimized vector for C++17 or higher",
+        "homepage": "https://github.com/martinus/svector",
+        "license": "MIT",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "1.4.0"
       },
       "files": [
         "portfile.cmake",
