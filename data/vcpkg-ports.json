@@ -1,5 +1,5 @@
 {
-  "version": "d07e37a8b507a250a09696253b41e1a82df0240e",
+  "version": "f9d5fbdc980b7aa62733d60a4102995d07abc9e3",
   "ports": [
     {
       "name": "3fd",
@@ -794,7 +794,7 @@
             ]
           }
         },
-        "version": "1.8.12"
+        "version": "1.8.13"
       },
       "files": [
         "portfile.cmake",
@@ -10083,6 +10083,7 @@
       "name": "boost-cmake",
       "manifest": {
         "name": "boost-cmake",
+        "port-version": 1,
         "description": "Boost cmake module",
         "homepage": "https://github.com/boostorg/cmake",
         "license": "BSL-1.0",
@@ -25199,7 +25200,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.35.0"
+        "version-semver": "1.35.1"
       },
       "files": [
         "fix-dependencies.patch",
@@ -33071,7 +33072,7 @@
             "host": true
           }
         ],
-        "version": "25.12.19"
+        "version": "26.12.11"
       },
       "files": [
         "fix-runtime-flags-msvc.patch",
@@ -33385,7 +33386,7 @@
             ]
           }
         },
-        "version": "2.6.3"
+        "version": "2.6.4"
       },
       "files": [
         "cxx-linkage-pkgconfig.diff",
@@ -34311,12 +34312,12 @@
             "license": "GPL-2.0-only"
           }
         },
-        "version": "3.6.0"
+        "version": "3.7.1"
       },
       "files": [
         "001-fix-defs.patch",
         "002-install-dlls-to-bin.patch",
-        "m_pi.patch",
+        "only-install-bundle-h-with-bundle.patch",
         "optional-opengl.patch",
         "portfile.cmake",
         "use-system-stb.patch",
@@ -39653,9 +39654,10 @@
       "name": "graphicsmagick",
       "manifest": {
         "name": "graphicsmagick",
+        "port-version": 1,
         "description": "Image processing library",
         "homepage": "http://www.graphicsmagick.org/",
-        "license": "MIT",
+        "license": null,
         "dependencies": [
           "bzip2",
           {
@@ -51994,7 +51996,6 @@
       "name": "kubazip",
       "manifest": {
         "name": "kubazip",
-        "port-version": 1,
         "description": "A portable, simple zip library written in C",
         "homepage": "https://github.com/kuba--/zip",
         "license": "MIT",
@@ -52008,12 +52009,11 @@
             "host": true
           }
         ],
-        "version": "0.3.15"
+        "version": "0.3.16"
       },
       "files": [
         "disable-werror.patch",
         "fix-name-conflict.diff",
-        "fix-project-version.patch",
         "kubazipConfig.cmake",
         "portfile.cmake",
         "usage",
@@ -52946,9 +52946,11 @@
             "host": true
           }
         ],
-        "version": "1.36.0"
+        "version": "1.37.0"
       },
       "files": [
+        "disable-samples.patch",
+        "isolate-xla-namespace.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -58316,6 +58318,34 @@
       ]
     },
     {
+      "name": "libmavlike",
+      "manifest": {
+        "name": "libmavlike",
+        "description": "MAVLink message library with a message set defined at runtime from XML; the fork of libmav used by MAVSDK.",
+        "homepage": "https://github.com/julianoes/libmavlike",
+        "license": "BSD-3-Clause",
+        "dependencies": [
+          "picosha2",
+          "tinyxml2",
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version-date": "2026-09-28"
+      },
+      "files": [
+        "fix-config-dependencies.patch",
+        "portfile.cmake",
+        "use-picosha2-header.patch",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "libmaxminddb",
       "manifest": {
         "name": "libmaxminddb",
@@ -61781,10 +61811,9 @@
       "name": "libsoup",
       "manifest": {
         "name": "libsoup",
-        "port-version": 1,
         "description": "HTTP Library for GLib",
         "homepage": "https://libsoup.gnome.org",
-        "license": "LGPL-2.0-or-later",
+        "license": "LGPL-2.0-or-later AND LGPL-2.1-or-later",
         "supports": "!uwp & !xbox",
         "dependencies": [
           "glib",
@@ -61820,7 +61849,7 @@
             ]
           }
         },
-        "version": "3.8.1"
+        "version": "3.8.2"
       },
       "files": [
         "portfile.cmake",
@@ -63278,7 +63307,7 @@
             "description": "Enable integrated webserver"
           }
         },
-        "version": "22.4.0"
+        "version": "22.4.1"
       },
       "files": [
         "fix-pthreads4w-targets.patch",
@@ -69780,13 +69809,17 @@
           {
             "name": "vcpkg-cmake",
             "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
           }
         ],
-        "version": "1.4.3"
+        "version": "1.5.0"
       },
       "files": [
         "portfile.cmake",
-        "usage",
+        "vcpkg-sodium-target.patch",
         "vcpkg.json"
       ]
     },
@@ -69803,7 +69836,7 @@
             "host": true
           }
         ],
-        "version": "1.4.0"
+        "version": "1.4.6"
       },
       "files": [
         "portfile.cmake",
@@ -69828,7 +69861,7 @@
             "host": true
           }
         ],
-        "version": "1.15.0"
+        "version": "2.2.0"
       },
       "files": [
         "portfile.cmake",
@@ -69844,20 +69877,34 @@
         "license": "BSD-3-Clause",
         "dependencies": [
           "libsodium",
-          "mas-bandwidth-netcode",
-          "mas-bandwidth-reliable",
-          "mas-bandwidth-serialize",
+          {
+            "name": "mas-bandwidth-netcode",
+            "version>=": "1.5.0"
+          },
+          {
+            "name": "mas-bandwidth-reliable",
+            "version>=": "1.4.6"
+          },
+          {
+            "name": "mas-bandwidth-serialize",
+            "version>=": "2.2.0"
+          },
           "tlsf",
           {
             "name": "vcpkg-cmake",
             "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
           }
         ],
-        "version": "1.11.0"
+        "version": "1.16.1"
       },
       "files": [
         "portfile.cmake",
         "usage",
+        "vcpkg-dependency-targets.patch",
         "vcpkg.json"
       ]
     },
@@ -73026,11 +73073,10 @@
             "host": true
           }
         ],
-        "version-date": "2019-10-03"
+        "version-date": "2024-11-27"
       },
       "files": [
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
@@ -77233,7 +77279,6 @@
       "name": "oboe",
       "manifest": {
         "name": "oboe",
-        "port-version": 1,
         "description": "Oboe is a C++ library which makes it easy to build high-performance audio apps on Android",
         "homepage": "https://developer.android.com/games/sdk/oboe",
         "license": "Apache-2.0",
@@ -77248,10 +77293,9 @@
             "host": true
           }
         ],
-        "version": "1.10.0"
+        "version": "1.11.2"
       },
       "files": [
-        "fix-ndk-r30.patch",
         "fix_install.patch",
         "portfile.cmake",
         "vcpkg.json"
@@ -96092,7 +96136,17 @@
         "description": "rioki's signal library",
         "homepage": "https://github.com/rioki/rsig",
         "license": "MIT",
-        "version-semver": "0.2.1"
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version-semver": "0.3.0"
       },
       "files": [
         "portfile.cmake",
@@ -96920,7 +96974,7 @@
             "description": "Build and run the tests"
           }
         },
-        "version": "1.7.15"
+        "version": "1.7.16"
       },
       "files": [
         "fix-cmake-target-path.patch",
@@ -101577,7 +101631,7 @@
             ]
           }
         },
-        "version": "0.3.2"
+        "version": "0.3.3"
       },
       "files": [
         "portfile.cmake",
@@ -102014,11 +102068,10 @@
             "host": true
           }
         ],
-        "version": "0.8.1"
+        "version": "0.9.0"
       },
       "files": [
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
