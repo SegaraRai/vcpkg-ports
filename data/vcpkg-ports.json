@@ -1,5 +1,5 @@
 {
-  "version": "f9d5fbdc980b7aa62733d60a4102995d07abc9e3",
+  "version": "45f3ba105f897e31bb66beeb952dc9fb03167a80",
   "ports": [
     {
       "name": "3fd",
@@ -184,7 +184,6 @@
       "name": "abseil",
       "manifest": {
         "name": "abseil",
-        "port-version": 4,
         "description": [
           "Abseil is an open-source collection of C++ library code designed to augment the C++ standard library. The Abseil library code is collected from Google's own C++ code base, has been extensively tested and used in production, and is the same code we depend on in our daily coding lives.",
           "In some cases, Abseil provides pieces missing from the C++ standard; in others, Abseil provides alternatives to the standard for special needs we've found through usage in the Google code base. We denote those cases clearly within the library code we provide you.",
@@ -202,13 +201,11 @@
             "host": true
           }
         ],
-        "version": "20260107.1"
+        "version": "20260817.0"
       },
       "files": [
         "003-force-cxx-17.patch",
         "fix-gcc13-constexpr-function-pointer.patch",
-        "fix-heterogeneous_lookup_testing-target.patch",
-        "fix-mingw-dll.patch",
         "fix-nvcc-lookup.patch",
         "portfile.cmake",
         "vcpkg.json"
@@ -3503,7 +3500,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -7379,7 +7376,9 @@
         "supports": "!uwp",
         "dependencies": [
           "flatbuffers",
+          "magic-enum",
           "minitrace",
+          "nlohmann-json",
           "tinyxml2",
           {
             "name": "vcpkg-cmake",
@@ -7404,13 +7403,13 @@
             ]
           }
         },
-        "version": "4.11.1"
+        "version": "4.11.2"
       },
       "files": [
         "fix-dependencies.patch",
-        "mtr_enabled.patch",
         "portfile.cmake",
         "remove-source-charset.diff",
+        "use-system-dependencies.patch",
         "vcpkg.json",
         "warning_as_error.patch"
       ]
@@ -8250,11 +8249,14 @@
             ]
           }
         },
-        "version": "3.9.1"
+        "version": "3.9.2"
       },
       "files": [
+        "android-librt.patch",
+        "android-statx.patch",
         "pkgconfig-dependencies.patch",
         "portfile.cmake",
+        "remove-wheel-targets.patch",
         "usage",
         "vcpkg.json"
       ]
@@ -8328,7 +8330,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -19214,9 +19216,10 @@
             "host": true
           }
         ],
-        "version": "1.12.7"
+        "version": "1.13.2"
       },
       "files": [
+        "android-expand-env.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -20881,7 +20884,7 @@
             "host": true
           }
         ],
-        "version": "0.11.0"
+        "version": "0.12.0"
       },
       "files": [
         "portfile.cmake",
@@ -29599,7 +29602,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-wrong-version.patch",
@@ -34063,21 +34066,21 @@
             "supports": "!android & !ios & !windows & !osx"
           }
         },
-        "version": "3.34.0"
+        "version": "3.34.2"
       },
       "files": [
         "android-cpu-features.patch",
         "android-find-root-path.patch",
         "cmake-project-include.cmake",
-        "dependencies.patch",
         "ffmpeg.diff",
+        "fix-android-exports.patch",
         "fix-aom-target.patch",
         "fix-cjson-config.patch",
-        "fix-windows-pkgconfig.patch",
+        "fix-pkgconfig.patch",
         "install-layout.patch",
         "portfile.cmake",
-        "vcpkg.json",
-        "windows-linkage.patch"
+        "usage",
+        "vcpkg.json"
       ]
     },
     {
@@ -34276,7 +34279,7 @@
       "manifest": {
         "name": "frei0r",
         "description": "A large collection of free and portable video plugins",
-        "homepage": "https://frei0r.dyne.org/",
+        "homepage": "https://dyne.org/frei0r/",
         "license": "GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND Zlib",
         "supports": "!(static & windows)",
         "dependencies": [
@@ -34312,13 +34315,12 @@
             "license": "GPL-2.0-only"
           }
         },
-        "version": "3.7.1"
+        "version": "3.9.0"
       },
       "files": [
         "001-fix-defs.patch",
         "002-install-dlls-to-bin.patch",
         "only-install-bundle-h-with-bundle.patch",
-        "optional-opengl.patch",
         "portfile.cmake",
         "use-system-stb.patch",
         "vcpkg.json"
@@ -47032,7 +47034,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47098,7 +47100,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47148,7 +47150,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47182,7 +47184,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47244,7 +47246,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47353,7 +47355,7 @@
             "description": "Build translations"
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -47401,7 +47403,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47444,7 +47446,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-static-dependencies.patch",
@@ -47507,7 +47509,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47526,7 +47528,10 @@
           "ecm",
           {
             "name": "qtbase",
-            "default-features": false
+            "default-features": false,
+            "features": [
+              "concurrent"
+            ]
           },
           {
             "name": "qtbase",
@@ -47568,7 +47573,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47650,7 +47655,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47711,7 +47716,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47766,7 +47771,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47862,7 +47867,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -47982,7 +47987,7 @@
             "description": "Build and install translation files"
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -50117,7 +50122,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "001_fix_imobile.patch",
@@ -50219,7 +50224,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -50283,7 +50288,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -50294,7 +50299,6 @@
       "name": "kholidays",
       "manifest": {
         "name": "kholidays",
-        "port-version": 1,
         "description": "Holiday calculation library",
         "homepage": "https://invent.kde.org/frameworks/kholidays",
         "documentation": "https://api.kde.org/kholidays-index.html",
@@ -50338,14 +50342,14 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "detect-flex-types.patch",
         "export-qml-modules.patch",
-        "generate-flexlexer-header.patch",
         "optional-qml.patch",
         "portfile.cmake",
+        "use-fallback-flexlexer.patch",
         "vcpkg.json"
       ]
     },
@@ -50398,7 +50402,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-qml-dependencies.patch",
@@ -50499,7 +50503,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -50556,7 +50560,7 @@
             "platform": "linux"
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "optional-examples.patch",
@@ -50736,7 +50740,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-static-dependencies.patch",
@@ -50807,7 +50811,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-static-dependencies.patch",
@@ -50914,7 +50918,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -50971,7 +50975,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -51031,7 +51035,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "001_fix_static_dependencies.patch",
@@ -51191,7 +51195,7 @@
             "description": "Build and install translation files"
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -51385,7 +51389,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -51412,7 +51416,6 @@
       "name": "kpackage",
       "manifest": {
         "name": "kpackage",
-        "port-version": 1,
         "description": "Library to load and install packages of non binary files as they were a plugin",
         "homepage": "https://invent.kde.org/frameworks/kpackage",
         "documentation": "https://api.kde.org/kpackage-index.html",
@@ -51455,7 +51458,7 @@
             "description": "Build and install translation files"
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -51509,7 +51512,7 @@
             "description": "Build translations"
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -51556,7 +51559,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "optional-examples.patch",
@@ -51598,7 +51601,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-controls.patch",
@@ -51646,7 +51649,7 @@
             "platform": "!windows | mingw"
           }
         ],
-        "version": "1.22.3"
+        "version": "1.22.4"
       },
       "files": [
         "autoconf-2.72.patch",
@@ -51748,7 +51751,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-static-dependencies.patch",
@@ -51808,7 +51811,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "ECMQmLoader-copyright.txt",
@@ -51851,7 +51854,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -51934,7 +51937,7 @@
             "description": "Build and install translation files"
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-static-dependencies.patch",
@@ -52081,6 +52084,79 @@
       ]
     },
     {
+      "name": "kuserfeedback",
+      "manifest": {
+        "name": "kuserfeedback",
+        "description": "Framework for collecting user feedback for applications via telemetry and surveys",
+        "homepage": "https://invent.kde.org/frameworks/kuserfeedback",
+        "documentation": "https://api.kde.org/kuserfeedback-index.html",
+        "license": "MIT AND BSD-3-Clause",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "gui",
+              "network"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "qml": {
+            "description": "Build the QML module",
+            "dependencies": [
+              {
+                "name": "qtdeclarative",
+                "default-features": false
+              }
+            ]
+          },
+          "translations": {
+            "description": "Build and install translations",
+            "dependencies": [
+              {
+                "name": "qttools",
+                "host": true,
+                "default-features": false,
+                "features": [
+                  "linguist"
+                ]
+              }
+            ],
+            "license": "MIT AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL)"
+          },
+          "widgets": {
+            "description": "Build the feedback configuration and notification widgets",
+            "dependencies": [
+              {
+                "name": "qtbase",
+                "default-features": false,
+                "features": [
+                  "widgets"
+                ]
+              }
+            ]
+          }
+        },
+        "version": "6.32.0"
+      },
+      "files": [
+        "export-qml-modules.patch",
+        "fix-qt-gui-dependency.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "kvasir-mpl",
       "manifest": {
         "name": "kvasir-mpl",
@@ -52141,7 +52217,6 @@
       "name": "kwallet",
       "manifest": {
         "name": "kwallet",
-        "port-version": 1,
         "description": "Safe desktop-wide storage for passwords",
         "homepage": "https://invent.kde.org/frameworks/kwallet",
         "documentation": "https://api.kde.org/kwallet-index.html",
@@ -52170,7 +52245,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "fix-static-dependencies.patch",
@@ -52232,7 +52307,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -52306,7 +52381,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "001_guard_ecm_qml_module_include.patch",
@@ -52423,7 +52498,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -59686,8 +59761,8 @@
       "manifest": {
         "name": "liboqs",
         "description": "open source C library for quantum-safe cryptographic algorithms.",
-        "homepage": "https://openquantumsafe.org/",
-        "license": "MIT",
+        "homepage": "https://openquantumsafe.org",
+        "license": "MIT AND Apache-2.0",
         "supports": "!uwp & !(windows & static)",
         "dependencies": [
           "openssl",
@@ -59700,7 +59775,7 @@
             "host": true
           }
         ],
-        "version": "0.15.0"
+        "version": "0.17.0"
       },
       "files": [
         "portfile.cmake",
@@ -65687,6 +65762,31 @@
       ]
     },
     {
+      "name": "lidaixingchen-randx",
+      "manifest": {
+        "name": "lidaixingchen-randx",
+        "description": "Header-only C++17 and C++23 library for pseudorandom number generation, distributions and sampling.",
+        "homepage": "https://github.com/lidaixingchen/RandX",
+        "license": "MIT",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "2.1.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "lief",
       "manifest": {
         "name": "lief",
@@ -66849,7 +66949,7 @@
             ]
           }
         },
-        "version": "23.1.7"
+        "version": "23.1.8"
       },
       "files": [
         "0001-fix-install-package-dir.patch",
@@ -70439,6 +70539,32 @@
       ]
     },
     {
+      "name": "mavlink-libevents",
+      "manifest": {
+        "name": "mavlink-libevents",
+        "description": "MAVLink events interface: parser for event metadata and health and arming checks, and the receive protocol.",
+        "homepage": "https://github.com/mavlink/libevents",
+        "license": "BSD-3-Clause",
+        "dependencies": [
+          "nlohmann-json",
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version-date": "2026-09-28"
+      },
+      "files": [
+        "devendor-nlohmann-json.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "mbedtls",
       "manifest": {
         "name": "mbedtls",
@@ -72544,7 +72670,6 @@
       "name": "modemmanager-qt",
       "manifest": {
         "name": "modemmanager-qt",
-        "port-version": 1,
         "description": "Qt wrapper for ModemManager DBus API",
         "homepage": "https://invent.kde.org/frameworks/modemmanager-qt",
         "documentation": "https://api.kde.org/modemmanager-qt-index.html",
@@ -72569,7 +72694,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "exclude-test-only-target.patch",
@@ -74595,7 +74720,7 @@
             "host": true
           }
         ],
-        "version": "2.0.2"
+        "version": "2.1.0"
       },
       "files": [
         "portfile.cmake",
@@ -75781,7 +75906,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "compile-only-libnm.patch",
@@ -82760,7 +82885,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "optional-autotests.patch",
@@ -82895,10 +83020,9 @@
       "name": "paho-mqtt",
       "manifest": {
         "name": "paho-mqtt",
-        "port-version": 2,
         "description": "Paho project provides open-source client implementations of MQTT and MQTT-SN messaging protocols aimed at new, existing, and emerging applications for the Internet of Things",
-        "homepage": "https://github.com/eclipse/paho.mqtt.c",
-        "license": "EPL-2.0 OR BSD-3-Clause",
+        "homepage": "https://github.com/eclipse-paho/paho.mqtt.c",
+        "license": "(EPL-2.0 OR BSD-3-Clause) AND CC0-1.0",
         "dependencies": [
           {
             "name": "libuuid",
@@ -82914,7 +83038,7 @@
             "host": true
           }
         ],
-        "version": "1.3.16"
+        "version": "1.3.17"
       },
       "files": [
         "fix-ODR-libuuid-linux.patch",
@@ -86440,7 +86564,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -87490,7 +87614,7 @@
             "supports": "!windows"
           }
         },
-        "version": "3.14.11"
+        "version": "3.15.3"
       },
       "files": [
         "0001-only-build-required-projects.patch",
@@ -93674,7 +93798,6 @@
       "name": "ragel",
       "manifest": {
         "name": "ragel",
-        "port-version": 7,
         "description": "Ragel State Machine Compiler",
         "homepage": "https://www.colm.net/open-source/ragel/",
         "dependencies": [
@@ -93687,7 +93810,7 @@
             "host": true
           }
         ],
-        "version": "6.10"
+        "version": "6.11"
       },
       "files": [
         "0001-remove-unistd-h.patch",
@@ -94052,7 +94175,7 @@
         "description": "A simple and easy-to-use immediate-mode gui library",
         "homepage": "https://github.com/raysan5/raylib",
         "license": "Zlib",
-        "version": "4.0"
+        "version": "5.0"
       },
       "files": [
         "portfile.cmake",
@@ -95226,7 +95349,7 @@
       "name": "restinio",
       "manifest": {
         "name": "restinio",
-        "description": "A header-only C++14 library that gives you an embedded HTTP/Websocket server targeted primarily for asynchronous processing of HTTP-requests.",
+        "description": "A header-only C++17 library that gives you an embedded HTTP/Websocket server targeted primarily for asynchronous processing of HTTP-requests.",
         "homepage": "https://github.com/Stiffstream/restinio",
         "license": "BSD-3-Clause",
         "dependencies": [
@@ -95243,7 +95366,7 @@
             "host": true
           }
         ],
-        "version": "0.7.9.1"
+        "version": "0.7.10"
       },
       "files": [
         "portfile.cmake",
@@ -95376,7 +95499,7 @@
             "host": true
           }
         ],
-        "version": "1.4.6"
+        "version": "1.4.7"
       },
       "files": [
         "CMakeLists.txt",
@@ -96926,6 +97049,7 @@
       "name": "s2geometry",
       "manifest": {
         "name": "s2geometry",
+        "port-version": 1,
         "description": "S2 is a library for spherical geometry that aims to have the same robustness, flexibility, and performance as the very best planar geometry libraries.",
         "homepage": "https://s2geometry.io",
         "license": "Apache-2.0",
@@ -96944,6 +97068,7 @@
         "version": "0.13.1"
       },
       "files": [
+        "fix-abseil-throw-delegate.patch",
         "fix-msvc-build.patch",
         "portfile.cmake",
         "usage",
@@ -97588,6 +97713,7 @@
         "name": "scintilla",
         "description": "A free source code editing component for Win32, GTK+, and OS X",
         "homepage": "https://www.scintilla.org",
+        "license": "HPND",
         "supports": "windows & !uwp & !mingw",
         "dependencies": [
           {
@@ -97596,7 +97722,7 @@
             "platform": "windows"
           }
         ],
-        "version": "5.6.8"
+        "version": "5.6.9"
       },
       "files": [
         "0001-static-lib.patch",
@@ -100350,7 +100476,7 @@
             ]
           }
         },
-        "version-semver": "1.8.4"
+        "version-semver": "1.8.5"
       },
       "files": [
         "portfile.cmake",
@@ -102457,7 +102583,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -105891,11 +106017,13 @@
         "name": "symengine",
         "description": "SymEngine is a fast symbolic manipulation library",
         "homepage": "https://github.com/symengine/symengine",
-        "license": "BSD-3-Clause",
+        "license": "MIT AND BSD-3-Clause AND GPL-3.0-or-later WITH Bison-exception-2.2",
         "supports": "!uwp",
         "dependencies": [
           "boost-math",
           "boost-random",
+          "cereal",
+          "fast-float",
           {
             "name": "symengine",
             "default-features": false,
@@ -105963,10 +106091,10 @@
             ]
           }
         },
-        "version": "0.15.0"
+        "version": "0.16.0"
       },
       "files": [
-        "fix-series-division.patch",
+        "fix-cmake-config.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -106025,7 +106153,7 @@
             ]
           }
         },
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "export-qml-modules.patch",
@@ -107178,7 +107306,7 @@
             "host": true
           }
         ],
-        "version": "6.32.0"
+        "version": "6.33.0"
       },
       "files": [
         "disable-examples.patch",
@@ -108827,7 +108955,7 @@
             "host": true
           }
         ],
-        "version-semver": "0.27.2"
+        "version-semver": "0.27.3"
       },
       "files": [
         "portfile.cmake",
@@ -109683,7 +109811,7 @@
             "host": true
           }
         ],
-        "version": "1.1.0"
+        "version": "1.2.0"
       },
       "files": [
         "portfile.cmake",
@@ -109856,7 +109984,7 @@
             "platform": "windows"
           }
         ],
-        "version": "7.3.2"
+        "version": "7.3.3"
       },
       "files": [
         "Config.cmake.in",
@@ -112173,7 +112301,7 @@
       "name": "vtk",
       "manifest": {
         "name": "vtk",
-        "port-version": 18,
+        "port-version": 19,
         "description": "Software system for 3D computer graphics, image processing, and visualization",
         "homepage": "https://github.com/Kitware/VTK",
         "license": null,
@@ -112562,6 +112690,7 @@
         "opencascade-7.8.0.patch",
         "pegtl.patch",
         "portfile.cmake",
+        "python313-getprogramname.diff",
         "python313-module-init.patch",
         "pythonwrapper.patch",
         "remove-prefix-changes.patch",
@@ -115106,6 +115235,32 @@
       },
       "files": [
         "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "xbuffer",
+      "manifest": {
+        "name": "xbuffer",
+        "description": "C++ structs, strings, vectors and maps in one relocatable buffer: change the data in place, send the bytes, and the receiver validates and changes them directly. No serialization, no IDL.",
+        "homepage": "https://github.com/ximicpp/XBuffer",
+        "license": "MIT",
+        "supports": "!uwp & !emscripten & !wasm32 & !freebsd & !openbsd & !(x86 & (android | linux))",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "2.1.1"
+      },
+      "files": [
+        "portfile.cmake",
+        "usage",
         "vcpkg.json"
       ]
     },
