@@ -1,5 +1,5 @@
 {
-  "version": "8d16c216d5f23070cd9c384273e9d917e35d1835",
+  "version": "e4e116f290dc08017df15ff8e200d7e237597c14",
   "ports": [
     {
       "name": "3fd",
@@ -2478,6 +2478,7 @@
       "name": "arrow",
       "manifest": {
         "name": "arrow",
+        "port-version": 1,
         "description": "Cross-language development platform for in-memory analytics",
         "homepage": "https://arrow.apache.org",
         "license": "Apache-2.0",
@@ -2659,6 +2660,25 @@
                 ]
               }
             ]
+          },
+          "substrait": {
+            "description": "Substrait consumer support",
+            "dependencies": [
+              "abseil",
+              {
+                "name": "arrow",
+                "default-features": false,
+                "features": [
+                  "dataset",
+                  "parquet"
+                ]
+              },
+              "protobuf",
+              {
+                "name": "protobuf",
+                "host": true
+              }
+            ]
           }
         },
         "version": "26.0.1"
@@ -2678,6 +2698,7 @@
         "usage-flightsql",
         "usage-parquet",
         "usage-s3",
+        "usage-substrait",
         "vcpkg.json"
       ]
     },
@@ -3548,7 +3569,7 @@
       "name": "aubio",
       "manifest": {
         "name": "aubio",
-        "port-version": 1,
+        "port-version": 2,
         "description": "Aubio is a tool designed for the extraction of annotations from audio signals. Its features include segmenting a sound file before each of its attacks, performing pitch detection, tapping the beat and producing midi streams from live audio.",
         "homepage": "https://github.com/aubio/aubio",
         "license": "GPL-3.0-or-later",
@@ -8250,14 +8271,11 @@
             ]
           }
         },
-        "version": "3.9.2"
+        "version": "3.10.0"
       },
       "files": [
-        "android-librt.patch",
-        "android-statx.patch",
         "pkgconfig-dependencies.patch",
         "portfile.cmake",
-        "remove-wheel-targets.patch",
         "usage",
         "vcpkg.json"
       ]
@@ -21975,7 +21993,7 @@
             "host": true
           }
         ],
-        "version": "1.3.16"
+        "version": "1.4.0"
       },
       "files": [
         "portfile.cmake",
@@ -23530,7 +23548,7 @@
             ]
           }
         },
-        "version": "0.71.0"
+        "version": "0.72.0"
       },
       "files": [
         "fix-find-brotli.patch",
@@ -23836,6 +23854,47 @@
       "files": [
         "portfile.cmake",
         "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "cpp-yyjson",
+      "manifest": {
+        "name": "cpp-yyjson",
+        "description": "C++20 JSON data binding, DOM access and JSON Schema export with a SIMD backend",
+        "homepage": "https://github.com/yosh-matsuda/cpp-yyjson",
+        "license": "MIT AND Apache-2.0",
+        "dependencies": [
+          "field-reflection",
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "codegen": {
+            "description": "Generate C++ headers from JSON Schema or OpenAPI with the host CLI",
+            "dependencies": [
+              {
+                "name": "cpp-yyjson",
+                "host": true,
+                "default-features": false,
+                "features": [
+                  "codegen"
+                ]
+              }
+            ]
+          }
+        },
+        "version-semver": "2.7.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "use-field-reflection.patch",
         "vcpkg.json"
       ]
     },
@@ -29152,10 +29211,9 @@
             "host": true
           }
         ],
-        "version": "3.2.4"
+        "version": "3.2.5"
       },
       "files": [
-        "disable-tools.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -32432,6 +32490,30 @@
       ]
     },
     {
+      "name": "field-reflection",
+      "manifest": {
+        "name": "field-reflection",
+        "description": "Header-only C++20 library for compile-time reflection of aggregate fields and enumerators",
+        "homepage": "https://github.com/yosh-matsuda/field-reflection",
+        "license": "MIT",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "1.1.1"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "fineftp",
       "manifest": {
         "name": "fineftp",
@@ -33246,7 +33328,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.13.4"
+        "version-semver": "1.13.5"
       },
       "files": [
         "portfile.cmake",
@@ -34017,7 +34099,7 @@
             "supports": "!android & !ios & !windows & !osx"
           }
         },
-        "version": "3.34.2"
+        "version": "3.35.0"
       },
       "files": [
         "android-cpu-features.patch",
@@ -51667,11 +51749,10 @@
             "host": true
           }
         ],
-        "version": "0.8.0"
+        "version": "0.9.0"
       },
       "files": [
         "portfile.cmake",
-        "usage",
         "vcpkg.json"
       ]
     },
@@ -51693,7 +51774,7 @@
             "host": true
           }
         ],
-        "version": "0.8.0"
+        "version": "0.9.0"
       },
       "files": [
         "portfile.cmake",
@@ -67585,7 +67666,7 @@
             "supports": "native & (arm64 | x64) & (!windows | mingw)"
           }
         },
-        "version-date": "2026-11-19"
+        "version-date": "2026-11-28"
       },
       "files": [
         "003-do-not-set-macosx-deployment-target.patch",
@@ -70580,7 +70661,7 @@
             ]
           }
         },
-        "version": "4.5.0"
+        "version": "4.6.0"
       },
       "files": [
         "no-mavlink-headers-copy.patch",
@@ -74749,7 +74830,7 @@
             "host": true
           }
         ],
-        "version": "2.1.0"
+        "version": "2.1.1"
       },
       "files": [
         "portfile.cmake",
@@ -78268,7 +78349,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.23.2"
+        "version-semver": "1.24.0"
       },
       "files": [
         "fix-cmakelists.patch",
@@ -80453,7 +80534,7 @@
             "supports": "!uwp"
           }
         },
-        "version": "0.31.0"
+        "version": "0.32.0"
       },
       "files": [
         "portfile.cmake",
@@ -86847,7 +86928,7 @@
             ]
           }
         },
-        "version": "7.37.0"
+        "version": "7.37.1"
       },
       "files": [
         "fix-constinit-with-clang-cl.patch",
@@ -90475,6 +90556,7 @@
       "name": "qtbase",
       "manifest": {
         "name": "qtbase",
+        "port-version": 1,
         "description": "Qt Base (Core, Gui, Widgets, Network, ...)",
         "homepage": "https://www.qt.io",
         "license": null,
@@ -93463,7 +93545,7 @@
       "manifest": {
         "name": "quantlib",
         "description": "The QuantLib C++ library",
-        "homepage": "https://www.quantlib.org/",
+        "homepage": "https://www.quantlib.org",
         "license": "BSD-3-Clause AND Minpack",
         "supports": "!(windows & !static)",
         "dependencies": [
@@ -93501,7 +93583,7 @@
             "host": true
           }
         ],
-        "version": "1.44"
+        "version": "1.44.1"
       },
       "files": [
         "portfile.cmake",
@@ -94059,7 +94141,7 @@
             "host": true
           }
         ],
-        "version": "4.0.0"
+        "version": "4.1.0"
       },
       "files": [
         "portfile.cmake",
@@ -100040,7 +100122,7 @@
             "host": true
           }
         ],
-        "version": "2026.24.1"
+        "version": "2026.24.2"
       },
       "files": [
         "portfile.cmake",
@@ -104930,7 +105012,7 @@
             "host": true
           }
         ],
-        "version": "16"
+        "version": "17"
       },
       "files": [
         "portfile.cmake",
@@ -107006,10 +107088,9 @@
             ]
           }
         },
-        "version": "5.5.5"
+        "version": "5.5.6"
       },
       "files": [
-        "fix-arm64-windows.patch",
         "fix-link-include-path.patch",
         "fix-pkgconfig-deps.patch",
         "fix_static_link_icu.patch",
@@ -111013,7 +111094,7 @@
             "host": true
           }
         ],
-        "version-date": "2026-12-07"
+        "version-date": "2026-12-18"
       },
       "files": [
         "cmake-get-vars.cmake.in",
@@ -114361,7 +114442,7 @@
             "host": true
           }
         ],
-        "version": "0.10.2"
+        "version": "0.10.3"
       },
       "files": [
         "portfile.cmake",
