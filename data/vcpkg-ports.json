@@ -1,5 +1,5 @@
 {
-  "version": "0cd8f102740ded67d1f23db399054666f3b95c90",
+  "version": "31e9017572e2c8837dd2edecc1ff6c673f484e81",
   "ports": [
     {
       "name": "3fd",
@@ -18900,7 +18900,7 @@
           },
           "zlib"
         ],
-        "version": "0.2.2"
+        "version": "0.2.3"
       },
       "files": [
         "portfile.cmake",
@@ -18924,7 +18924,7 @@
             "host": true
           }
         ],
-        "version": "0.1.1"
+        "version": "0.1.2"
       },
       "files": [
         "portfile.cmake",
@@ -23189,6 +23189,32 @@
       ]
     },
     {
+      "name": "corosio",
+      "manifest": {
+        "name": "corosio",
+        "description": "Coroutine-based asynchronous networking and I/O for C++20.",
+        "homepage": "https://github.com/cppalliance/corosio",
+        "license": "BSL-1.0",
+        "dependencies": [
+          "capy",
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version-date": "2026-12-16"
+      },
+      "files": [
+        "patches/find-capy-package.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "coroutine",
       "manifest": {
         "name": "coroutine",
@@ -23758,11 +23784,9 @@
             ]
           }
         },
-        "version": "0.41"
+        "version": "0.42"
       },
       "files": [
-        "fix-asio.patch",
-        "fix-cmake-config.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -24890,6 +24914,7 @@
       "name": "cryptopp",
       "manifest": {
         "name": "cryptopp",
+        "port-version": 1,
         "description": "Crypto++ is a free C++ class library of cryptographic schemes.",
         "homepage": "https://github.com/weidai11/cryptopp",
         "license": "BSL-1.0",
@@ -29336,7 +29361,7 @@
       "name": "easyloggingpp",
       "manifest": {
         "name": "easyloggingpp",
-        "port-version": 1,
+        "port-version": 2,
         "description": "Easylogging++ is a single header efficient logging library for C++ applications.",
         "homepage": "https://github.com/abumq/easyloggingpp",
         "license": "MIT",
@@ -29431,6 +29456,7 @@
       "name": "ecal",
       "manifest": {
         "name": "ecal",
+        "port-version": 1,
         "description": "eCAL - enhanced Communication Abstraction Layer",
         "homepage": "https://eclipse-ecal.github.io/ecal/",
         "license": "Apache-2.0",
@@ -33328,7 +33354,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.13.5"
+        "version-semver": "1.14.0"
       },
       "files": [
         "portfile.cmake",
@@ -36379,6 +36405,7 @@
       "name": "glad",
       "manifest": {
         "name": "glad",
+        "port-version": 1,
         "description": "Multi-Language Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official specs.",
         "homepage": "https://github.com/Dav1dde/glad",
         "documentation": "https://github.com/Dav1dde/glad/wiki",
@@ -36726,7 +36753,7 @@
           },
           "wgl": {
             "description": "Use `wgl` spec instead of `gl`. Only available for Windows and UWP platforms.",
-            "supports": "!(linux | osx)"
+            "supports": "windows | uwp"
           }
         },
         "version": "0.1.36"
@@ -36954,7 +36981,7 @@
             "supports": "linux"
           }
         },
-        "version": "2.90.2"
+        "version": "2.90.3"
       },
       "files": [
         "libintl.patch",
@@ -37383,7 +37410,7 @@
             "host": true
           }
         ],
-        "version": "22.10.2"
+        "version": "22.11.0"
       },
       "files": [
         "fix-installed-header-includes.patch",
@@ -42456,7 +42483,7 @@
       "name": "harfbuzz",
       "manifest": {
         "name": "harfbuzz",
-        "port-version": 1,
+        "port-version": 2,
         "description": "HarfBuzz OpenType text shaping engine",
         "homepage": "https://github.com/harfbuzz/harfbuzz",
         "license": "MIT-Modern-Variant AND MIT",
@@ -47031,6 +47058,7 @@
       "name": "karchive",
       "manifest": {
         "name": "karchive",
+        "port-version": 1,
         "description": "File compression",
         "homepage": "https://invent.kde.org/frameworks/karchive",
         "documentation": "https://api.kde.org/karchive-index.html",
@@ -49638,6 +49666,7 @@
       "name": "kf5parts",
       "manifest": {
         "name": "kf5parts",
+        "port-version": 1,
         "description": "Plugin framework for user interface component",
         "homepage": "https://api.kde.org/kparts-index.html",
         "license": "LGPL-2.0-or-later",
@@ -49715,6 +49744,7 @@
       "name": "kf5service",
       "manifest": {
         "name": "kf5service",
+        "port-version": 1,
         "description": "Plugin framework for desktop services",
         "homepage": "https://api.kde.org/kservice-index.html",
         "dependencies": [
@@ -51632,6 +51662,52 @@
       ]
     },
     {
+      "name": "kpty",
+      "manifest": {
+        "name": "kpty",
+        "description": "Pty abstraction",
+        "homepage": "https://invent.kde.org/frameworks/kpty",
+        "documentation": "https://api.kde.org/kpty-index.html",
+        "license": "LGPL-2.0-or-later",
+        "supports": "linux | osx | bsd",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "kcoreaddons",
+          "ki18n",
+          {
+            "name": "qtbase",
+            "default-features": false
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Build translations"
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "fix-static-dependencies.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "kquickcharts",
       "manifest": {
         "name": "kquickcharts",
@@ -51680,11 +51756,13 @@
         "name": "krabsetw",
         "description": "krabsetw is a header-only C++ library that simplifies interacting with ETW.",
         "homepage": "https://github.com/microsoft/krabsetw",
+        "license": "MIT",
         "supports": "windows & !uwp",
-        "version": "4.3.2"
+        "version": "4.5.0"
       },
       "files": [
         "portfile.cmake",
+        "usage",
         "vcpkg.json"
       ]
     },
@@ -55644,9 +55722,10 @@
       "name": "libfabric",
       "manifest": {
         "name": "libfabric",
+        "port-version": 1,
         "description": "Libfabric, aka Open Fabrics Interfaces (OFI), defines a communication API for high-performance parallel and distributed applications.",
         "homepage": "https://ofiwg.github.io/libfabric/",
-        "license": "BSD-2-Clause OR GPL-2.0-only",
+        "license": "(BSD-2-Clause OR GPL-2.0-only) AND MIT AND BSD-1-Clause",
         "supports": "freebsd | linux | osx | (windows & x64 & !mingw & !uwp & !(static & staticcrt))",
         "dependencies": [
           {
@@ -55667,7 +55746,9 @@
         "version-semver": "2.7.0"
       },
       "files": [
+        "disable-neuron.patch",
         "portfile.cmake",
+        "usage-windows",
         "vcpkg.json"
       ]
     },
@@ -58701,7 +58782,7 @@
       "name": "libmikmod",
       "manifest": {
         "name": "libmikmod",
-        "port-version": 13,
+        "port-version": 14,
         "description": "Mikmod is a module player and library supporting many formats, including mod, s3m, it, and xm.",
         "homepage": "https://sourceforge.net/projects/mikmod/",
         "license": "LGPL-2.1-or-later",
@@ -59655,9 +59736,8 @@
       "name": "libopenmpt",
       "manifest": {
         "name": "libopenmpt",
-        "port-version": 1,
         "description": "A cross-platform C++ and C library to decode tracked music files (modules) into a raw PCM audio stream.",
-        "homepage": "https://openmpt.org/",
+        "homepage": "https://openmpt.org",
         "license": "BSD-3-Clause",
         "dependencies": [
           "libogg",
@@ -59673,7 +59753,7 @@
           },
           "zlib"
         ],
-        "version": "0.8.7"
+        "version": "0.8.11"
       },
       "files": [
         "CMakeLists.txt",
@@ -60148,14 +60228,16 @@
         "name": "libphonenumber",
         "description": "Google's common Java, C++ and JavaScript library for parsing, formatting, and validating international phone numbers.",
         "homepage": "https://github.com/google/libphonenumber",
-        "license": "Apache-2.0",
+        "license": "Apache-2.0 AND BSD-3-Clause AND dtoa",
         "dependencies": [
           "abseil",
-          "boost-date-time",
-          "boost-system",
           "boost-thread",
           "icu",
           "protobuf",
+          {
+            "name": "protobuf",
+            "host": true
+          },
           "re2",
           {
             "name": "vcpkg-cmake",
@@ -60166,17 +60248,36 @@
             "host": true
           }
         ],
-        "version": "9.0.37"
+        "features": {
+          "geocoder": {
+            "description": "Offline geocoder that gives the location of a phone number",
+            "dependencies": [
+              {
+                "name": "dirent",
+                "platform": "windows & !mingw"
+              },
+              {
+                "name": "libphonenumber",
+                "host": true,
+                "default-features": false,
+                "features": [
+                  "geocoder"
+                ]
+              }
+            ]
+          }
+        },
+        "version": "9.0.46"
       },
       "files": [
         "disable-werror.patch",
         "enable-cpp17.patch",
-        "fix-find-protobuf.patch",
-        "fix-icui18n-lib-name.patch",
+        "fix-cmake-dependencies.patch",
+        "fix-geocoder-build.patch",
+        "fix-public-header-config.patch",
         "fix-re2-identifiers.patch",
+        "fix-unsigned-char-ctype.patch",
         "portfile.cmake",
-        "re2-2023-07-01-compat.patch",
-        "usage",
         "vcpkg.json"
       ]
     },
@@ -61849,7 +61950,6 @@
       "name": "libsodium",
       "manifest": {
         "name": "libsodium",
-        "port-version": 1,
         "description": "A modern and easy-to-use crypto library",
         "homepage": "https://libsodium.org/",
         "license": "ISC",
@@ -61869,7 +61969,7 @@
             "platform": "windows & !mingw"
           }
         ],
-        "version": "1.0.22"
+        "version": "1.0.23"
       },
       "files": [
         "001-mingw-i386.patch",
@@ -63695,7 +63795,7 @@
       "name": "libuvc",
       "manifest": {
         "name": "libuvc",
-        "port-version": 1,
+        "port-version": 2,
         "description": "a cross-platform library for USB video devices",
         "homepage": "https://github.com/libuvc/libuvc",
         "supports": "!uwp & !windows",
@@ -66274,6 +66374,7 @@
       "name": "llfio",
       "manifest": {
         "name": "llfio",
+        "port-version": 1,
         "maintainers": [
           "Niall Douglas <s_github@nedprod.com>",
           "Henrik Gaßmann <henrik@gassmann.onl>"
@@ -66286,7 +66387,8 @@
           "outcome",
           {
             "name": "vcpkg-cmake",
-            "host": true
+            "host": true,
+            "version>=": "2026-12-15"
           },
           {
             "name": "vcpkg-cmake-config",
@@ -67594,6 +67696,7 @@
       "name": "luafilesystem",
       "manifest": {
         "name": "luafilesystem",
+        "port-version": 1,
         "description": "LuaFileSystem is a Lua library developed to complement the set of functions related to file systems offered by the standard Lua distribution.",
         "homepage": "https://github.com/keplerproject/luafilesystem",
         "supports": "!uwp",
@@ -67755,7 +67858,7 @@
             "supports": "!uwp"
           }
         },
-        "version": "0.750"
+        "version": "0.751"
       },
       "files": [
         "cmake-config-export.patch",
@@ -67957,7 +68060,7 @@
         "description": "Fast In-Memory Data Compression Algorithm (inline C/C++)",
         "homepage": "https://github.com/avaneev/lzav",
         "license": "MIT",
-        "version": "5.17"
+        "version": "5.20"
       },
       "files": [
         "portfile.cmake",
@@ -69558,6 +69661,7 @@
       "name": "mapnik",
       "manifest": {
         "name": "mapnik",
+        "port-version": 1,
         "description": "Mapnik is an open source toolkit for developing mapping applications.",
         "homepage": "https://github.com/mapnik/mapnik",
         "license": "LGPL-2.1-only",
@@ -69788,6 +69892,7 @@
         "version": "4.0.7"
       },
       "files": [
+        "fix-static-link-and-gdal.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -71577,7 +71682,7 @@
             "supports": "windows | linux"
           }
         },
-        "version": "26.3.2"
+        "version": "26.3.3"
       },
       "files": [
         "001-warnings-not-errors.patch",
@@ -73755,6 +73860,7 @@
       "name": "msdfgen",
       "manifest": {
         "name": "msdfgen",
+        "port-version": 1,
         "description": "Multi-channel signed distance field generator",
         "homepage": "https://github.com/Chlumsky/msdfgen",
         "license": "MIT",
@@ -83223,6 +83329,7 @@
       "name": "pango",
       "manifest": {
         "name": "pango",
+        "port-version": 1,
         "description": "Text and font handling library.",
         "homepage": "https://ftp.gnome.org/pub/GNOME/sources/pango/",
         "license": "LGPL-2.0-or-later",
@@ -83258,6 +83365,13 @@
               "coretext"
             ],
             "platform": "osx"
+          },
+          {
+            "name": "harfbuzz",
+            "features": [
+              "directwrite"
+            ],
+            "platform": "windows"
           },
           {
             "name": "vcpkg-tool-meson",
@@ -86325,6 +86439,7 @@
       "name": "portmidi",
       "manifest": {
         "name": "portmidi",
+        "port-version": 1,
         "description": "PortMidi is a cross platform (Windows, macOS, Linux, and BSDs which support alsalib) library for interfacing with operating systems' MIDI I/O APIs.",
         "homepage": "https://github.com/PortMidi/portmidi",
         "license": "MIT",
@@ -86948,7 +87063,7 @@
       "name": "protobuf-c",
       "manifest": {
         "name": "protobuf-c",
-        "port-version": 1,
+        "port-version": 2,
         "description": "This is protobuf-c, a C implementation of the Google Protocol Buffers data serialization format.",
         "homepage": "https://github.com/protobuf-c/protobuf-c",
         "license": "BSD-2-Clause",
@@ -86994,6 +87109,7 @@
       "files": [
         "fix-crt-linkage.patch",
         "fix-dependency-protobuf.patch",
+        "fix-dll-copy.patch",
         "fix-protobuf-34.patch",
         "portfile.cmake",
         "vcpkg.json"
@@ -94419,7 +94535,7 @@
       "name": "rdma-core",
       "manifest": {
         "name": "rdma-core",
-        "port-version": 2,
+        "port-version": 3,
         "description": "The userspace components for the Linux Kernel's drivers/infiniband subsystem.",
         "homepage": "https://github.com/linux-rdma/rdma-core",
         "license": "(GPL-2.0-only OR Linux-OpenIB) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR BSD-2-Clause) AND CC0-1.0 AND MIT",
@@ -96138,7 +96254,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.3.2"
+        "version-semver": "1.4.0"
       },
       "files": [
         "portfile.cmake",
@@ -98410,6 +98526,7 @@
       "name": "sdl2-mixer",
       "manifest": {
         "name": "sdl2-mixer",
+        "port-version": 1,
         "description": "Multi-channel audio mixer library for SDL.",
         "homepage": "https://github.com/libsdl-org/SDL_mixer",
         "license": "Zlib",
@@ -99182,6 +99299,7 @@
       "name": "sdl3-shadercross",
       "manifest": {
         "name": "sdl3-shadercross",
+        "port-version": 1,
         "description": "This is a library for translating shaders to different formats, intended for use with SDL's GPU API. It takes SPIRV or HLSL as the source and outputs DXBC, DXIL, SPIRV, MSL, or HLSL.",
         "homepage": "https://www.libsdl.org",
         "license": "Zlib",
@@ -99189,6 +99307,7 @@
         "dependencies": [
           {
             "name": "directx-dxc",
+            "platform": "!osx",
             "version>=": "2026-02-20"
           },
           {
@@ -100862,7 +100981,7 @@
             "license": "LGPL-2.1-or-later"
           }
         },
-        "version-semver": "9.5.1"
+        "version-semver": "9.6.0"
       },
       "files": [
         "bindir.patch",
@@ -100874,7 +100993,7 @@
       "name": "simonbrunel-qtpromise",
       "manifest": {
         "name": "simonbrunel-qtpromise",
-        "port-version": 1,
+        "port-version": 2,
         "maintainers": "Simon Brunel",
         "description": "Promises/A+ implementation for Qt/C++",
         "homepage": "https://qtpromise.netlify.app/",
@@ -105165,7 +105284,7 @@
       "name": "subversion",
       "manifest": {
         "name": "subversion",
-        "port-version": 1,
+        "port-version": 2,
         "description": "Apache Subversion (SVN) - Enterprise-class centralized version control system",
         "homepage": "https://subversion.apache.org/",
         "license": "Apache-2.0",
@@ -111055,7 +111174,7 @@
         "name": "vcpkg-cmake",
         "documentation": "https://learn.microsoft.com/vcpkg/maintainers/functions/vcpkg_cmake_configure",
         "license": "MIT",
-        "version-date": "2026-11-09"
+        "version-date": "2026-12-15"
       },
       "files": [
         "portfile.cmake",
@@ -114776,6 +114895,7 @@
       "name": "wt",
       "manifest": {
         "name": "wt",
+        "port-version": 1,
         "description": "Wt is a C++ library for developing web applications",
         "homepage": "https://github.com/emweb/wt",
         "license": "GPL-2.0-only AND MIT AND (BSL-1.0 OR MIT)",
