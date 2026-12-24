@@ -1,5 +1,5 @@
 {
-  "version": "31e9017572e2c8837dd2edecc1ff6c673f484e81",
+  "version": "86ca3afa1af6ac43be1ecebd4245aa129a82b278",
   "ports": [
     {
       "name": "3fd",
@@ -4316,7 +4316,7 @@
             "host": true
           }
         ],
-        "version": "1.1.4"
+        "version": "1.1.5"
       },
       "files": [
         "portfile.cmake",
@@ -31167,7 +31167,6 @@
       "name": "fastcgi",
       "manifest": {
         "name": "fastcgi",
-        "port-version": 1,
         "description": "The FastCGI interface combines the best aspects of CGI and vendor APIs. Like CGI, FastCGI applications run in separate, isolated processes.",
         "homepage": "https://fastcgi-archives.github.io",
         "license": "OML",
@@ -31178,7 +31177,7 @@
             "host": true
           }
         ],
-        "version": "2.4.7"
+        "version": "2.4.11"
       },
       "files": [
         "dll.patch",
@@ -31372,6 +31371,7 @@
       "name": "faudio",
       "manifest": {
         "name": "faudio",
+        "port-version": 1,
         "description": "FAudio - accuracy-focused XAudio reimplementation for open platforms",
         "homepage": "https://fna-xna.github.io",
         "license": "Zlib AND MIT",
@@ -31396,6 +31396,7 @@
       "files": [
         "fix-static-linkage.patch",
         "portfile.cmake",
+        "respect-osx-deployment-target.patch",
         "vcpkg.json"
       ]
     },
@@ -43857,7 +43858,6 @@
       "name": "hyperscan",
       "manifest": {
         "name": "hyperscan",
-        "port-version": 4,
         "description": "A regular expression library with O(length of input) match times that takes advantage of Intel hardware to provide blazing speed.",
         "homepage": "https://www.hyperscan.io",
         "license": "BSD-3-Clause",
@@ -43882,6 +43882,7 @@
           "boost-type-traits",
           "boost-unordered",
           "boost-utility",
+          "openssl",
           "pcre",
           {
             "name": "ragel",
@@ -43892,13 +43893,15 @@
             "host": true
           }
         ],
-        "version": "5.4.2"
+        "version": "5.4.2.1"
       },
       "files": [
         "0001-remove-Werror.patch",
-        "0002-fix-threads.patch",
         "0003-disable-tests.patch",
         "0004-remove-rev.patch",
+        "0005-fix-openssl-vectorcall.patch",
+        "0006-fix-fat-runtime-openssl.patch",
+        "0007-fix-pkgconfig-link-flags.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -50325,6 +50328,7 @@
       "name": "kguiaddons",
       "manifest": {
         "name": "kguiaddons",
+        "port-version": 1,
         "description": "Addons to QtGui",
         "homepage": "https://invent.kde.org/frameworks/kguiaddons",
         "documentation": "https://api.kde.org/kguiaddons-index.html",
@@ -50382,6 +50386,7 @@
       },
       "files": [
         "portfile.cmake",
+        "static-qt-wayland-protocols.patch",
         "vcpkg.json"
       ]
     },
@@ -51777,9 +51782,13 @@
           "Kerberos is available in many commercial products as well."
         ],
         "homepage": "https://web.mit.edu/kerberos/",
-        "license": "MIT",
+        "license": "BSD-2-Clause AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND BSD-4-Clause-UC AND Brian-Gladman-2-Clause AND CMU-Mach-nodoc AND HPND AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND HPND-export2-US AND ISC AND MIT AND OLDAP-2.0.1 AND OLDAP-2.8 AND OpenVision AND RSA-MD AND LicenseRef-Kerberos-Cygnus AND LicenseRef-Kerberos-PKCS11 AND LicenseRef-Kerberos-RSA-MD4",
         "supports": "linux | osx | (x64 & windows & !static & !uwp)",
         "dependencies": [
+          {
+            "name": "openssl",
+            "platform": "!windows | mingw"
+          },
           {
             "name": "vcpkg-cmake",
             "host": true,
@@ -51791,7 +51800,7 @@
             "platform": "!windows | mingw"
           }
         ],
-        "version": "1.22.4"
+        "version": "1.22.5"
       },
       "files": [
         "autoconf-2.72.patch",
@@ -54504,7 +54513,7 @@
         "name": "libcoro",
         "description": "C++20 coroutine library",
         "homepage": "https://github.com/jbaldwin/libcoro",
-        "license": "Apache-2.0",
+        "license": "Apache-2.0 AND CC0-1.0",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -54533,12 +54542,13 @@
             ]
           }
         },
-        "version": "0.16.0"
+        "version": "0.17.0"
       },
       "files": [
         "add-experimental-library.patch",
         "portfile.cmake",
-        "vcpkg.json"
+        "vcpkg.json",
+        "version.patch"
       ]
     },
     {
@@ -68060,7 +68070,7 @@
         "description": "Fast In-Memory Data Compression Algorithm (inline C/C++)",
         "homepage": "https://github.com/avaneev/lzav",
         "license": "MIT",
-        "version": "5.20"
+        "version": "7.0"
       },
       "files": [
         "portfile.cmake",
@@ -76750,7 +76760,6 @@
       "name": "nspr",
       "manifest": {
         "name": "nspr",
-        "port-version": 1,
         "description": "Netscape portable runtime",
         "homepage": "https://releases.mozilla.org/pub/nspr/",
         "license": "MPL-2.0",
@@ -76765,13 +76774,11 @@
             "host": true
           }
         ],
-        "version": "4.36"
+        "version": "4.41"
       },
       "files": [
-        "android.diff",
         "library-linkage.diff",
         "nsinstall-windows.diff",
-        "parallel.diff",
         "portfile.cmake",
         "unexport-ldflags.diff",
         "vcpkg.json"
@@ -87696,37 +87703,6 @@
       },
       "files": [
         "CMakeLists.txt",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "python2",
-      "manifest": {
-        "name": "python2",
-        "port-version": 7,
-        "description": "The Python programming language as an embeddable library",
-        "homepage": "https://www.python.org",
-        "license": "Python-2.0",
-        "supports": "!(arm & osx) & !(arm & windows) & !uwp",
-        "dependencies": [
-          {
-            "name": "vcpkg-msbuild",
-            "host": true,
-            "platform": "windows"
-          }
-        ],
-        "version": "2.7.18"
-      },
-      "files": [
-        "001-build-msvc.patch",
-        "002-build-msvc.patch",
-        "003-build-msvc.patch",
-        "004-static-library-msvc.patch",
-        "005-static-crt-msvc.patch",
-        "006-static-fix-headers.patch",
-        "007-fix-build-path.patch",
-        "008-bz2d.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -99066,11 +99042,10 @@
             "supports": "linux | bsd"
           }
         },
-        "version": "3.4.22"
+        "version": "3.5.2"
       },
       "files": [
         "fix-freebsd.patch",
-        "liburing-static.patch",
         "libusb-pkgconfig.patch",
         "portfile.cmake",
         "require-dependencies.patch",
@@ -108905,15 +108880,15 @@
         "supports": "!uwp",
         "dependencies": [
           {
-            "name": "vcpkg-cmake-config",
+            "name": "vcpkg-cmake",
             "host": true
           },
           {
-            "name": "vcpkg-tool-meson",
+            "name": "vcpkg-cmake-config",
             "host": true
           }
         ],
-        "version": "3.5.1"
+        "version": "3.5.2"
       },
       "files": [
         "portfile.cmake",
@@ -111566,29 +111541,6 @@
         "name": "vcpkg-tool-nodejs",
         "supports": "native",
         "version-semver": "24.22.1"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "vcpkg-tool-python2",
-      "manifest": {
-        "name": "vcpkg-tool-python2",
-        "port-version": 1,
-        "description": "Python 2",
-        "homepage": "https://www.python.org/download/releases/2.0/",
-        "license": "PSF-2.0",
-        "supports": "!uwp & !(arm & windows)",
-        "dependencies": [
-          {
-            "name": "vcpkg-tool-lessmsi",
-            "host": true,
-            "platform": "windows"
-          }
-        ],
-        "version": "2.7.18"
       },
       "files": [
         "portfile.cmake",
