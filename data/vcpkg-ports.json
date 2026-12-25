@@ -1,5 +1,5 @@
 {
-  "version": "86ca3afa1af6ac43be1ecebd4245aa129a82b278",
+  "version": "93b43bed9b476f9a4d0b49137cb3f419073f2dfe",
   "ports": [
     {
       "name": "3fd",
@@ -4286,7 +4286,7 @@
             "host": true
           }
         ],
-        "version": "1.3.2"
+        "version": "1.3.3"
       },
       "files": [
         "portfile.cmake",
@@ -20677,7 +20677,7 @@
             "description": "Build utility programs"
           }
         },
-        "version": "4.7.0"
+        "version": "4.8.0"
       },
       "files": [
         "dependencies.diff",
@@ -26591,7 +26591,7 @@
             "host": true
           }
         ],
-        "version": "2.136.0"
+        "version": "2.139.3"
       },
       "files": [
         "portfile.cmake",
@@ -26606,7 +26606,10 @@
         "homepage": "https://github.com/beached/daw_json_link",
         "license": "BSL-1.0",
         "dependencies": [
-          "daw-utf-range",
+          {
+            "name": "daw-header-libraries",
+            "version>=": "2.139.3"
+          },
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -26616,7 +26619,7 @@
             "host": true
           }
         ],
-        "version": "3.38.1"
+        "version": "3.44.2"
       },
       "files": [
         "portfile.cmake",
@@ -31105,7 +31108,7 @@
             "host": true
           }
         ],
-        "version": "9.0.1"
+        "version": "9.0.2"
       },
       "files": [
         "portfile.cmake",
@@ -36762,6 +36765,40 @@
       "files": [
         "encoding.patch",
         "find_python.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "glaurin-cest",
+      "manifest": {
+        "name": "glaurin-cest",
+        "maintainers": "Guillaume Laurin <glaurin451@gmail.com>",
+        "description": "A header-only C++20 test library inspired by Jest",
+        "homepage": "https://github.com/GuillaumeLaurin/Cest",
+        "license": "MIT",
+        "supports": "!(uwp | xbox | android | ios | emscripten | wasm32)",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "table": {
+            "description": "Bordered console summary (ConsoleReporter(true)) with tabulate",
+            "dependencies": [
+              "tabulate"
+            ]
+          }
+        },
+        "version": "1.1.0"
+      },
+      "files": [
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -57761,7 +57798,6 @@
       "name": "libjpeg-turbo",
       "manifest": {
         "name": "libjpeg-turbo",
-        "port-version": 1,
         "description": "libjpeg-turbo is a JPEG image codec that uses SIMD instructions (MMX, SSE2, NEON, AltiVec) to accelerate baseline JPEG compression and decompression on x86, x86-64, ARM, and PowerPC systems.",
         "homepage": "https://libjpeg-turbo.org/",
         "license": "BSD-3-Clause AND IJG",
@@ -57801,7 +57837,7 @@
             ]
           }
         },
-        "version": "3.2.1"
+        "version": "3.2.2"
       },
       "files": [
         "add-options-for-docs-headers.patch",
@@ -59973,7 +60009,7 @@
             "host": true
           }
         ],
-        "version": "3.2.11"
+        "version": "3.2.12"
       },
       "files": [
         "fix-cpp-header-include.patch",
@@ -60897,10 +60933,9 @@
             ]
           }
         },
-        "version": "0.17.0"
+        "version": "0.18.2"
       },
       "files": [
-        "fix-pkgconfig.patch",
         "fix-uwpwarning.patch",
         "portfile.cmake",
         "vcpkg.json"
@@ -68070,7 +68105,7 @@
         "description": "Fast In-Memory Data Compression Algorithm (inline C/C++)",
         "homepage": "https://github.com/avaneev/lzav",
         "license": "MIT",
-        "version": "7.0"
+        "version": "7.1"
       },
       "files": [
         "portfile.cmake",
@@ -76215,7 +76250,7 @@
             "host": true
           }
         ],
-        "version": "1.19.0"
+        "version": "1.20.0"
       },
       "files": [
         "001-devendor-sfparse.patch",
@@ -83275,7 +83310,6 @@
       "name": "paho-mqttpp3",
       "manifest": {
         "name": "paho-mqttpp3",
-        "port-version": 2,
         "description": "Paho project provides open-source C++ wrapper for Paho C library",
         "homepage": "https://github.com/eclipse/paho.mqtt.cpp",
         "license": "EPL-2.0 OR BSD-3-Clause",
@@ -83301,7 +83335,7 @@
             ]
           }
         },
-        "version": "1.6.0"
+        "version": "1.7.0"
       },
       "files": [
         "portfile.cmake",
@@ -108830,7 +108864,8 @@
       "manifest": {
         "name": "tobias-loew-flags",
         "description": "type-safe bitwise operations in C++, to be proposed for Boost",
-        "homepage": "https://tobias-loew.github.io/flags/doc/html/flags.html",
+        "homepage": "https://github.com/tobias-loew/flags",
+        "documentation": "https://tobias-loew.github.io/flags",
         "license": "BSL-1.0",
         "dependencies": [
           {
@@ -108838,7 +108873,7 @@
             "host": true
           }
         ],
-        "version-date": "2024-09-10"
+        "version": "1.0.0"
       },
       "files": [
         "add-install-configuration.patch",
@@ -110190,7 +110225,7 @@
             "host": true
           }
         ],
-        "version": "5.4.0"
+        "version": "5.5.0"
       },
       "files": [
         "portfile.cmake",
@@ -112532,7 +112567,7 @@
       "name": "vtk",
       "manifest": {
         "name": "vtk",
-        "port-version": 20,
+        "port-version": 21,
         "description": "Software system for 3D computer graphics, image processing, and visualization",
         "homepage": "https://github.com/Kitware/VTK",
         "license": null,
@@ -115094,7 +115129,6 @@
       "name": "wxwidgets",
       "manifest": {
         "name": "wxwidgets",
-        "port-version": 2,
         "description": [
           "Widget toolkit and tools library for creating graphical user interfaces (GUIs) for cross-platform applications. ",
           "Set WXWIDGETS_USE_STL in a custom triplet to build with the wxUSE_STL build option.",
@@ -115197,7 +115231,7 @@
             "description": "Build wxSound support",
             "dependencies": [
               {
-                "name": "sdl2",
+                "name": "sdl3",
                 "default-features": false,
                 "platform": "!windows & !osx & !ios"
               }
@@ -115213,20 +115247,19 @@
             ]
           }
         },
-        "version": "3.3.3"
+        "version": "3.4.0"
       },
       "files": [
         "example/CMakeLists.txt",
         "fix-libs-export.patch",
         "fix-pcre2.patch",
-        "fix-wayland-build.patch",
         "gtk3-link-libraries.patch",
         "install-layout.patch",
         "libsecret-link-dirs.patch",
         "nanosvg-ext-depend.patch",
         "portfile.cmake",
         "relocatable-wx-config.patch",
-        "sdl2.patch",
+        "sdl3.patch",
         "setup.h.in",
         "usage",
         "vcpkg-cmake-wrapper.cmake",
@@ -115343,22 +115376,26 @@
           }
         ],
         "features": {
+          "multilib": {
+            "description": "Build a single library containing the 8-bit, 10-bit and 12-bit encoders, switching bit depths at runtime",
+            "supports": "!(x86 | arm32)"
+          },
           "tool": {
             "description": "Build the command line tool",
-            "supports": "!uwp"
+            "supports": "!uwp",
+            "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
           }
         },
-        "version": "4.3"
+        "version": "4.4"
       },
       "files": [
         "advapi32.patch",
-        "compiler-target.diff",
         "disable-install-pdb.patch",
         "linkage.diff",
+        "nasm-path.diff",
         "neon.diff",
         "pkgconfig.diff",
         "portfile.cmake",
-        "pthread.diff",
         "vcpkg.json",
         "version.patch"
       ]
