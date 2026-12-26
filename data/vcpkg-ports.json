@@ -1,5 +1,5 @@
 {
-  "version": "93b43bed9b476f9a4d0b49137cb3f419073f2dfe",
+  "version": "84281172fbfc99aa9f24eb48f67009c6a777f228",
   "ports": [
     {
       "name": "3fd",
@@ -2478,7 +2478,6 @@
       "name": "arrow",
       "manifest": {
         "name": "arrow",
-        "port-version": 1,
         "description": "Cross-language development platform for in-memory analytics",
         "homepage": "https://arrow.apache.org",
         "license": "Apache-2.0",
@@ -2681,7 +2680,7 @@
             ]
           }
         },
-        "version": "26.0.1"
+        "version": "27.0.0"
       },
       "files": [
         "0001-msvc-static-name.patch",
@@ -2696,6 +2695,7 @@
         "usage-dataset",
         "usage-flight",
         "usage-flightsql",
+        "usage-gcs",
         "usage-parquet",
         "usage-s3",
         "usage-substrait",
@@ -47787,6 +47787,64 @@
       ]
     },
     {
+      "name": "kcontacts",
+      "manifest": {
+        "name": "kcontacts",
+        "description": "Address book API based on vCard",
+        "homepage": "https://invent.kde.org/frameworks/kcontacts",
+        "documentation": "https://api.kde.org/kcontacts-index.html",
+        "license": "LGPL-2.0-or-later",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "kcodecs",
+          "kconfig",
+          "ki18n",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "gui"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "qml": {
+            "description": "Build the QML module",
+            "dependencies": [
+              {
+                "name": "qtdeclarative",
+                "default-features": false
+              }
+            ]
+          },
+          "translations": {
+            "description": "Build and install translation files"
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "fix-static-dependencies.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "kcoreaddons",
       "manifest": {
         "name": "kcoreaddons",
@@ -47914,6 +47972,72 @@
       "files": [
         "portfile.cmake",
         "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "kdav",
+      "manifest": {
+        "name": "kdav",
+        "description": "DAV protocol implementation with KJobs",
+        "homepage": "https://invent.kde.org/frameworks/kdav",
+        "documentation": "https://api.kde.org/kdav-index.html",
+        "license": "LGPL-2.0-or-later",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "kcoreaddons",
+          "ki18n",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "gui",
+              "network",
+              "testlib"
+            ]
+          },
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "securetransport"
+            ],
+            "platform": "ios"
+          },
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "openssl"
+            ],
+            "platform": "!windows & !ios"
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Build translations"
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "fix-static-dependencies.patch",
+        "portfile.cmake",
         "vcpkg.json"
       ]
     },
@@ -70373,8 +70497,9 @@
       "name": "mathgl",
       "manifest": {
         "name": "mathgl",
-        "port-version": 7,
         "description": "MathGL is a free library of fast C++ routines for the plotting of the data varied in one or more dimensions",
+        "homepage": "https://mathgl.sourceforge.net/",
+        "documentation": "https://mathgl.sourceforge.net/doc_en/",
         "license": "GPL-3.0-only",
         "supports": "!uwp & !xbox & !android",
         "dependencies": [
@@ -70505,23 +70630,22 @@
             ]
           }
         },
-        "version": "8.0.1"
+        "version": "8.0.3"
       },
       "files": [
-        "cmake-config.patch",
         "cmake-project-include.cmake",
         "dependencies.patch",
         "enable-examples.patch",
         "fix-cross-builds.patch",
-        "fix-examples.patch",
         "fix-format-specifiers.patch",
         "fix-glut.patch",
         "fix-include-property.patch",
         "fix-mgllab.patch",
-        "fix_link_gsl.patch",
         "include_functional.patch",
+        "install-paths.patch",
         "linkage.patch",
         "portfile.cmake",
+        "unique-symbols.patch",
         "usage",
         "vcpkg.json"
       ]
@@ -76225,7 +76349,7 @@
             "host": true
           }
         ],
-        "version": "1.71.0"
+        "version": "1.72.0"
       },
       "files": [
         "portfile.cmake",
@@ -115955,7 +116079,7 @@
             "host": true
           }
         ],
-        "version": "0.2.38"
+        "version": "0.2.39"
       },
       "files": [
         "fix-dependencies.patch",
