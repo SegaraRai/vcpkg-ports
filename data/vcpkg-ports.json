@@ -1,5 +1,5 @@
 {
-  "version": "84281172fbfc99aa9f24eb48f67009c6a777f228",
+  "version": "41536654189961b6bf8ff603207f7efc2cf98ca3",
   "ports": [
     {
       "name": "3fd",
@@ -3031,7 +3031,7 @@
             "host": true
           }
         ],
-        "version": "1.0.7"
+        "version": "2.1.0"
       },
       "files": [
         "portfile.cmake",
@@ -28257,10 +28257,9 @@
       "name": "dp-thread-pool",
       "manifest": {
         "name": "dp-thread-pool",
-        "port-version": 1,
         "maintainers": "Paul Tsouchlos <developer.paul.123@gmail.com>",
         "description": "dp::thread_pool - fast, lightweight C++20 thread pool.",
-        "homepage": "https://github.com/DeveloperPaul123/thread-pool",
+        "homepage": "https://github.com/ptsouchlos/thread-pool",
         "license": "MIT",
         "dependencies": [
           {
@@ -28272,10 +28271,9 @@
             "host": true
           }
         ],
-        "version": "0.7.0"
+        "version": "0.8.0"
       },
       "files": [
-        "include.diff",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -33358,7 +33356,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.14.0"
+        "version-semver": "1.14.1"
       },
       "files": [
         "portfile.cmake",
@@ -34378,7 +34376,7 @@
             "license": "GPL-2.0-only"
           }
         },
-        "version": "3.9.1"
+        "version": "3.9.2"
       },
       "files": [
         "001-fix-defs.patch",
@@ -34746,6 +34744,7 @@
       "name": "g2o",
       "manifest": {
         "name": "g2o",
+        "port-version": 1,
         "description": "g2o: A General Framework for Graph Optimization",
         "homepage": "https://openslam.org/g2o.html",
         "license": null,
@@ -34766,6 +34765,14 @@
           }
         ],
         "features": {
+          "opengl": {
+            "description": "Enable visualization with OpenGL and GLU",
+            "dependencies": [
+              "opengl"
+            ],
+            "supports": "!(android | ios)",
+            "license": null
+          },
           "spdlog": {
             "description": "Use spdlog for logging",
             "dependencies": [
@@ -42761,7 +42768,6 @@
       "name": "hdf5",
       "manifest": {
         "name": "hdf5",
-        "port-version": 1,
         "description": "HDF5 is a data model, library, and file format for storing and managing data",
         "homepage": "https://www.hdfgroup.org/downloads/hdf5/",
         "license": "BSD-3-Clause",
@@ -42830,7 +42836,7 @@
             ]
           }
         },
-        "version-semver": "2.3.0"
+        "version-semver": "2.3.1"
       },
       "files": [
         "arm64-msvc-ice.diff",
@@ -42838,7 +42844,6 @@
         "libaec-config.diff",
         "mpi-flags.diff",
         "portfile.cmake",
-        "pthread-cancellation-capability.diff",
         "vcpkg-cmake-wrapper.cmake",
         "vcpkg-port-config.cmake",
         "vcpkg.json",
@@ -45071,6 +45076,50 @@
         "fix-install.patch",
         "portfile.cmake",
         "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "indridib-activerecord",
+      "manifest": {
+        "name": "indridib-activerecord",
+        "description": "C++23 Active Record library with SQLite, MySQL, PostgreSQL and MS-SQL adapters",
+        "homepage": "https://github.com/indridib/activerecord",
+        "license": "MIT",
+        "supports": "(windows & x64 & !uwp & !mingw) | (linux & x64)",
+        "dependencies": [
+          "sqlite3",
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "mssql": {
+            "description": "MS-SQL adapter (system ODBC)",
+            "supports": "windows"
+          },
+          "mysql": {
+            "description": "MySQL adapter",
+            "dependencies": [
+              "libmysql"
+            ]
+          },
+          "postgresql": {
+            "description": "PostgreSQL adapter",
+            "dependencies": [
+              "libpq"
+            ]
+          }
+        },
+        "version": "1.0.1"
+      },
+      "files": [
+        "portfile.cmake",
         "vcpkg.json"
       ]
     },
@@ -68214,7 +68263,7 @@
             "license": "GPL-2.0-or-later"
           }
         },
-        "version": "1.11.1"
+        "version": "1.12.0"
       },
       "files": [
         "portfile.cmake",
@@ -68229,7 +68278,7 @@
         "description": "Fast In-Memory Data Compression Algorithm (inline C/C++)",
         "homepage": "https://github.com/avaneev/lzav",
         "license": "MIT",
-        "version": "7.1"
+        "version": "7.2"
       },
       "files": [
         "portfile.cmake",
@@ -69790,7 +69839,7 @@
       "name": "mapbox-variant",
       "manifest": {
         "name": "mapbox-variant",
-        "port-version": 3,
+        "port-version": 4,
         "description": "C++11/C++14 Variant",
         "homepage": "https://github.com/mapbox/variant",
         "license": "BSD-3-Clause AND BSL-1.0",
@@ -81752,6 +81801,7 @@
       "name": "opentelemetry-cpp",
       "manifest": {
         "name": "opentelemetry-cpp",
+        "port-version": 1,
         "description": [
           "OpenTelemetry is a collection of tools, APIs, and SDKs.",
           "You use it to instrument, generate, collect, and export telemetry data (metrics, logs, and traces) for analysis in order to understand your software's performance and behavior."
@@ -97477,7 +97527,7 @@
             "description": "Build and run the tests"
           }
         },
-        "version": "1.7.16"
+        "version": "1.7.17"
       },
       "files": [
         "fix-cmake-target-path.patch",
@@ -98992,6 +99042,7 @@
       "name": "sdl3",
       "manifest": {
         "name": "sdl3",
+        "port-version": 1,
         "description": "Simple DirectMedia Layer is a cross-platform development library designed to provide low level access to audio, keyboard, mouse, joystick, and graphics hardware via OpenGL and Direct3D.",
         "homepage": "https://www.libsdl.org",
         "license": "Zlib AND MIT AND Apache-2.0 AND BSD-3-Clause",
@@ -100676,9 +100727,9 @@
         "homepage": "https://signalsmith-audio.co.uk/code/stretch/",
         "license": "MIT",
         "dependencies": [
-          "signalsmith-dsp"
+          "signalsmith-linear"
         ],
-        "version": "1.1.0"
+        "version": "1.4.0"
       },
       "files": [
         "portfile.cmake",
@@ -111710,6 +111761,7 @@
       "name": "vectorclass",
       "manifest": {
         "name": "vectorclass",
+        "port-version": 1,
         "description": "C++ class library for using the Single Instruction Multiple Data (SIMD) instructions in modern Microprocessors",
         "homepage": "https://github.com/vectorclass/version2",
         "license": "Apache-2.0",
@@ -115253,6 +115305,7 @@
       "name": "wxwidgets",
       "manifest": {
         "name": "wxwidgets",
+        "port-version": 1,
         "description": [
           "Widget toolkit and tools library for creating graphical user interfaces (GUIs) for cross-platform applications. ",
           "Set WXWIDGETS_USE_STL in a custom triplet to build with the wxUSE_STL build option.",
@@ -115387,7 +115440,8 @@
         "setup.h.in",
         "usage",
         "vcpkg-cmake-wrapper.cmake",
-        "vcpkg.json"
+        "vcpkg.json",
+        "wayland-static-xdg-shell.patch"
       ]
     },
     {
