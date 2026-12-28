@@ -1,5 +1,5 @@
 {
-  "version": "41536654189961b6bf8ff603207f7efc2cf98ca3",
+  "version": "d7d5eee2611cd25a114e65ac4d148738f206be81",
   "ports": [
     {
       "name": "3fd",
@@ -3031,7 +3031,7 @@
             "host": true
           }
         ],
-        "version": "2.1.0"
+        "version": "2.2.0"
       },
       "files": [
         "portfile.cmake",
@@ -21113,6 +21113,20 @@
       ]
     },
     {
+      "name": "chlumsky-artery-font-format",
+      "manifest": {
+        "name": "chlumsky-artery-font-format",
+        "description": "Artery Font format library",
+        "homepage": "https://github.com/Chlumsky/artery-font-format",
+        "license": "MIT",
+        "version": "1.1.1"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "chromaprint",
       "manifest": {
         "name": "chromaprint",
@@ -22262,7 +22276,7 @@
       "name": "coin-or-buildtools",
       "manifest": {
         "name": "coin-or-buildtools",
-        "port-version": 2,
+        "port-version": 3,
         "description": "Macros and patches for GNU autotools ",
         "homepage": "https://coin-or-tools.github.io/BuildTools/",
         "license": "EPL-2.0",
@@ -23989,7 +24003,7 @@
           },
           "zlib"
         ],
-        "version": "2.0.2"
+        "version": "2.0.3"
       },
       "files": [
         "dependencies.diff",
@@ -29248,6 +29262,7 @@
       "name": "eastl",
       "manifest": {
         "name": "eastl",
+        "port-version": 1,
         "description": "Electronic Arts Standard Template Library. It is a C++ template library of containers, algorithms, and iterators useful for runtime and tool development across multiple platforms. It is a fairly extensive and robust implementation of such a library and has an emphasis on high performance above all other considerations.",
         "homepage": "https://github.com/electronicarts/EASTL",
         "license": "BSD-3-Clause",
@@ -33356,7 +33371,7 @@
             "host": true
           }
         ],
-        "version-semver": "1.14.1"
+        "version-semver": "1.14.2"
       },
       "files": [
         "portfile.cmake",
@@ -35773,7 +35788,7 @@
         "name": "geographiclib",
         "description": "GeographicLib, a C++ library for performing geographic conversions",
         "homepage": "https://geographiclib.sourceforge.io",
-        "license": "MIT",
+        "license": "MIT AND BSD-3-Clause",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -35790,7 +35805,7 @@
             "supports": "!uwp"
           }
         },
-        "version": "2.7"
+        "version": "2.8"
       },
       "files": [
         "portfile.cmake",
@@ -45382,7 +45397,7 @@
         "homepage": "https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html",
         "license": null,
         "supports": "(windows | linux) & x64",
-        "version": "2026.2.2"
+        "version": "2026.3.0"
       },
       "files": [
         "copy-from-dmg.cmake",
@@ -46032,9 +46047,10 @@
       "name": "jack2",
       "manifest": {
         "name": "jack2",
+        "port-version": 2,
         "description": "Cross-platform API that enables device sharing and inter-application audio routing",
         "homepage": "https://jackaudio.org/",
-        "license": "GPL-2.0",
+        "license": "GPL-2.0-only AND LGPL-2.1-or-later",
         "supports": "!uwp",
         "dependencies": [
           {
@@ -46244,6 +46260,30 @@
           }
         ],
         "version": "4.0.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "jfalcou-tts",
+      "manifest": {
+        "name": "jfalcou-tts",
+        "description": "Tiny Test System, a C++20 unit test library for numerical code",
+        "homepage": "https://jfalcou.github.io/tts/",
+        "license": "BSL-1.0",
+        "dependencies": [
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "4.1.0"
       },
       "files": [
         "portfile.cmake",
@@ -58816,7 +58856,6 @@
         "license": "BSD-2-Clause AND MIT AND Brian-Gladman-2-Clause AND Brian-Gladman-3-Clause AND LicenseRef-Public-Domain",
         "dependencies": [
           "libzen",
-          "tinyxml2",
           {
             "name": "vcpkg-cmake",
             "host": true
@@ -58838,7 +58877,7 @@
             ]
           }
         },
-        "version": "26.10"
+        "version": "26.12"
       },
       "files": [
         "dependencies.diff",
@@ -63619,6 +63658,7 @@
       "name": "libunibreak",
       "manifest": {
         "name": "libunibreak",
+        "port-version": 1,
         "description": "an implementation of the line breaking and word breaking algorithms as described in [Unicode Standard Annex 14] 1 and [Unicode Standard Annex 29] 2. Check the project's [home page] 3 for up-to-date information.",
         "homepage": "https://github.com/adah1972/libunibreak",
         "license": "zlib-acknowledgement AND Unicode-3.0",
@@ -65952,7 +65992,7 @@
             "host": true
           }
         ],
-        "version-date": "2026-04-14"
+        "version": "0.4.42"
       },
       "files": [
         "portfile.cmake",
@@ -74069,6 +74109,50 @@
         "version": "0.43.5"
       },
       "files": [
+        "portfile.cmake",
+        "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "msdf-atlas-gen",
+      "manifest": {
+        "name": "msdf-atlas-gen",
+        "description": "Multi-channel signed distance field atlas generator",
+        "homepage": "https://github.com/Chlumsky/msdf-atlas-gen.git",
+        "license": "MIT",
+        "dependencies": [
+          {
+            "name": "msdfgen",
+            "default-features": false,
+            "features": [
+              "extensions"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "artery": {
+            "description": "Enable Artery Font Format export",
+            "dependencies": [
+              "chlumsky-artery-font-format"
+            ]
+          },
+          "standalone": {
+            "description": "Build the standalone executable"
+          }
+        },
+        "version": "1.4"
+      },
+      "files": [
+        "external-artery-font.patch",
         "portfile.cmake",
         "usage",
         "vcpkg.json"
@@ -82358,7 +82442,7 @@
       "manifest": {
         "name": "openxlsx",
         "description": "OpenXLSX is a C++ library for reading, writing, creating and modifying Microsoft Excel® files, with the .xlsx format.",
-        "homepage": "https://github.com/troldal/OpenXLSX",
+        "homepage": "https://codeberg.org/lars_uffmann/OpenXLSX",
         "license": "BSD-3-Clause",
         "dependencies": [
           {
@@ -82376,9 +82460,10 @@
             "host": true
           }
         ],
-        "version": "0.5.1"
+        "version": "0.5.3"
       },
       "files": [
+        "fix-build-system.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -105290,8 +105375,8 @@
         "name": "stringzilla",
         "description": "StringZilla is the GodZilla of string libraries, using SIMD and SWAR to accelerate string operations on modern CPUs.",
         "homepage": "https://github.com/ashvardanian/StringZilla",
-        "license": "Apache-2.0",
-        "version": "5.1.2"
+        "license": "Apache-2.0 AND Unicode-3.0",
+        "version": "5.3.2"
       },
       "files": [
         "portfile.cmake",
@@ -106989,7 +107074,7 @@
             "supports": "!static & !osx & !uwp"
           }
         },
-        "version": "2023.2.0"
+        "version": "2023.3.0"
       },
       "files": [
         "portfile.cmake",
@@ -107160,7 +107245,7 @@
             "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
           }
         },
-        "version": "1.8.71"
+        "version": "1.8.72"
       },
       "files": [
         "cmake-project-include.cmake",
@@ -108291,7 +108376,7 @@
       "name": "tinyexif",
       "manifest": {
         "name": "tinyexif",
-        "description": "tiny ISO-compliant C++ EXIF and XMP parsing library for JPEG images",
+        "description": "tiny ISO-compliant C++ EXIF and XMP parsing library for JPEG, TIFF and JPEG XL images",
         "homepage": "https://github.com/cdcseacave/TinyEXIF",
         "license": "MIT AND BSD-2-Clause",
         "dependencies": [
@@ -108305,7 +108390,7 @@
             "host": true
           }
         ],
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       "files": [
         "portfile.cmake",
@@ -109264,7 +109349,6 @@
               "ppqsort",
               "pugixml",
               "tidy-html5",
-              "usearch",
               "zstd"
             ],
             "supports": "!(windows & x86)",
@@ -109278,7 +109362,7 @@
             "supports": "!android"
           }
         },
-        "version": "0.15.0"
+        "version": "0.15.1"
       },
       "files": [
         "build-tools.patch",
