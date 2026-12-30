@@ -1,5 +1,5 @@
 {
-  "version": "d4482280f57e6bd76281d62d2ae5ead9f0597e7b",
+  "version": "9533fbaf585901c1614020b8e7e283b510f6ce3d",
   "ports": [
     {
       "name": "3fd",
@@ -3472,7 +3472,7 @@
             "host": true
           }
         ],
-        "version": "1.9.4"
+        "version": "1.9.5"
       },
       "files": [
         "portfile.cmake",
@@ -3921,6 +3921,37 @@
       },
       "files": [
         "CMakeLists.txt",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "avahi",
+      "manifest": {
+        "name": "avahi",
+        "description": "Avahi client libraries, a zeroconf (mDNS/DNS-SD) implementation.",
+        "homepage": "https://avahi.org",
+        "license": "LGPL-2.1-or-later",
+        "supports": "linux | bsd",
+        "dependencies": [
+          "dbus",
+          {
+            "name": "gettext",
+            "host": true
+          },
+          {
+            "name": "vcpkg-make",
+            "host": true
+          }
+        ],
+        "version": "0.9-rc5"
+      },
+      "files": [
+        "backport-pkgconfig-link-order.patch",
+        "backport-service-name-join.patch",
+        "pkgconfig-intl-libs.patch",
+        "pkgconfig-socket-libs.patch",
+        "pkgconfig-thread-dl-libs.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -20902,7 +20933,7 @@
             "description": "Build tests"
           }
         },
-        "version-semver": "4.5.1"
+        "version-semver": "4.5.2"
       },
       "files": [
         "cgnsconfig.h",
@@ -21003,7 +21034,7 @@
             "host": true
           }
         ],
-        "version": "2.4.5"
+        "version": "2.4.6"
       },
       "files": [
         "portfile.cmake",
@@ -22111,6 +22142,7 @@
       "name": "cocoyaxi",
       "manifest": {
         "name": "cocoyaxi",
+        "port-version": 1,
         "description": "A go-style coroutine library in C++11 and more",
         "homepage": "https://github.com/idealvin/coost/",
         "license": "MIT",
@@ -23588,7 +23620,7 @@
             ]
           }
         },
-        "version": "0.72.0"
+        "version": "0.73.0"
       },
       "files": [
         "fix-find-brotli.patch",
@@ -23704,7 +23736,7 @@
         "description": "A single file C++ header-only PEG (Parsing Expression Grammars) library",
         "homepage": "https://github.com/yhirose/cpp-peglib",
         "license": "MIT",
-        "version": "1.28.0"
+        "version": "1.32.0"
       },
       "files": [
         "portfile.cmake",
@@ -26580,7 +26612,7 @@
             "host": true
           }
         ],
-        "version": "1.5.5"
+        "version": "1.6.0"
       },
       "files": [
         "portfile.cmake",
@@ -26605,7 +26637,7 @@
             "host": true
           }
         ],
-        "version": "2.139.3"
+        "version": "2.140.0"
       },
       "files": [
         "portfile.cmake",
@@ -26633,7 +26665,7 @@
             "host": true
           }
         ],
-        "version": "3.44.2"
+        "version": "3.45.0"
       },
       "files": [
         "portfile.cmake",
@@ -30414,15 +30446,15 @@
       "manifest": {
         "name": "ethindp-prism",
         "description": "The Platform-agnostic Reader Interface for Speech and Messages",
-        "license": "MPL-2.0 AND BSD-2-Clause AND Apache-2.0 AND Unlicense AND MIT AND Zlib",
+        "license": "MPL-2.0 AND BSD-2-Clause AND Apache-2.0 AND Unlicense AND MIT AND Zlib AND HPND-sell-variant",
         "supports": "!uwp",
         "dependencies": [
           "concurrentqueue",
-          "fmt",
           {
-            "name": "glibmm",
+            "name": "dbus",
             "platform": "linux | freebsd | openbsd"
           },
+          "fmt",
           {
             "name": "highway",
             "features": [
@@ -30430,8 +30462,17 @@
             ]
           },
           {
+            "name": "libxcb",
+            "platform": "linux | freebsd | openbsd"
+          },
+          {
+            "name": "ms-gdkx",
+            "platform": "xbox"
+          },
+          {
             "name": "pkgconf",
-            "host": true
+            "host": true,
+            "platform": "linux | freebsd | openbsd"
           },
           "simdutf",
           {
@@ -30441,6 +30482,10 @@
           {
             "name": "vcpkg-cmake-config",
             "host": true
+          },
+          {
+            "name": "wayland",
+            "platform": "linux | freebsd | openbsd"
           }
         ],
         "default-features": [
@@ -30450,6 +30495,13 @@
           }
         ],
         "features": {
+          "gdk-speech": {
+            "description": "Enable the Microsoft GDK XSpeechSynthesizer backend on desktop Windows (always enabled on Xbox)",
+            "dependencies": [
+              "ms-gdk"
+            ],
+            "supports": "windows & (x64 | arm64) & !uwp & !xbox & !staticcrt"
+          },
           "speech-dispatcher": {
             "description": "Enable the speech-dispatcher backend (requires libspeechd to be installed)",
             "dependencies": [
@@ -30458,7 +30510,7 @@
             "supports": "(linux | freebsd | openbsd) & !android & !emscripten"
           }
         },
-        "version": "0.18.3"
+        "version": "1.0.0-rc1"
       },
       "files": [
         "portfile.cmake",
@@ -31458,7 +31510,7 @@
             "host": true
           }
         ],
-        "version": "1.6.0"
+        "version": "1.9.0"
       },
       "files": [
         "fix-cmakelists.patch",
@@ -34142,7 +34194,7 @@
             "supports": "!android & !ios & !windows & !osx"
           }
         },
-        "version": "3.35.0"
+        "version": "3.35.1"
       },
       "files": [
         "android-cpu-features.patch",
@@ -34391,7 +34443,7 @@
             "license": "GPL-2.0-only"
           }
         },
-        "version": "3.9.2"
+        "version": "3.10.0"
       },
       "files": [
         "001-fix-defs.patch",
@@ -45474,7 +45526,7 @@
             "host": true
           }
         ],
-        "version": "0.16.0"
+        "version": "0.16.1"
       },
       "files": [
         "portfile.cmake",
@@ -46143,7 +46195,7 @@
             "host": true
           }
         ],
-        "version": "4.2.9"
+        "version": "4.3.0"
       },
       "files": [
         "check-for-atomics-support.patch",
@@ -50475,6 +50527,119 @@
       ]
     },
     {
+      "name": "kfilemetadata",
+      "manifest": {
+        "name": "kfilemetadata",
+        "description": "A file metadata and text extraction library",
+        "homepage": "https://invent.kde.org/frameworks/kfilemetadata",
+        "documentation": "https://api.kde.org/kfilemetadata-index.html",
+        "license": "LGPL-2.1-or-later AND LGPL-2.1-only AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL)",
+        "supports": "!android",
+        "dependencies": [
+          {
+            "name": "attr",
+            "platform": "linux"
+          },
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "kcodecs",
+          "kcoreaddons",
+          "ki18n",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "gui",
+              "png"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "archive": {
+            "description": "Extractors for ZIP-based formats: OpenDocument, Office Open XML, FictionBook 2, Krita, compressed SVG",
+            "dependencies": [
+              "karchive"
+            ],
+            "supports": "!static"
+          },
+          "exiv2": {
+            "description": "Image metadata extractor for Exif, IPTC and XMP (GPL license)",
+            "dependencies": [
+              {
+                "name": "exiv2",
+                "default-features": false,
+                "features": [
+                  "bmff",
+                  "png",
+                  "xmp"
+                ]
+              }
+            ],
+            "supports": "!static"
+          },
+          "ffmpeg": {
+            "description": "Audio and video metadata extractor",
+            "dependencies": [
+              {
+                "name": "ffmpeg",
+                "default-features": false,
+                "features": [
+                  "avcodec",
+                  "avformat"
+                ]
+              }
+            ],
+            "supports": "!static"
+          },
+          "pdf": {
+            "description": "PDF metadata and text extractor (GPL license)",
+            "dependencies": [
+              {
+                "name": "poppler",
+                "default-features": false,
+                "features": [
+                  "qt"
+                ]
+              }
+            ],
+            "supports": "!static"
+          },
+          "taglib": {
+            "description": "Audio metadata extractor and writer",
+            "dependencies": [
+              "taglib"
+            ],
+            "supports": "!static"
+          },
+          "translations": {
+            "description": "Build translations"
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "fix-ffmpeg-windows.patch",
+        "fix-static-dependencies.patch",
+        "portfile.cmake",
+        "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "kfr",
       "manifest": {
         "name": "kfr",
@@ -52477,6 +52642,53 @@
           }
         ],
         "version": "4.0.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "kunitconversion",
+      "manifest": {
+        "name": "kunitconversion",
+        "description": "Support for unit conversion",
+        "homepage": "https://invent.kde.org/frameworks/kunitconversion",
+        "documentation": "https://api.kde.org/kunitconversion-index.html",
+        "license": "LGPL-2.0-or-later",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "ki18n",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "network"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Build and install translation files",
+            "license": "LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL)"
+          }
+        },
+        "version": "6.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -57093,9 +57305,10 @@
             "supports": "!(osx & static)"
           }
         },
-        "version-semver": "5.14.4"
+        "version-semver": "5.14.6"
       },
       "files": [
+        "cmake-relocation.diff",
         "control-openssl.diff",
         "fd_set-android.diff",
         "pkgconfig.diff",
@@ -58619,6 +58832,7 @@
       "name": "libmagic",
       "manifest": {
         "name": "libmagic",
+        "port-version": 1,
         "description": "This library can be used to classify files according to magic number tests.",
         "homepage": "https://github.com/file/file",
         "license": "BSD-2-Clause",
@@ -59754,7 +59968,6 @@
       "name": "libnsgif",
       "manifest": {
         "name": "libnsgif",
-        "port-version": 1,
         "description": "GIF image decompression library written in C",
         "homepage": "https://www.netsurf-browser.org/projects/libnsgif/",
         "license": "MIT",
@@ -59768,11 +59981,10 @@
             "host": true
           }
         ],
-        "version": "1.0.0"
+        "version": "1.0.1"
       },
       "files": [
         "CMakeLists.txt",
-        "add-stddef-include.patch",
         "portfile.cmake",
         "unofficial-libnsgif-config.cmake.in",
         "vcpkg.json"
@@ -71023,7 +71235,7 @@
             ]
           }
         },
-        "version": "4.6.0"
+        "version": "4.7.0"
       },
       "files": [
         "no-mavlink-headers-copy.patch",
@@ -76592,7 +76804,7 @@
             ]
           }
         },
-        "version": "1.27.0"
+        "version": "1.27.1"
       },
       "files": [
         "portfile.cmake",
@@ -77079,13 +77291,15 @@
       "name": "nss",
       "manifest": {
         "name": "nss",
-        "port-version": 4,
         "description": "Network Security Services from Mozilla",
         "homepage": "https://ftp.mozilla.org/pub/security/nss/releases/",
-        "license": "MPL-2.0",
+        "license": "MPL-2.0 AND MIT",
         "supports": "!arm32 & !(arm & windows)",
         "dependencies": [
-          "nspr",
+          {
+            "name": "nspr",
+            "version>=": "4.41"
+          },
           {
             "name": "sqlite3",
             "default-features": false
@@ -77109,7 +77323,7 @@
           },
           "zlib"
         ],
-        "version": "3.113.1"
+        "version": "3.135"
       },
       "files": [
         "02-gen-debug-info-for-release.patch",
@@ -77210,7 +77424,7 @@
             "host": true
           }
         ],
-        "version": "3.2.2"
+        "version": "3.2.3"
       },
       "files": [
         "portfile.cmake",
@@ -78791,7 +79005,7 @@
       "name": "onnxruntime",
       "manifest": {
         "name": "onnxruntime",
-        "port-version": 1,
+        "port-version": 2,
         "description": "ONNX Runtime: cross-platform, high performance ML inferencing and training accelerator",
         "homepage": "https://github.com/microsoft/onnxruntime",
         "license": "MIT",
@@ -78913,6 +79127,13 @@
                 ]
               }
             ]
+          },
+          "webgpu": {
+            "description": "Build with WebGPU support",
+            "dependencies": [
+              "dawn"
+            ],
+            "supports": "(windows & !uwp & !mingw) | linux | android | osx | ios | emscripten"
           }
         },
         "version-semver": "1.32.0"
@@ -78925,6 +79146,7 @@
         "fix-debug-schema-count.patch",
         "portfile.cmake",
         "use-vcpkg-coremltools.patch",
+        "use-vcpkg-dawn.patch",
         "vcpkg.json"
       ]
     },
@@ -82504,7 +82726,7 @@
             "supports": "!(arm & windows) & !uwp"
           }
         },
-        "version": "1.1.65"
+        "version": "1.1.67"
       },
       "files": [
         "fix-openxr-sdk-jsoncpp.patch",
@@ -88004,6 +88226,7 @@
       "name": "python3",
       "manifest": {
         "name": "python3",
+        "port-version": 1,
         "description": "The Python programming language",
         "homepage": "https://github.com/python/cpython",
         "license": "Python-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0",
@@ -94526,7 +94749,7 @@
             "host": true
           }
         ],
-        "version": "4.1.0"
+        "version": "4.2.0"
       },
       "files": [
         "portfile.cmake",
@@ -100275,7 +100498,6 @@
       "name": "sfcgal",
       "manifest": {
         "name": "sfcgal",
-        "port-version": 1,
         "description": "sfcgal is a C++ wrapper library around CGAL with the aim of supporting ISO 191007:2013 and OGC Simple Features for 3D operations.",
         "homepage": "https://gitlab.com/SFCGAL/SFCGAL",
         "license": "LGPL-2.0-or-later",
@@ -100293,7 +100515,7 @@
             "host": true
           }
         ],
-        "version": "2.3.0"
+        "version": "2.3.1"
       },
       "files": [
         "portfile.cmake",
@@ -101214,7 +101436,7 @@
             "description": "Enable UTF-8 validation"
           }
         },
-        "version": "5.5.0"
+        "version": "5.6.0"
       },
       "files": [
         "portfile.cmake",
@@ -106648,12 +106870,45 @@
       ]
     },
     {
+      "name": "syndication",
+      "manifest": {
+        "name": "syndication",
+        "description": "An RSS/Atom parser library",
+        "homepage": "https://invent.kde.org/frameworks/syndication",
+        "documentation": "https://api.kde.org/syndication-index.html",
+        "license": "LGPL-2.0-or-later AND BSD-2-Clause",
+        "dependencies": [
+          "ecm",
+          "kcodecs",
+          {
+            "name": "qtbase",
+            "default-features": false
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "version": "6.33.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "syntax-highlighting",
       "manifest": {
         "name": "syntax-highlighting",
+        "port-version": 1,
         "description": "Syntax highlighting engine for Kate syntax definitions",
         "homepage": "https://invent.kde.org/frameworks/syntax-highlighting",
         "documentation": "https://api.kde.org/ksyntaxhighlighting-index.html",
+        "license": "MIT AND BSD-3-Clause",
         "supports": "!android & !(windows & arm64)",
         "dependencies": [
           "ecm",
@@ -106679,6 +106934,10 @@
           }
         ],
         "features": {
+          "definitions": {
+            "description": "Build all the syntax definitions into the library, including the ones with other or unclear licenses (by default, only the ones declared as MIT or BSD-3-Clause)",
+            "license": null
+          },
           "qml": {
             "description": "Build the QML module",
             "dependencies": [
@@ -106704,8 +106963,10 @@
         "version": "6.33.0"
       },
       "files": [
+        "bundle-definitions-by-license.patch",
         "export-qml-modules.patch",
         "portfile.cmake",
+        "usage",
         "vcpkg.json"
       ]
     },
@@ -107245,7 +107506,7 @@
             "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
           }
         },
-        "version": "1.8.72"
+        "version": "1.8.73"
       },
       "files": [
         "cmake-project-include.cmake",
@@ -110359,7 +110620,7 @@
             "host": true
           }
         ],
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       "files": [
         "portfile.cmake",
@@ -110968,7 +111229,7 @@
             "host": true
           }
         ],
-        "version": "5.0.1"
+        "version": "5.0.2"
       },
       "files": [
         "portfile.cmake",
@@ -111229,7 +111490,7 @@
             "host": true
           }
         ],
-        "version": "1.1.5"
+        "version": "1.1.6"
       },
       "files": [
         "portfile.cmake",
@@ -112484,6 +112745,7 @@
       "name": "vowpal-wabbit",
       "manifest": {
         "name": "vowpal-wabbit",
+        "port-version": 1,
         "description": "Reduction based online learning framework with a focus on contextual bandits and reinforcement learning.",
         "homepage": "https://github.com/vowpalwabbit/vowpal_wabbit",
         "license": "BSD-3-Clause",
@@ -112515,6 +112777,7 @@
       "files": [
         "fix-android-build.patch",
         "portfile.cmake",
+        "string-view-lite-dependency.patch",
         "usage",
         "vcpkg.json"
       ]
@@ -116519,7 +116782,7 @@
             ]
           }
         },
-        "version": "0.27.2"
+        "version": "0.28.0"
       },
       "files": [
         "fix-find-tbb-and-install-destination.patch",
