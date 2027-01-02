@@ -1,5 +1,5 @@
 {
-  "version": "e9adee4ffe1961b5fcb1376b7c330f996067612b",
+  "version": "358e9ec4dd92fbb59d939b0c5020e325eebfe56b",
   "ports": [
     {
       "name": "3fd",
@@ -48,7 +48,7 @@
         "name": "7zip",
         "description": "Library for archiving file with a high compression ratio.",
         "homepage": "https://www.7-zip.org",
-        "license": "LGPL-2.1-or-later",
+        "license": "LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-unRAR AND LicenseRef-Public-Domain",
         "supports": "!uwp & !xbox",
         "dependencies": [
           {
@@ -60,7 +60,7 @@
             "host": true
           }
         ],
-        "version": "26.6"
+        "version": "26.7"
       },
       "files": [
         "7zip-config.cmake.in",
@@ -606,6 +606,7 @@
       "name": "aeron",
       "manifest": {
         "name": "aeron",
+        "port-version": 1,
         "description": "Efficient reliable UDP unicast, UDP multicast, and IPC message transport",
         "homepage": "https://github.com/aeron-io/aeron",
         "license": "Apache-2.0",
@@ -634,6 +635,7 @@
       },
       "files": [
         "patches/add-libuuid-vcpkg-support.patch",
+        "patches/fix-dll-install-paths.patch",
         "patches/fix-library-linkage.patch",
         "patches/fix-static-crt-linkage.patch",
         "portfile.cmake",
@@ -3017,7 +3019,7 @@
       "name": "asock",
       "manifest": {
         "name": "asock",
-        "description": "A simple portable socket library",
+        "description": "Versatile, portable C++11 socket library for TCP, TLS, UDP, Unix domain sockets and WebSocket",
         "homepage": "https://github.com/jeremyko/ASockLib",
         "license": "MIT",
         "supports": "windows | linux | osx",
@@ -3039,7 +3041,7 @@
             ]
           }
         },
-        "version": "2.4.0"
+        "version": "2.5.0"
       },
       "files": [
         "portfile.cmake",
@@ -3492,6 +3494,7 @@
       "name": "attica",
       "manifest": {
         "name": "attica",
+        "port-version": 1,
         "description": "Qt library that implements the Open Collaboration Services API",
         "homepage": "https://invent.kde.org/frameworks/attica",
         "documentation": "https://api.kde.org/attica-index.html",
@@ -4646,6 +4649,9 @@
           "amplifybackend": {
             "description": "C++ SDK for the AWS amplifybackend service"
           },
+          "amplifygen3": {
+            "description": "C++ SDK for the AWS amplifygen3 service"
+          },
           "amplifyuibuilder": {
             "description": "C++ SDK for the AWS amplifyuibuilder service"
           },
@@ -4714,6 +4720,9 @@
           },
           "artifact": {
             "description": "C++ SDK for the AWS artifact service"
+          },
+          "assurance": {
+            "description": "C++ SDK for the AWS assurance service"
           },
           "athena": {
             "description": "C++ SDK for the AWS athena service"
@@ -4871,6 +4880,12 @@
           "cloudwatchomni": {
             "description": "C++ SDK for the AWS cloudwatchomni service"
           },
+          "coda": {
+            "description": "C++ SDK for the AWS coda service"
+          },
+          "coda-access": {
+            "description": "C++ SDK for the AWS coda-access service"
+          },
           "codeartifact": {
             "description": "C++ SDK for the AWS codeartifact service"
           },
@@ -4954,6 +4969,9 @@
           },
           "connectscheduling": {
             "description": "C++ SDK for the AWS connectscheduling service"
+          },
+          "context": {
+            "description": "C++ SDK for the AWS context service"
           },
           "continuum": {
             "description": "C++ SDK for the AWS continuum service"
@@ -5325,6 +5343,9 @@
           "kinesisvideo": {
             "description": "C++ SDK for the AWS kinesisvideo service"
           },
+          "kiro-admin": {
+            "description": "C++ SDK for the AWS kiro-admin service"
+          },
           "kms": {
             "description": "C++ SDK for the AWS kms service"
           },
@@ -5375,9 +5396,6 @@
           },
           "logs": {
             "description": "C++ SDK for the AWS logs service"
-          },
-          "lookoutequipment": {
-            "description": "C++ SDK for the AWS lookoutequipment service"
           },
           "m2": {
             "description": "C++ SDK for the AWS m2 service"
@@ -5553,6 +5571,9 @@
           "partnercentral-account": {
             "description": "C++ SDK for the AWS partnercentral-account service"
           },
+          "partnercentral-analytics": {
+            "description": "C++ SDK for the AWS partnercentral-analytics service"
+          },
           "partnercentral-benefits": {
             "description": "C++ SDK for the AWS partnercentral-benefits service"
           },
@@ -5618,9 +5639,6 @@
           },
           "pricing-plan-manager": {
             "description": "C++ SDK for the AWS pricing-plan-manager service"
-          },
-          "proton": {
-            "description": "C++ SDK for the AWS proton service"
           },
           "qapps": {
             "description": "C++ SDK for the AWS qapps service"
@@ -5908,6 +5926,9 @@
           "sso-oidc": {
             "description": "C++ SDK for the AWS sso-oidc service"
           },
+          "startups": {
+            "description": "C++ SDK for the AWS startups service"
+          },
           "states": {
             "description": "C++ SDK for the AWS states service"
           },
@@ -6044,7 +6065,7 @@
             "description": "C++ SDK for the AWS xray service"
           }
         },
-        "version": "1.11.940"
+        "version": "1.11.960"
       },
       "files": [
         "configure-binary-dir.patch",
@@ -7323,6 +7344,21 @@
       ]
     },
     {
+      "name": "bcdec",
+      "manifest": {
+        "name": "bcdec",
+        "description": "Small header-only C library to decompress BC1-BC7 (DXT) compressed textures",
+        "homepage": "https://github.com/iOrange/bcdec",
+        "license": "MIT OR Unlicense",
+        "version": "0.985"
+      },
+      "files": [
+        "portfile.cmake",
+        "usage",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "bcg729",
       "manifest": {
         "name": "bcg729",
@@ -7811,32 +7847,6 @@
       "files": [
         "CMakeLists.txt",
         "fix-osx-usage.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "binlog",
-      "manifest": {
-        "name": "binlog",
-        "port-version": 1,
-        "description": "Binlog is a high performance C++ log library to produce structured binary logs.",
-        "homepage": "http://opensource.morganstanley.com/binlog/",
-        "license": "Apache-2.0",
-        "supports": "!uwp & !(arm64 & windows)",
-        "dependencies": [
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version-date": "2021-04-16"
-      },
-      "files": [
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -18864,7 +18874,7 @@
             "description": "Build and install the BqLog_CategoryLogGenerator and BqLog_LogDecoder command line tools"
           }
         },
-        "version": "2.8.5"
+        "version": "2.8.6"
       },
       "files": [
         "portfile.cmake",
@@ -19953,7 +19963,7 @@
             "host": true
           }
         ],
-        "version": "5.0.1"
+        "version": "5.0.2"
       },
       "files": [
         "portfile.cmake",
@@ -21043,7 +21053,7 @@
             "host": true
           }
         ],
-        "version": "2.4.6"
+        "version": "2.4.7"
       },
       "files": [
         "portfile.cmake",
@@ -28211,6 +28221,20 @@
       ]
     },
     {
+      "name": "docbook-xml",
+      "manifest": {
+        "name": "docbook-xml",
+        "description": "DocBook XML 4.5 DTD",
+        "homepage": "https://docbook.org/",
+        "license": "DocBook-DTD AND ISO-permission",
+        "version": "4.5"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "docopt",
       "manifest": {
         "name": "docopt",
@@ -29657,9 +29681,12 @@
             ]
           }
         },
-        "version": "2.50.2"
+        "version": "2.51.0"
       },
       "files": [
+        "arm64-msvc-workaround.patch",
+        "disable-tests.patch",
+        "fix-msvc-optimization.patch",
         "fix-netcdf-linkage.patch",
         "fix-png-linkage.patch",
         "fix-static-dependencies.patch",
@@ -31360,7 +31387,7 @@
             "host": true
           }
         ],
-        "version-date": "2024-12-05"
+        "version-date": "2026-12-06"
       },
       "files": [
         "portfile.cmake",
@@ -31449,7 +31476,6 @@
       "name": "faudio",
       "manifest": {
         "name": "faudio",
-        "port-version": 1,
         "description": "FAudio - accuracy-focused XAudio reimplementation for open platforms",
         "homepage": "https://fna-xna.github.io",
         "license": "Zlib AND MIT",
@@ -31469,7 +31495,7 @@
             "host": true
           }
         ],
-        "version": "26.12"
+        "version": "27.1"
       },
       "files": [
         "fix-static-linkage.patch",
@@ -32611,7 +32637,7 @@
             "host": true
           }
         ],
-        "version": "1.1.1"
+        "version": "1.2.0"
       },
       "files": [
         "portfile.cmake",
@@ -36880,7 +36906,7 @@
             ]
           }
         },
-        "version": "1.1.0"
+        "version": "1.1.1"
       },
       "files": [
         "portfile.cmake",
@@ -37712,9 +37738,10 @@
             "host": true
           }
         ],
-        "version-semver": "10.0.0"
+        "version-semver": "10.0.1"
       },
       "files": [
+        "isolate-ok-color.patch",
         "packagable.patch",
         "portfile.cmake",
         "usage",
@@ -45208,7 +45235,7 @@
             ]
           }
         },
-        "version": "1.0.1"
+        "version": "1.1.0"
       },
       "files": [
         "portfile.cmake",
@@ -45526,7 +45553,7 @@
             "host": true
           }
         ],
-        "version": "1.14"
+        "version": "1.15"
       },
       "files": [
         "portfile.cmake",
@@ -48539,6 +48566,70 @@
       ]
     },
     {
+      "name": "kdnssd",
+      "manifest": {
+        "name": "kdnssd",
+        "description": "Network service discovery using Zeroconf",
+        "homepage": "https://invent.kde.org/frameworks/kdnssd",
+        "documentation": "https://api.kde.org/kdnssd-index.html",
+        "license": "LGPL-2.0-or-later",
+        "supports": "!android",
+        "dependencies": [
+          {
+            "name": "avahi",
+            "platform": "linux | bsd"
+          },
+          "ecm",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "network"
+            ]
+          },
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "dbus"
+            ],
+            "platform": "linux | bsd"
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Build and install translations",
+            "dependencies": [
+              {
+                "name": "qttools",
+                "host": true,
+                "default-features": false,
+                "features": [
+                  "linguist"
+                ]
+              }
+            ]
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "dbus-only-for-avahi.patch",
+        "fix-dnssd-apple.patch",
+        "fix-static-dependencies.patch",
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "kdreports",
       "manifest": {
         "name": "kdreports",
@@ -48912,1580 +49003,6 @@
       "files": [
         "0001-fix-gcc15.patch",
         "0002-fix-cmake4.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5archive",
-      "manifest": {
-        "name": "kf5archive",
-        "port-version": 1,
-        "description": "File compression",
-        "homepage": "https://invent.kde.org/frameworks/karchive",
-        "documentation": "https://api.kde.org/karchive-index.html ",
-        "license": "LGPL-2.0-or-later",
-        "supports": "!xbox",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          },
-          "zlib"
-        ],
-        "default-features": [
-          "bzip2"
-        ],
-        "features": {
-          "bzip2": {
-            "description": "Support for bzip2 compressed files and data streams",
-            "dependencies": [
-              "bzip2"
-            ]
-          },
-          "lzma": {
-            "description": "Support for xz compressed files and data streams",
-            "dependencies": [
-              "liblzma"
-            ]
-          },
-          "zstd": {
-            "description": "Support for zstd compressed files and data streams",
-            "dependencies": [
-              "zstd"
-            ]
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json",
-        "zstd.diff"
-      ]
-    },
-    {
-      "name": "kf5attica",
-      "manifest": {
-        "name": "kf5attica",
-        "description": "A Qt library that implements the Open Collaboration Services API",
-        "homepage": "https://api.kde.org/attica-index.html",
-        "dependencies": [
-          "ecm",
-          "qt5-base",
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5auth",
-      "manifest": {
-        "name": "kf5auth",
-        "port-version": 1,
-        "description": "Execute actions as privileged user",
-        "homepage": "https://invent.kde.org/frameworks/kauth",
-        "documentation": "https://api.kde.org/kauth-index.html ",
-        "supports": "!windows",
-        "dependencies": [
-          "ecm",
-          "kf5coreaddons",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5bookmarks",
-      "manifest": {
-        "name": "kf5bookmarks",
-        "description": "Bookmarks management library",
-        "homepage": "https://api.kde.org/kbookmarks-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5codecs",
-          "kf5config",
-          "kf5configwidgets",
-          "kf5coreaddons",
-          "kf5widgetsaddons",
-          "kf5xmlgui",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5codecs",
-      "manifest": {
-        "name": "kf5codecs",
-        "description": "String encoding library",
-        "homepage": "https://api.kde.org/kcodecs-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gperf",
-            "host": true
-          },
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5completion",
-      "manifest": {
-        "name": "kf5completion",
-        "description": "Text completion helpers and widgets",
-        "homepage": "https://api.kde.org/kcompletion-index.html",
-        "dependencies": [
-          "ecm",
-          "kf5config",
-          "kf5widgetsaddons",
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5config",
-      "manifest": {
-        "name": "kf5config",
-        "port-version": 1,
-        "description": "Configuration system",
-        "homepage": "https://invent.kde.org/frameworks/kconfig",
-        "documentation": "https://api.kde.org/kconfig-index.html ",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5configwidgets",
-      "manifest": {
-        "name": "kf5configwidgets",
-        "description": "Widgets for configuration dialogs",
-        "homepage": "https://api.kde.org/kconfigwidgets-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          {
-            "name": "kf5auth",
-            "platform": "!(windows | android)"
-          },
-          "kf5codecs",
-          "kf5config",
-          "kf5coreaddons",
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5widgetsaddons",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "designerplugin": {
-            "description": "Enables a Qt Designer plugin"
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5coreaddons",
-      "manifest": {
-        "name": "kf5coreaddons",
-        "description": "Addons to QtCore",
-        "homepage": "https://api.kde.org/kcoreaddons-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5crash",
-      "manifest": {
-        "name": "kf5crash",
-        "description": "KCrash provides support for intercepting and handling application crashes.",
-        "homepage": "https://api.kde.org/kcrash-index.html",
-        "dependencies": [
-          "ecm",
-          "kf5coreaddons",
-          "kf5windowsystem",
-          {
-            "name": "qt5-x11extras",
-            "platform": "linux"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5dbusaddons",
-      "manifest": {
-        "name": "kf5dbusaddons",
-        "description": "Convenience classes for D-Bus",
-        "homepage": "https://api.kde.org/kdbusaddons-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5declarative",
-      "manifest": {
-        "name": "kf5declarative",
-        "description": "Integration of QML and KDE work spaces",
-        "homepage": "https://api.kde.org/kdeclarative-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5config",
-          {
-            "name": "kf5globalaccel",
-            "platform": "!windows"
-          },
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5iconthemes",
-          "kf5kio",
-          "kf5notifications",
-          "kf5package",
-          "kf5widgetsaddons",
-          "kf5windowsystem",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "opengl": {
-            "description": "Enables OpenGl support",
-            "dependencies": [
-              "libepoxy"
-            ]
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5globalaccel",
-      "manifest": {
-        "name": "kf5globalaccel",
-        "port-version": 1,
-        "description": "lobal desktop keyboard shortcuts",
-        "homepage": "https://api.kde.org/kglobalaccel-index.html",
-        "supports": "!windows",
-        "dependencies": [
-          "ecm",
-          "kf5config",
-          "kf5coreaddons",
-          "kf5crash",
-          "kf5dbusaddons",
-          "kf5windowsystem",
-          {
-            "name": "libxcb",
-            "platform": "linux"
-          },
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "qt5-x11extras",
-            "platform": "linux"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5guiaddons",
-      "manifest": {
-        "name": "kf5guiaddons",
-        "description": "Addons to QtGui",
-        "homepage": "https://api.kde.org/kguiaddons-index.html",
-        "dependencies": [
-          "ecm",
-          "qt5-tools",
-          {
-            "name": "qt5-winextras",
-            "platform": "windows"
-          },
-          {
-            "name": "qt5-x11extras",
-            "platform": "linux"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "default-features": [
-          "defaults"
-        ],
-        "features": {
-          "defaults": {
-            "description": "Default features",
-            "dependencies": [
-              {
-                "name": "kf5guiaddons",
-                "features": [
-                  "wayland",
-                  "x11"
-                ],
-                "platform": "linux"
-              }
-            ]
-          },
-          "wayland": {
-            "description": "Linux-only. Build with support for KeySequenceEditor inhibiting shortcuts on Wayland",
-            "dependencies": [
-              "plasma-wayland-protocols",
-              {
-                "name": "qt5-wayland",
-                "platform": "linux"
-              }
-            ]
-          },
-          "x11": {
-            "description": "Linux-only. Build with support for KeySequenceEditor inhibiting shortcuts on X11",
-            "dependencies": [
-              {
-                "name": "qt5-x11extras",
-                "platform": "linux"
-              }
-            ]
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "fix_cmake.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5holidays",
-      "manifest": {
-        "name": "kf5holidays",
-        "description": "Holiday calculation library",
-        "homepage": "https://api.kde.org/kholidays-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5i18n",
-      "manifest": {
-        "name": "kf5i18n",
-        "description": "Advanced internationalization framework",
-        "homepage": "https://api.kde.org/ki18n-index.html",
-        "dependencies": [
-          "ecm",
-          "gettext",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "libiconv",
-          "qt5-declarative",
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "fix_static_builds.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5iconthemes",
-      "manifest": {
-        "name": "kf5iconthemes",
-        "description": "Icon GUI utilities",
-        "homepage": "https://api.kde.org/kiconthemes-index.html",
-        "dependencies": [
-          "ecm",
-          "gettext",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5archive",
-          "kf5configwidgets",
-          "kf5coreaddons",
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5itemviews",
-          "kf5widgetsaddons",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-svg",
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "designerplugin": {
-            "description": "Enables a Qt Designer plugin"
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5itemmodels",
-      "manifest": {
-        "name": "kf5itemmodels",
-        "description": "Models for Qt Model/View system",
-        "homepage": "https://api.kde.org/kitemmodels-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5itemviews",
-      "manifest": {
-        "name": "kf5itemviews",
-        "description": "Widget addons for Qt Model/View",
-        "homepage": "https://api.kde.org/kitemviews-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5jobwidgets",
-      "manifest": {
-        "name": "kf5jobwidgets",
-        "description": "Widgets for showing progress of asynchronous jobs",
-        "homepage": "https://api.kde.org/kjobwidgets-index.html",
-        "dependencies": [
-          "ecm",
-          "kf5coreaddons",
-          "kf5widgetsaddons",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "qt5-x11extras",
-            "platform": "linux"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5kcmutils",
-      "manifest": {
-        "name": "kf5kcmutils",
-        "port-version": 1,
-        "description": "Utilities for KDE System Settings modules",
-        "homepage": "https://invent.kde.org/frameworks/kcmutils",
-        "documentation": "https://api.kde.org/kcmutils-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5configwidgets",
-          "kf5coreaddons",
-          "kf5declarative",
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5itemviews",
-          "kf5service",
-          "kf5xmlgui",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5kio",
-      "manifest": {
-        "name": "kf5kio",
-        "port-version": 2,
-        "description": "Network transparent access to files and data",
-        "homepage": "https://invent.kde.org/frameworks/kio",
-        "documentation": "https://api.kde.org/kio-index.html ",
-        "license": null,
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5archive",
-          {
-            "name": "kf5auth",
-            "platform": "!(windows | android)"
-          },
-          "kf5bookmarks",
-          "kf5completion",
-          "kf5config",
-          "kf5configwidgets",
-          "kf5coreaddons",
-          {
-            "name": "kf5crash",
-            "platform": "!android"
-          },
-          {
-            "name": "kf5dbusaddons",
-            "platform": "!android"
-          },
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5iconthemes",
-          "kf5itemviews",
-          "kf5jobwidgets",
-          "kf5service",
-          "kf5solid",
-          {
-            "name": "kf5textwidgets",
-            "platform": "!android"
-          },
-          "kf5widgetsaddons",
-          "kf5windowsystem",
-          {
-            "name": "kf5xmlgui",
-            "platform": "!android"
-          },
-          {
-            "name": "libmount",
-            "platform": "linux"
-          },
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "qt5-macextras",
-            "platform": "osx"
-          },
-          {
-            "name": "qt5-x11extras",
-            "platform": "!(android | ios | osx | windows)"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "designer-plugin": {
-            "description": "Build plugin for Qt Designer"
-          },
-          "kf5notifications": {
-            "description": "Error notification support in kpac",
-            "dependencies": [
-              "kf5notifications"
-            ],
-            "supports": "!(windows | android)"
-          },
-          "kf5wallet": {
-            "description": "Safe desktop-wide storage for passwords",
-            "dependencies": [
-              "kf5wallet"
-            ],
-            "supports": "!android"
-          },
-          "qml": {
-            "description": "Enable QML support",
-            "dependencies": [
-              {
-                "name": "qt5-declarative",
-                "default-features": false
-              }
-            ]
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "libmount.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5newstuff",
-      "manifest": {
-        "name": "kf5newstuff",
-        "port-version": 1,
-        "description": "Framework for downloading and sharing additional application data",
-        "homepage": "https://invent.kde.org/frameworks/knewstuff",
-        "documentation": "https://api.kde.org/knewstuff-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5archive",
-          "kf5attica",
-          "kf5completion",
-          "kf5config",
-          "kf5coreaddons",
-          "kf5i18n",
-          "kf5iconthemes",
-          "kf5itemviews",
-          "kf5kio",
-          "kf5package",
-          "kf5service",
-          "kf5textwidgets",
-          "kf5widgetsaddons",
-          "kf5xmlgui",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "qt5-declarative",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "designer-plugin": {
-            "description": "Build plugin for Qt Designer"
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "disable-macos-bundle.diff",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5notifications",
-      "manifest": {
-        "name": "kf5notifications",
-        "description": "Desktop notifications",
-        "homepage": "https://api.kde.org/knotifications-index.html",
-        "dependencies": [
-          "ecm",
-          "kf5config",
-          "kf5coreaddons",
-          {
-            "name": "kf5windowsystem",
-            "platform": "!android"
-          },
-          {
-            "name": "libcanberra",
-            "platform": "!(windows | uwp)"
-          },
-          {
-            "name": "libsnoretoast",
-            "platform": "windows"
-          },
-          {
-            "name": "qt5-androidextras",
-            "platform": "android"
-          },
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "qt5-macextras",
-            "platform": "osx"
-          },
-          "qt5-tools",
-          {
-            "name": "qt5-x11extras",
-            "platform": "linux"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5package",
-      "manifest": {
-        "name": "kf5package",
-        "description": "Installation and loading of additional content (ex: scripts, images...) as packages",
-        "homepage": "https://api.kde.org/kpackage-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5archive",
-          "kf5coreaddons",
-          "kf5i18n",
-          "qt5-base",
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5parts",
-      "manifest": {
-        "name": "kf5parts",
-        "port-version": 1,
-        "description": "Plugin framework for user interface component",
-        "homepage": "https://api.kde.org/kparts-index.html",
-        "license": "LGPL-2.0-or-later",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5config",
-          "kf5coreaddons",
-          "kf5i18n",
-          "kf5iconthemes",
-          "kf5jobwidgets",
-          "kf5kio",
-          "kf5service",
-          "kf5textwidgets",
-          "kf5widgetsaddons",
-          "kf5xmlgui",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5plotting",
-      "manifest": {
-        "name": "kf5plotting",
-        "port-version": 1,
-        "description": "Lightweight plotting framework",
-        "homepage": "https://invent.kde.org/frameworks/kplotting",
-        "documentation": "https://api.kde.org/kplotting-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5service",
-      "manifest": {
-        "name": "kf5service",
-        "port-version": 1,
-        "description": "Plugin framework for desktop services",
-        "homepage": "https://api.kde.org/kservice-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5config",
-          "kf5coreaddons",
-          {
-            "name": "kf5dbusaddons",
-            "platform": "!android"
-          },
-          "kf5i18n",
-          "libiconv",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5solid",
-      "manifest": {
-        "name": "kf5solid",
-        "port-version": 1,
-        "description": "Desktop hardware abstraction",
-        "homepage": "https://api.kde.org/solid-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "default-features": [
-          {
-            "name": "libmount",
-            "platform": "linux"
-          }
-        ],
-        "features": {
-          "imobile": {
-            "description": "Used by the imobile backend",
-            "dependencies": [
-              "libimobiledevice",
-              "libplist"
-            ]
-          },
-          "libmount": {
-            "description": "Used by the UDisks backend on Linux",
-            "dependencies": [
-              "libmount"
-            ],
-            "supports": "linux"
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "001_fix_libmount.patch",
-        "002_fix_imobile.patch",
-        "003_libmount.patch",
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5sonnet",
-      "manifest": {
-        "name": "kf5sonnet",
-        "description": "Multi-language spell checker",
-        "homepage": "https://api.kde.org/sonnet-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "hunspell": {
-            "description": "Spell checking support via Hunspell",
-            "dependencies": [
-              "hunspell"
-            ]
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5syntaxhighlighting",
-      "manifest": {
-        "name": "kf5syntaxhighlighting",
-        "description": "Syntax highlighting engine for Kate syntax definitions",
-        "homepage": "https://api.kde.org/ksyntaxhighlighting-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          "qt5-xmlpatterns",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5texteditor",
-      "manifest": {
-        "name": "kf5texteditor",
-        "port-version": 1,
-        "description": "Full text editor component",
-        "homepage": "https://invent.kde.org/frameworks/ktexteditor",
-        "documentation": "https://api.kde.org/ktexteditor-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "gettext-libintl",
-          "kf5archive",
-          "kf5config",
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5kio",
-          "kf5parts",
-          "kf5sonnet",
-          "kf5syntaxhighlighting",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5textwidgets",
-      "manifest": {
-        "name": "kf5textwidgets",
-        "description": "Text editing widgets",
-        "homepage": "https://api.kde.org/ktextwidgets-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5completion",
-          "kf5config",
-          "kf5configwidgets",
-          "kf5i18n",
-          "kf5sonnet",
-          "kf5widgetsaddons",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5wallet",
-      "manifest": {
-        "name": "kf5wallet",
-        "description": "Safe desktop-wide storage for passwords",
-        "homepage": "https://api.kde.org/kwallet-index.html",
-        "dependencies": [
-          "ecm",
-          "gettext",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5config",
-          "kf5coreaddons",
-          "kf5i18n",
-          "kf5windowsystem",
-          "qt5-base",
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5widgetsaddons",
-      "manifest": {
-        "name": "kf5widgetsaddons",
-        "description": "Addons to QtWidgets",
-        "homepage": "https://api.kde.org/kwidgetsaddons-index.html",
-        "dependencies": [
-          "ecm",
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5windowsystem",
-      "manifest": {
-        "name": "kf5windowsystem",
-        "description": "Access to the windowing system",
-        "homepage": "https://api.kde.org/kwindowsystem-index.html",
-        "dependencies": [
-          "ecm",
-          "qt5-tools",
-          {
-            "name": "qt5-winextras",
-            "platform": "windows"
-          },
-          {
-            "name": "qt5-x11extras",
-            "platform": "linux"
-          },
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "version": "5.116.0"
-      },
-      "files": [
-        "portfile.cmake",
-        "vcpkg.json"
-      ]
-    },
-    {
-      "name": "kf5xmlgui",
-      "manifest": {
-        "name": "kf5xmlgui",
-        "description": "Framework for managing menu and toolbar actions",
-        "homepage": "https://api.kde.org/kxmlgui-index.html",
-        "dependencies": [
-          "ecm",
-          "gettext",
-          {
-            "name": "gettext",
-            "host": true,
-            "features": [
-              "tools"
-            ]
-          },
-          "kf5archive",
-          "kf5config",
-          "kf5configwidgets",
-          "kf5coreaddons",
-          {
-            "name": "kf5globalaccel",
-            "platform": "!windows & !osx & !android"
-          },
-          "kf5guiaddons",
-          "kf5i18n",
-          "kf5iconthemes",
-          "kf5itemviews",
-          "kf5widgetsaddons",
-          "kf5windowsystem",
-          {
-            "name": "libiconv",
-            "platform": "windows & static"
-          },
-          {
-            "name": "qt5-base",
-            "default-features": false
-          },
-          "qt5-tools",
-          {
-            "name": "vcpkg-cmake",
-            "host": true
-          },
-          {
-            "name": "vcpkg-cmake-config",
-            "host": true
-          }
-        ],
-        "features": {
-          "designerplugin": {
-            "description": "Enables a Qt Designer plugin"
-          }
-        },
-        "version": "5.116.0"
-      },
-      "files": [
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -51702,6 +50219,52 @@
       ]
     },
     {
+      "name": "kmime",
+      "manifest": {
+        "name": "kmime",
+        "description": "Library for handling mail messages (MIME, RFC 2822)",
+        "homepage": "https://invent.kde.org/frameworks/kmime",
+        "documentation": "https://api.kde.org/kmime-index.html",
+        "license": "LGPL-2.0-or-later AND BSD-3-Clause",
+        "dependencies": [
+          "ecm",
+          "kcodecs",
+          {
+            "name": "qtbase",
+            "default-features": false
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Install translations",
+            "dependencies": [
+              {
+                "name": "qttools",
+                "host": true,
+                "features": [
+                  "linguist"
+                ]
+              }
+            ],
+            "license": "LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL)"
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
       "name": "knet",
       "manifest": {
         "name": "knet",
@@ -51732,6 +50295,7 @@
       "name": "knewstuff",
       "manifest": {
         "name": "knewstuff",
+        "port-version": 1,
         "description": "Framework for downloading and sharing additional application data",
         "homepage": "https://invent.kde.org/frameworks/knewstuff",
         "documentation": "https://api.kde.org/knewstuff-index.html",
@@ -51798,6 +50362,12 @@
               }
             ],
             "supports": "!static"
+          },
+          "opds": {
+            "description": "Support OPDS (Open Publication Distribution System) catalogs",
+            "dependencies": [
+              "syndication"
+            ]
           },
           "translations": {
             "description": "Build and install translation files"
@@ -52477,6 +51047,82 @@
       "files": [
         "ECMQmLoader-copyright.txt",
         "portfile.cmake",
+        "vcpkg.json"
+      ]
+    },
+    {
+      "name": "ktexteditor",
+      "manifest": {
+        "name": "ktexteditor",
+        "description": "Full text editor component",
+        "homepage": "https://invent.kde.org/frameworks/ktexteditor",
+        "documentation": "https://api.kde.org/ktexteditor-index.html",
+        "license": "LGPL-2.0-or-later AND LGPL-2.0-only AND MIT",
+        "supports": "!android",
+        "dependencies": [
+          "ecm",
+          {
+            "name": "gettext",
+            "host": true,
+            "features": [
+              "tools"
+            ]
+          },
+          "karchive",
+          "kcodecs",
+          "kcolorscheme",
+          "kcompletion",
+          "kconfig",
+          "kguiaddons",
+          "ki18n",
+          "kio",
+          "kitemviews",
+          "kparts",
+          {
+            "name": "qtbase",
+            "default-features": false,
+            "features": [
+              "widgets"
+            ]
+          },
+          {
+            "name": "qtdeclarative",
+            "default-features": false
+          },
+          {
+            "name": "qtspeech",
+            "default-features": false
+          },
+          "sonnet",
+          {
+            "name": "syntax-highlighting",
+            "features": [
+              "definitions"
+            ]
+          },
+          {
+            "name": "vcpkg-cmake",
+            "host": true
+          },
+          {
+            "name": "vcpkg-cmake-config",
+            "host": true
+          }
+        ],
+        "features": {
+          "translations": {
+            "description": "Build translations"
+          }
+        },
+        "version": "6.33.0"
+      },
+      "files": [
+        "fix-static-dependencies.patch",
+        "init-static-resources.patch",
+        "no-ecm-find-modules.patch",
+        "no-static-multimedia-plugins.patch",
+        "portfile.cmake",
+        "static-accessible-factory.patch",
         "vcpkg.json"
       ]
     },
@@ -70590,9 +69236,10 @@
             "host": true
           }
         ],
-        "version": "1.1.9"
+        "version": "1.1.10"
       },
       "files": [
+        "fix-connector-name.patch",
         "install.diff",
         "libmariadb.diff",
         "mingw.diff",
@@ -75260,7 +73907,7 @@
             "description": "Keep obsolete functions."
           }
         },
-        "version": "3.5.4"
+        "version": "3.5.5"
       },
       "files": [
         "portfile.cmake",
@@ -77807,7 +76454,7 @@
             "host": true
           }
         ],
-        "version": "4.9.0"
+        "version": "4.9.1"
       },
       "files": [
         "portfile.cmake",
@@ -81316,7 +79963,7 @@
             "supports": "!uwp"
           }
         },
-        "version": "0.32.0"
+        "version": "0.33.0"
       },
       "files": [
         "portfile.cmake",
@@ -84504,7 +83151,7 @@
       "manifest": {
         "name": "patternia",
         "description": "Header-only pattern matching library for modern C++",
-        "homepage": "https://github.com/sentomk/patternia",
+        "homepage": "https://github.com/patternia/patternia",
         "license": "MIT",
         "dependencies": [
           {
@@ -84516,7 +83163,7 @@
             "host": true
           }
         ],
-        "version": "0.9.7"
+        "version": "1.0.0"
       },
       "files": [
         "portfile.cmake",
@@ -94521,7 +93168,7 @@
             "host": true
           }
         ],
-        "version": "14.1.0"
+        "version": "15.0.0"
       },
       "files": [
         "portfile.cmake",
@@ -94904,7 +93551,7 @@
             "host": true
           }
         ],
-        "version": "4.2.0"
+        "version": "4.3.0"
       },
       "files": [
         "portfile.cmake",
@@ -98031,7 +96678,7 @@
           },
           "zydis"
         ],
-        "version-semver": "0.7.0"
+        "version-semver": "0.9.0"
       },
       "files": [
         "portfile.cmake",
@@ -101591,7 +100238,7 @@
             "description": "Enable UTF-8 validation"
           }
         },
-        "version": "5.6.0"
+        "version": "5.6.1"
       },
       "files": [
         "portfile.cmake",
@@ -101627,7 +100274,7 @@
             "license": "LGPL-2.1-or-later"
           }
         },
-        "version-semver": "9.6.0"
+        "version-semver": "9.7.0"
       },
       "files": [
         "bindir.patch",
@@ -103143,7 +101790,7 @@
             "host": true
           }
         ],
-        "version": "5.8.7.1"
+        "version": "5.8.7.3"
       },
       "files": [
         "portfile.cmake",
@@ -107883,7 +106530,7 @@
             ]
           }
         },
-        "version": "5.5.6"
+        "version": "5.5.7"
       },
       "files": [
         "fix-link-include-path.patch",
@@ -108778,7 +107425,7 @@
       "name": "tinyexif",
       "manifest": {
         "name": "tinyexif",
-        "description": "tiny ISO-compliant C++ EXIF and XMP parsing library for JPEG, TIFF and JPEG XL images",
+        "description": "tiny ISO-compliant C++ EXIF and XMP parsing library for JPEG, PNG, WebP, TIFF and JPEG XL images",
         "homepage": "https://github.com/cdcseacave/TinyEXIF",
         "license": "MIT AND BSD-2-Clause",
         "dependencies": [
@@ -108792,7 +107439,7 @@
             "host": true
           }
         ],
-        "version": "1.3.0"
+        "version": "1.4.0"
       },
       "files": [
         "portfile.cmake",
@@ -108816,7 +107463,7 @@
             "host": true
           }
         ],
-        "version": "1.1.1"
+        "version": "1.2"
       },
       "files": [
         "CMakeLists.txt",
@@ -110821,6 +109468,7 @@
       "name": "unixodbc",
       "manifest": {
         "name": "unixodbc",
+        "port-version": 1,
         "description": "unixODBC is an Open Source ODBC sub-system and an ODBC SDK for Linux, Mac OSX, and UNIX",
         "homepage": "https://github.com/lurcher/unixODBC",
         "license": null,
@@ -111263,10 +109911,9 @@
       "name": "usrsctp",
       "manifest": {
         "name": "usrsctp",
-        "port-version": 5,
         "description": "A userland SCTP stack supporting FreeBSD, Linux, Mac OS X and Windows.",
         "homepage": "https://github.com/sctplab/usrsctp",
-        "license": "BSD-3-Clause",
+        "license": "BSD-2-Clause AND BSD-3-Clause",
         "dependencies": [
           {
             "name": "vcpkg-cmake",
@@ -111277,12 +109924,13 @@
             "host": true
           }
         ],
-        "version": "0.9.5.0"
+        "version-date": "2026-11-23"
       },
       "files": [
         "clang-gnu-driver.patch",
         "fix_export.patch",
         "mingw.diff",
+        "pkgconfig-libs.patch",
         "portfile.cmake",
         "vcpkg.json"
       ]
@@ -111718,7 +110366,7 @@
           },
           "zlib"
         ],
-        "version": "2.3.0"
+        "version": "2.3.1"
       },
       "files": [
         "portfile.cmake",
@@ -116633,7 +115281,6 @@
       "name": "xmlsec",
       "manifest": {
         "name": "xmlsec",
-        "port-version": 1,
         "description": "XML Security Library is a C library based on LibXML2. The library supports major XML security standards.",
         "homepage": "https://www.aleksey.com/xmlsec/",
         "license": "X11 AND MPL-1.1",
@@ -116668,7 +115315,7 @@
             "supports": "!static"
           }
         },
-        "version": "1.3.13"
+        "version": "1.3.14"
       },
       "files": [
         "CMakeLists.txt",
